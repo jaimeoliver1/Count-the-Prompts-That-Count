@@ -1,0 +1,4 @@
+rho(1) = 0.433  95% CI [0.285, 0.583]
+rho(6) = 0.821  95% CI [0.705, 0.894]
+benchmarks needed for rho >= 0.80: point 6, 95% CI [3, 11]
+written: results/reliability_ci.json

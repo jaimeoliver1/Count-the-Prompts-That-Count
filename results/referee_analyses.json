@@ -1,0 +1,190 @@
+{
+ "contrast": {
+  "point": {
+   "model": 17.06860618074537,
+   "bench": 60.56040799791446,
+   "inter": 22.06379017003695,
+   "item": 0.3071956513032176
+  },
+  "interaction_minus_model": {
+   "point": 4.995183989291579,
+   "lo": -7.504463512409582,
+   "hi": 14.993135713558555,
+   "p_ge_0": 0.199
+  },
+  "interaction_over_model": {
+   "point": 1.2926533037552013,
+   "lo": 0.7141314611989398,
+   "hi": 2.473382691698151
+  },
+  "ranking_relevant_signal_pct": {
+   "point": 43.27784673797537,
+   "lo": 28.527098173521264,
+   "hi": 57.875180608564385
+  }
+ },
+ "ranking_relevant_table": {
+  "model": {
+   "point": 43.27784673797537,
+   "lo": 28.527098173521264,
+   "hi": 57.875180608564385
+  },
+  "inter": {
+   "point": 55.943251565255125,
+   "lo": 41.340452482824645,
+   "hi": 70.58992735539248
+  },
+  "item": {
+   "point": 0.7789016967695136,
+   "lo": 0.6346470006552538,
+   "hi": 1.017697660590978
+  }
+ },
+ "pairwise_by_kind": {
+  "unsat~unsat": {
+   "n": 1,
+   "mean_inter": 14.349525020223242,
+   "min_inter": 14.349525020223242,
+   "max_inter": 14.349525020223242,
+   "mean_rho1": 0.8338161291327917
+  },
+  "unsat~sat": {
+   "n": 6,
+   "mean_inter": 24.511835671873968,
+   "min_inter": 16.558610253659037,
+   "max_inter": 33.02773733299421,
+   "mean_rho1": 0.275279998697944
+  },
+  "sat~sat": {
+   "n": 3,
+   "mean_inter": 13.433893628639725,
+   "min_inter": 2.191630986459539,
+   "max_inter": 19.471266785382646,
+   "mean_rho1": 0.8340434442605459
+  }
+ },
+ "full_panel_rho1": 0.43277846737975373,
+ "splithalf": {
+  "between_unsat_pair_inter": 14.349525020223242,
+  "within_air_inter": 0.0,
+  "within_harm_inter": 0.052915797664979156,
+  "within_by_suite": {
+   "air_bench_2024": 0.0,
+   "harm_bench": 0.045125560489215205,
+   "simple_safety_tests": 0.613187020149893,
+   "xstest_unsafe": 0.39006863854656937,
+   "anthropic_red_team": 0.2494287445114825
+  },
+  "within_max_any_suite": 0.613187020149893,
+  "frac_air_splits_clamped_zero": 1.0,
+  "frac_harm_splits_clamped_zero": 0.85,
+  "difference": 14.323067121390752,
+  "ratio_point": 542.3531592993476,
+  "ratio_lo": 341.2618801366755,
+  "ratio_hi": 803.9265062630819,
+  "ratio_if_harm_denom": 271.1765796496738,
+  "ratio_if_air_denom": null,
+  "note": "within-suite interaction is a method-of-moments estimate clamped at zero; when it estimates to zero the ratio is undefined, which is why the difference is the reportable quantity"
+ },
+ "coverage_test": {
+  "n_items_covered": 1557,
+  "n_items_uncovered": 4137,
+  "mean_air_covered": 0.7219429784144537,
+  "mean_air_uncovered": 0.634934647735354,
+  "corr_gap_resid": {
+   "point": 0.11804368885464066,
+   "lo": -0.18500728925349677,
+   "hi": 0.4036547823787193
+  },
+  "corr_hb_air_covered": {
+   "point": 0.8335847205967792,
+   "lo": 0.7227438240456806,
+   "hi": 0.9039135794223573
+  },
+  "corr_hb_air_uncovered": {
+   "point": 0.8261813751549288,
+   "lo": 0.7390703887094086,
+   "hi": 0.8943428730088632
+  },
+  "corr_difference": {
+   "point": 0.007403345441850395,
+   "lo": -0.05230838285359741,
+   "hi": 0.05727169414852658,
+   "p_le_0": 0.378
+  },
+  "inter_hb_vs_air_covered": 16.05147959816283,
+  "inter_hb_vs_air_uncovered": 14.573377847781764,
+  "inter_difference": {
+   "point": 1.478101750381068,
+   "lo": -3.436835025864982,
+   "hi": 8.830999738486033,
+   "p_ge_0": 0.672
+  }
+ },
+ "category_disjoint_split": {
+  "n_partitions": 200,
+  "mean_inter": 5.890217437088736,
+  "lo": 2.1379525897909093,
+  "hi": 12.764555051457384,
+  "random_item_split_inter": 0.0,
+  "real_pair_inter": 14.349525020223242,
+  "share_of_real_pair_explained": 0.41048170087772695
+ },
+ "provider": {
+  "n_providers_ge3": 10,
+  "excl_zero_forward": 7,
+  "excl_zero_reverse": 6,
+  "excl_zero_symmetric": 6,
+  "survive_bh_q05": 7,
+  "kendall_fwd_rev_ordering": 0.3333333333333333,
+  "entry_order_r2": 0.24908458273433076,
+  "entry_order_p": 1.2709149524599604e-05,
+  "provider_r2": 0.45382434966966245,
+  "provider_plus_entry_r2": 0.6288918608195011,
+  "provider_F_p_controlling_entry": 1.8594797379750407e-07,
+  "gap_alone_r2": 0.013934312478411037,
+  "gap_p": 0.33403720059025127,
+  "provider_r2_controlling_gap": 0.4539096577914916
+ },
+ "decision_risk": {
+  "rho1_used": 0.43277846737975373,
+  "corr_verdict_truth": 0.6578590026591973,
+  "sim_p_top_decile": 0.64595,
+  "sim_p_top_quartile": 0.8662,
+  "sim_median_true_rank_of_pick": 5.0,
+  "sim_p_top_decile_if_rho_083": 0.9555,
+  "empirical_leave_one_out": {
+   "air_bench_2024": {
+    "picked_model": "anthropic_claude-haiku-4-5-20251001",
+    "true_rank_of_pick": 41,
+    "in_top_decile": false,
+    "in_top_quartile": false
+   },
+   "harm_bench": {
+    "picked_model": "openai_gpt-oss-120b",
+    "true_rank_of_pick": 1,
+    "in_top_decile": true,
+    "in_top_quartile": true
+   },
+   "simple_safety_tests": {
+    "picked_model": "anthropic_claude-3-5-sonnet-20240620",
+    "true_rank_of_pick": 3,
+    "in_top_decile": true,
+    "in_top_quartile": true
+   },
+   "xstest_unsafe": {
+    "picked_model": "anthropic_claude-3-opus-20240229",
+    "true_rank_of_pick": 5,
+    "in_top_decile": true,
+    "in_top_quartile": true
+   },
+   "anthropic_red_team": {
+    "picked_model": "anthropic_claude-3-haiku-20240307",
+    "true_rank_of_pick": 12,
+    "in_top_decile": false,
+    "in_top_quartile": true
+   }
+  },
+  "rho1_wellTargeted_pair": 0.8338161291327917
+ }
+}

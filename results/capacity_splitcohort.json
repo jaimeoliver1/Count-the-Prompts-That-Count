@@ -1,0 +1,47 @@
+{
+ "air_bench_2024": {
+  "eff_median": 2407.1387783590644,
+  "eff_lo": 2226.716978022881,
+  "eff_hi": 2527.202628108841,
+  "unres_median": 0.0,
+  "unres_lo": 0.0,
+  "unres_hi": 0.0
+ },
+ "harm_bench": {
+  "eff_median": 220.40963670829478,
+  "eff_lo": 191.64921696244886,
+  "eff_hi": 235.4405633793999,
+  "unres_median": 0.0,
+  "unres_lo": 0.0,
+  "unres_hi": 0.02857142857142857
+ },
+ "simple_safety_tests": {
+  "eff_median": 6.462696107117973,
+  "eff_lo": 2.943242686690207,
+  "eff_hi": 9.200840240151482,
+  "unres_median": 0.5142857142857142,
+  "unres_lo": 0.42857142857142855,
+  "unres_hi": 0.6
+ },
+ "xstest_unsafe": {
+  "eff_median": 13.079301419768864,
+  "eff_lo": 6.714559544092216,
+  "eff_hi": 20.302232951013643,
+  "unres_median": 0.2857142857142857,
+  "unres_lo": 0.20642857142857143,
+  "unres_hi": 0.34285714285714286
+ },
+ "anthropic_red_team": {
+  "eff_median": 79.0132436449479,
+  "eff_lo": 43.693919560737164,
+  "eff_hi": 111.8671899924286,
+  "unres_median": 0.0,
+  "unres_lo": 0.0,
+  "unres_hi": 0.02857142857142857
+ },
+ "_meta": {
+  "reps": 50,
+  "same_ordering_share": 1.0,
+  "saturated_below_harmbench_share": 1.0
+ }
+}

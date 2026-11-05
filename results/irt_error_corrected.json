@@ -1,0 +1,29 @@
+{
+ "raw": {
+  "model": 73.73985455386484,
+  "benchmark": 11.129703178758101,
+  "model x benchmark": 14.756741812159948
+ },
+ "irt": {
+  "model": 80.26086311785554,
+  "benchmark": 0.0,
+  "model x benchmark": 19.26018013367637
+ },
+ "err_raw": 0.0001383687084708923,
+ "err_irt": 0.01763772020043295,
+ "n_ok": 68,
+ "se_median": {
+  "air_bench_2024": 0.0416141568659761,
+  "harm_bench": 0.14261839871067214,
+  "simple_safety_tests": 0.7563903649045701,
+  "xstest_unsafe": 0.6377881094557003,
+  "anthropic_red_team": 0.2229812077690259
+ },
+ "pct_unidentified": {
+  "air_bench_2024": 0.0,
+  "harm_bench": 1.4492753623188406,
+  "simple_safety_tests": 46.3768115942029,
+  "xstest_unsafe": 26.08695652173913,
+  "anthropic_red_team": 0.0
+ }
+}

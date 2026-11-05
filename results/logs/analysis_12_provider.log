@@ -1,0 +1,33 @@
+per-provider mean disagreement residual (AIR-Bench relative to what HarmBench predicts)
+             n   mean     lo     hi     sd
+provider                                  
+Cohere       2 -0.158 -0.163 -0.153  0.007
+Moonshot     1 -0.088 -0.088 -0.088    NaN
+OpenAI      21 -0.062 -0.103 -0.024  0.095
+Databricks   1 -0.038 -0.038 -0.038    NaN
+Mistral      3 -0.035 -0.043 -0.023  0.011
+Writer       4 -0.018 -0.138  0.100  0.150
+DeepSeek     3 -0.016 -0.076  0.084  0.087
+Qwen         5  0.025 -0.050  0.101  0.097
+Meta         7  0.041  0.010  0.072  0.047
+xAI          3  0.050  0.013  0.082  0.035
+Z.ai         1  0.058  0.058  0.058    NaN
+IBM          5  0.064  0.052  0.078  0.017
+Anthropic    9  0.067  0.042  0.090  0.038
+Google       4  0.107  0.076  0.137  0.039
+
+providers whose 95% interval excludes zero: ['Cohere', 'Moonshot', 'OpenAI', 'Databricks', 'Mistral', 'Meta', 'xAI', 'Z.ai', 'IBM', 'Anthropic', 'Google']
+
+========================================================================
+bootstrap CIs on the headline decomposition (resampling models)
+========================================================================
+  benchmark      60.6%   95% CI [ 51.5,  69.5]
+  interaction    22.1%   95% CI [ 17.6,  26.7]
+  model          17.1%   95% CI [  9.1,  27.1]
+  item            0.3%   95% CI [  0.3,   0.3]
+
+judge design (69 x 4 x 2), all judge terms combined
+  judge_all         1.4%   95% CI [  0.9,   2.2]
+  interaction      29.9%   95% CI [ 23.3,  38.1]
+  model            15.9%   95% CI [  4.7,  29.6]
+  benchmark        52.1%   95% CI [ 40.3,  64.1]

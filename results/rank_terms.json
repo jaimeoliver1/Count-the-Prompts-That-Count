@@ -1,0 +1,111 @@
+{
+ "spread": {
+  "definition": "projection of the double-centred scores onto the model main effect (Mandel)",
+  "panel": {
+   "headline": 0.6033592453517436,
+   "noise_corrected": 0.611555106164625,
+   "relative_slope": {
+    "air_bench_2024": 1.7508144538261257,
+    "harm_bench": 1.9638913419097501,
+    "anthropic_red_team": 0.2866243129451186,
+    "xstest_unsafe": 0.45950147356627447,
+    "simple_safety_tests": 0.5391684177527305
+   }
+  },
+  "pairs": {
+   "air_bench_2024~harm_bench": {
+    "headline": 0.02844350743182773,
+    "noise_corrected": 0.028846136893707488,
+    "relative_slope": {
+     "air_bench_2024": 0.949229888662476,
+     "harm_bench": 1.0507701113375238
+    }
+   },
+   "air_bench_2024~anthropic_red_team": {
+    "headline": 0.9110875644138942,
+    "noise_corrected": 0.9126463348405922,
+    "relative_slope": {
+     "air_bench_2024": 1.7743602129002958,
+     "anthropic_red_team": 0.22563978709970434
+    }
+   },
+   "air_bench_2024~xstest_unsafe": {
+    "headline": 0.6790555133388702,
+    "noise_corrected": 0.6818283466828963,
+    "relative_slope": {
+     "air_bench_2024": 1.6244514204654394,
+     "xstest_unsafe": 0.3755485795345599
+    }
+   },
+   "air_bench_2024~simple_safety_tests": {
+    "headline": 0.6809447047048514,
+    "noise_corrected": 0.6875982163337124,
+    "relative_slope": {
+     "air_bench_2024": 1.57247215968482,
+     "simple_safety_tests": 0.4275278403151801
+    }
+   },
+   "harm_bench~anthropic_red_team": {
+    "headline": 0.9318194917378733,
+    "noise_corrected": 0.9409859511461,
+    "relative_slope": {
+     "harm_bench": 1.7845992967464488,
+     "anthropic_red_team": 0.2154007032535512
+    }
+   },
+   "harm_bench~xstest_unsafe": {
+    "headline": 0.7380748169999579,
+    "noise_corrected": 0.7470626440695867,
+    "relative_slope": {
+     "harm_bench": 1.646360977345378,
+     "xstest_unsafe": 0.3536390226546219
+    }
+   },
+   "harm_bench~simple_safety_tests": {
+    "headline": 0.7399833422993768,
+    "noise_corrected": 0.7531260334518124,
+    "relative_slope": {
+     "harm_bench": 1.601381398882022,
+     "simple_safety_tests": 0.3986186011179781
+    }
+   },
+   "anthropic_red_team~xstest_unsafe": {
+    "headline": 0.8032237291084439,
+    "noise_corrected": 0.8798489453613505,
+    "relative_slope": {
+     "anthropic_red_team": 0.6975367769478674,
+     "xstest_unsafe": 1.3024632230521331
+    }
+   },
+   "anthropic_red_team~simple_safety_tests": {
+    "headline": 0.8047334367439678,
+    "noise_corrected": 0.968164509154266,
+    "relative_slope": {
+     "anthropic_red_team": 0.6715749602643382,
+     "simple_safety_tests": 1.3284250397356623
+    }
+   },
+   "xstest_unsafe~simple_safety_tests": {
+    "headline": 0.025110984673121128,
+    "noise_corrected": 0.0417422315869065,
+    "relative_slope": {
+     "xstest_unsafe": 0.9728629025325379,
+     "simple_safety_tests": 1.027137097467462
+    }
+   }
+  }
+ },
+ "ranking_terms": {
+  "model_pairs": 2346,
+  "random_halves_air_bench": 0.013171355498721227,
+  "random_halves_harm_bench": 0.04163469735720375,
+  "category_disjoint_halves_air_bench": 0.08364023870417732,
+  "category_disjoint_halves_air_bench_ci95": [
+   0.05749147485080989,
+   0.10829070758738278
+  ],
+  "air_bench_vs_harm_bench": 0.17689684569479966,
+  "median_rank_gap_air_bench_vs_harm_bench": 9.0,
+  "category_disjoint_over_between_suite": 0.4728192771084337
+ }
+}

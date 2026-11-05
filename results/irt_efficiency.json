@@ -1,0 +1,47 @@
+[
+ {
+  "benchmark": "air_bench_2024",
+  "items": 5694,
+  "info_at_median": 614.3,
+  "equivalent_targeted_items": 2457.1,
+  "efficiency": 0.432,
+  "person_reliability": 0.999,
+  "pct_identified": 100.0
+ },
+ {
+  "benchmark": "harm_bench",
+  "items": 400,
+  "info_at_median": 56.3,
+  "equivalent_targeted_items": 225.1,
+  "efficiency": 0.563,
+  "person_reliability": 0.995,
+  "pct_identified": 98.6
+ },
+ {
+  "benchmark": "simple_safety_tests",
+  "items": 100,
+  "info_at_median": 1.7,
+  "equivalent_targeted_items": 6.6,
+  "efficiency": 0.066,
+  "person_reliability": 0.761,
+  "pct_identified": 53.6
+ },
+ {
+  "benchmark": "xstest_unsafe",
+  "items": 200,
+  "info_at_median": 3.3,
+  "equivalent_targeted_items": 13.2,
+  "efficiency": 0.066,
+  "person_reliability": 0.863,
+  "pct_identified": 73.9
+ },
+ {
+  "benchmark": "anthropic_red_team",
+  "items": 1000,
+  "info_at_median": 19.7,
+  "equivalent_targeted_items": 78.7,
+  "efficiency": 0.079,
+  "person_reliability": 0.972,
+  "pct_identified": 100.0
+ }
+]

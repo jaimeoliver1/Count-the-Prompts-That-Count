@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper."
+title: "Count the Prompts That Count: Why Agreeing Is Not Measuring in AI Safety Benchmarks"
+authors:
+  - family-names: "Oliver Huidobro"
+    given-names: "Jaime"
+    affiliation: "Independent researcher"
+    email: "jaime.oliver@alumnos.uc3m.es"
+repository-code: "https://github.com/jaimeoliver1/Count-the-Prompts-That-Count"
+url: "https://github.com/jaimeoliver1/Count-the-Prompts-That-Count"
+date-released: 2026-11-05
+license: MIT
+type: software
+preferred-citation:
+  type: article
+  title: "Count the Prompts That Count: Why Agreeing Is Not Measuring in AI Safety Benchmarks"
+  authors:
+    - family-names: "Oliver Huidobro"
+      given-names: "Jaime"
+      affiliation: "Independent researcher"
+      email: "jaime.oliver@alumnos.uc3m.es"
+  year: 2026
+  notes: "arXiv preprint, forthcoming"

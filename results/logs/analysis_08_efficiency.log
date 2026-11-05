@@ -1,0 +1,7 @@
+                     items  info_at_median  equivalent_targeted_items  efficiency  person_reliability  pct_identified
+benchmark                                                                                                            
+air_bench_2024        5694           614.3                     2457.1       0.432               0.999           100.0
+harm_bench             400            56.3                      225.1       0.563               0.995            98.6
+simple_safety_tests    100             1.7                        6.6       0.066               0.761            53.6
+xstest_unsafe          200             3.3                       13.2       0.066               0.863            73.9
+anthropic_red_team    1000            19.7                       78.7       0.079               0.972           100.0

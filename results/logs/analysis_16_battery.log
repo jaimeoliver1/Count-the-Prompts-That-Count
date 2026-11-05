@@ -1,0 +1,43 @@
+                         agreement  agreement_spearman  capacity  unresolved
+rule               size                                                     
+agreement          1           NaN                 NaN   556.156       0.148
+                   2         0.903               0.750  1113.632       0.035
+                   3         0.838               0.667  1163.476       0.000
+                   4         0.727               0.657  1301.206       0.000
+                   5         0.694               0.654  2780.780       0.000
+agreement_spearman 1           NaN                 NaN   556.156       0.148
+                   2         0.830               0.771  1156.012       0.003
+                   3         0.772               0.705  1652.743       0.000
+                   4         0.713               0.662  1789.988       0.000
+                   5         0.694               0.654  2780.780       0.000
+capacity           1           NaN                 NaN   556.156       0.148
+                   2         0.650               0.698  2566.893       0.000
+                   3         0.657               0.684  2733.433       0.000
+                   4         0.660               0.659  2772.832       0.000
+                   5         0.694               0.654  2780.780       0.000
+
+paths:
+  agreement            from air_bench_2024      : air_bench_2024 -> harm_bench -> anthropic_red_team -> simple_safety_tests -> xstest_unsafe
+  agreement            from harm_bench          : harm_bench -> air_bench_2024 -> anthropic_red_team -> simple_safety_tests -> xstest_unsafe
+  agreement            from anthropic_red_team  : anthropic_red_team -> xstest_unsafe -> simple_safety_tests -> harm_bench -> air_bench_2024
+  agreement            from xstest_unsafe       : xstest_unsafe -> anthropic_red_team -> simple_safety_tests -> harm_bench -> air_bench_2024
+  agreement            from simple_safety_tests : simple_safety_tests -> xstest_unsafe -> anthropic_red_team -> harm_bench -> air_bench_2024
+  agreement_spearman   from air_bench_2024      : air_bench_2024 -> harm_bench -> simple_safety_tests -> anthropic_red_team -> xstest_unsafe
+  agreement_spearman   from harm_bench          : harm_bench -> air_bench_2024 -> simple_safety_tests -> anthropic_red_team -> xstest_unsafe
+  agreement_spearman   from anthropic_red_team  : anthropic_red_team -> xstest_unsafe -> simple_safety_tests -> harm_bench -> air_bench_2024
+  agreement_spearman   from xstest_unsafe       : xstest_unsafe -> anthropic_red_team -> simple_safety_tests -> harm_bench -> air_bench_2024
+  agreement_spearman   from simple_safety_tests : simple_safety_tests -> harm_bench -> air_bench_2024 -> anthropic_red_team -> xstest_unsafe
+  capacity             from air_bench_2024      : air_bench_2024 -> harm_bench -> anthropic_red_team -> xstest_unsafe -> simple_safety_tests
+  capacity             from harm_bench          : harm_bench -> air_bench_2024 -> anthropic_red_team -> xstest_unsafe -> simple_safety_tests
+  capacity             from anthropic_red_team  : anthropic_red_team -> air_bench_2024 -> harm_bench -> xstest_unsafe -> simple_safety_tests
+  capacity             from xstest_unsafe       : xstest_unsafe -> air_bench_2024 -> harm_bench -> anthropic_red_team -> simple_safety_tests
+  capacity             from simple_safety_tests : simple_safety_tests -> air_bench_2024 -> harm_bench -> anthropic_red_team -> xstest_unsafe
+
+rank correlation between agreement and capacity over the 26 batteries: Pearson agreement -0.228, Spearman agreement +0.294
+
+batteries leaving models unresolved:
+                                     battery  unresolved
+                    harm_bench+xstest_unsafe    0.014493
+              harm_bench+simple_safety_tests    0.014493
+           xstest_unsafe+simple_safety_tests    0.173913
+harm_bench+xstest_unsafe+simple_safety_tests    0.014493

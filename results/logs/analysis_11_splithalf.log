@@ -1,0 +1,36 @@
+================================================================================
+WITHIN a suite: split its items into two random halves, treat them as two benchmarks
+================================================================================
+suite                  n halves   model%   bench%  interaction%
+air_bench_2024                2    99.7%     0.1%          0.0%
+harm_bench                    2    97.9%     0.5%          0.1%
+simple_safety_tests           2    89.3%     0.8%          0.9%
+xstest_unsafe                 2    95.4%     0.5%          0.2%
+anthropic_red_team            2    97.2%     0.3%          0.3%
+
+================================================================================
+BETWEEN suites: the real five-benchmark design, and every pair
+================================================================================
+all five suites                                   17.1%    60.6%         22.1%
+air_bench_2024 ~ harm_bench                       74.1%    11.1%         14.3%
+air_bench_2024 ~ simple_safety_tests               9.0%    74.3%         16.6%
+air_bench_2024 ~ xstest_unsafe                     6.8%    74.9%         18.3%
+air_bench_2024 ~ anthropic_red_team                4.8%    76.7%         18.5%
+harm_bench ~ simple_safety_tests                  15.5%    54.8%         29.1%
+harm_bench ~ xstest_unsafe                        12.3%    55.8%         31.6%
+harm_bench ~ anthropic_red_team                    8.6%    58.1%         33.0%
+simple_safety_tests ~ xstest_unsafe               94.2%     0.1%          2.2%
+simple_safety_tests ~ anthropic_red_team          75.9%     0.6%         19.5%
+xstest_unsafe ~ anthropic_red_team                79.5%     0.0%         18.6%
+
+================================================================================
+VERDICT
+================================================================================
+mean interaction from splitting ONE suite in half          :   0.3%
+  (unsaturated suites only)                                :   0.0%
+interaction between the two unsaturated REAL suites        :  14.3%
+interaction across all five real suites                    :  22.1%
+
+ratio, real suites vs two halves of one suite (unsaturated): 463.1x
+
+written: results/splithalf.json

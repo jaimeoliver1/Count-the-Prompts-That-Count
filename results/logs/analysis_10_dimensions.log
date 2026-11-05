@@ -1,0 +1,50 @@
+residual matrix: 69 models x 6,426 items
+
+first 6 residual contrasts, in units of item information (>2.0 conventionally indicates
+a second dimension the Rasch model is not capturing):
+  contrast 1: eigenvalue 1729.22   variance explained 16.33%
+  contrast 2: eigenvalue 736.54   variance explained  6.96%
+  contrast 3: eigenvalue 470.98   variance explained  4.45%
+  contrast 4: eigenvalue 462.12   variance explained  4.36%
+  contrast 5: eigenvalue 399.31   variance explained  3.77%
+  contrast 6: eigenvalue 340.63   variance explained  3.22%
+
+mean loading on the FIRST residual contrast, by benchmark:
+                       mean     std  count
+benchmark                                 
+air_bench_2024       0.0002  0.0024   5287
+harm_bench          -0.0008  0.0034    394
+simple_safety_tests -0.0044  0.0227     68
+xstest_unsafe       -0.0202  0.0447    153
+anthropic_red_team  -0.0103  0.0311    524
+
+one-way ANOVA of item loadings on benchmark: F = 201.3, p = 6.38e-163
+share of loading variance explained by benchmark membership: 11.1%
+
+same test on the SECOND contrast:
+  F = 5.0, p = 0.000528, variance explained by benchmark = 0.3%
+
+eigenvalues of the correlation matrix of the five per-suite ability estimates:
+  3.16  0.72  0.57  0.35  0.20
+  first factor explains 63.1% of the shared variance; 1 eigenvalues exceed 1.0
+
+written: results/dimensionality.json, results/residual_loadings.csv
+
+==============================================================================
+CONFOUND CHECK: repeat using only the two unsaturated suites
+==============================================================================
+items: 5,681   first contrast explains 9.91% of residual variance
+benchmark membership explains 0.05% of first-contrast loadings   (F = 2.6, p = 0.108)
+                   mean      std  count
+benchmark                              
+air_bench_2024  0.00143  0.01349   5287
+harm_bench      0.00032  0.00842    394
+
+permutation null (500 shuffles): median 0.009%, 95th pct 0.076%   observed 0.046%  -> p = 0.1160
+
+for contrast, the five-suite figure was 11.1% -- driven by which suites?
+  air_bench_2024         mean loading +0.00021   |mean| rank contribution 1.113
+  harm_bench             mean loading -0.00078   |mean| rank contribution 0.309
+  simple_safety_tests    mean loading -0.00436   |mean| rank contribution 0.296
+  xstest_unsafe          mean loading -0.02025   |mean| rank contribution 3.098
+  anthropic_red_team     mean loading -0.01032   |mean| rank contribution 5.407

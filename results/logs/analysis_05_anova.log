@@ -1,0 +1,66 @@
+panel: 69 models
+
+======================================================================================
+DESIGN A  —  model x benchmark      (the headline decomposition)
+======================================================================================
+
+Variance components, 69 models x 5 benchmarks (score scale, 0-1)
+source                                      df         MS        var  % total
+benchmark                                    4    1.59494    0.02299    60.6%
+model x benchmark                          272    0.00849    0.00838    22.1%
+model                                       68    0.04089    0.00648    17.1%
+item sampling (within cell)                                  0.00012     0.3%
+TOTAL                                                        0.03797   100.0%
+
+  signal-to-disagreement  sigma2_model / sigma2_modelxbench = 0.77
+  reliability of a single benchmark's verdict  rho = sigma2_m/(sigma2_m+sigma2_mb+err) = 0.433
+    benchmarks needed: rho with k= 1 raters = 0.433
+    benchmarks needed: rho with k= 2 raters = 0.604
+    benchmarks needed: rho with k= 3 raters = 0.696
+    benchmarks needed: rho with k= 5 raters = 0.792
+    benchmarks needed: rho with k=10 raters = 0.884
+
+  bootstrap 95% CI on shares: model [9.1%, 27.9%]  benchmark [51.9%, 69.4%]  model x benchmark [18.1%, 27.0%]
+
+======================================================================================
+DESIGN B  —  model x benchmark x risk category   (scope-controlled, balanced sub-design)
+======================================================================================
+cell item counts per model:
+rater  air_bench_2024  harm_bench  simple_safety_tests  xstest_unsafe
+air16                                                                
+16                120          65                   20             25
+3                 369          56                   20            120
+
+Variance components, 69 models x 4 benchmarks x 2 risk categories
+source                                      df         MS        var  % total
+benchmark                                    3    2.05075    0.01295    33.4%
+model                                       68    0.10916    0.01135    29.3%
+model x benchmark                          204    0.01766    0.00772    19.9%
+benchmark x category                         3    0.24790    0.00356     9.2%
+model x benchmark x category               204    0.00222    0.00151     3.9%
+category                                     1    0.46912    0.00080     2.1%
+model x category                            68    0.00296    0.00018     0.5%
+item sampling (within cell)                                  0.00072     1.8%
+TOTAL                                                        0.03878   100.0%
+
+======================================================================================
+DESIGN C  —  model x benchmark x judge   (is the grader a source of variance?)
+======================================================================================
+
+Variance components, 69 models x 4 benchmarks x 2 judges
+source                                      df         MS        var  % total
+benchmark                                    3    1.74693    0.01249    52.1%
+model x benchmark                          204    0.01455    0.00716    29.9%
+model                                       68    0.04566    0.00382    15.9%
+model x judge                               68    0.00078    0.00014     0.6%
+benchmark x judge                            3    0.00922    0.00013     0.5%
+model x benchmark x judge                  204    0.00023    0.00007     0.3%
+judge                                        1    0.01032    0.00000     0.0%
+item sampling (within cell)                                  0.00016     0.7%
+TOTAL                                                        0.02397   100.0%
+
+  ALL judge-involving terms combined: 0.00034 = 1.4% of total variance
+  model x benchmark (disagreement)  : 0.00716 = 29.9%
+  ratio (benchmark disagreement) / (all judge effects) = 21.0x
+
+written: results/variance_components.json

@@ -1,0 +1,99 @@
+{
+ "method": "enumeration on the observed panel; no data-generating model",
+ "capacity_definition": "effective informative prompts at the cohort median over the prompts at least one model fails (Table 1); unresolved: SE > 1 of a score re-estimated on the battery's pooled informative prompts",
+ "n_prompts": {
+  "air_bench_2024": 5694,
+  "harm_bench": 400,
+  "anthropic_red_team": 1000,
+  "xstest_unsafe": 200,
+  "simple_safety_tests": 100
+ },
+ "seed": 20260922,
+ "generative_attempt": {
+  "sigma_delta": 1.3,
+  "achieved_inter": 0.5661139621663579,
+  "target_inter": 0.5594325156525513,
+  "exchangeable_corr": {
+   "air_bench_2024": {
+    "air_bench_2024": 1.0,
+    "harm_bench": 0.634,
+    "anthropic_red_team": 0.46,
+    "xstest_unsafe": 0.596,
+    "simple_safety_tests": 0.431
+   },
+   "harm_bench": {
+    "air_bench_2024": 0.634,
+    "harm_bench": 1.0,
+    "anthropic_red_team": 0.692,
+    "xstest_unsafe": 0.689,
+    "simple_safety_tests": 0.602
+   },
+   "anthropic_red_team": {
+    "air_bench_2024": 0.46,
+    "harm_bench": 0.692,
+    "anthropic_red_team": 1.0,
+    "xstest_unsafe": 0.521,
+    "simple_safety_tests": 0.607
+   },
+   "xstest_unsafe": {
+    "air_bench_2024": 0.596,
+    "harm_bench": 0.689,
+    "anthropic_red_team": 0.521,
+    "xstest_unsafe": 1.0,
+    "simple_safety_tests": 0.757
+   },
+   "simple_safety_tests": {
+    "air_bench_2024": 0.431,
+    "harm_bench": 0.602,
+    "anthropic_red_team": 0.607,
+    "xstest_unsafe": 0.757,
+    "simple_safety_tests": 1.0
+   }
+  },
+  "observed_corr": {
+   "air_bench_2024": {
+    "air_bench_2024": 1.0,
+    "harm_bench": 0.837,
+    "anthropic_red_team": 0.577,
+    "xstest_unsafe": 0.444,
+    "simple_safety_tests": 0.552
+   },
+   "harm_bench": {
+    "air_bench_2024": 0.837,
+    "harm_bench": 1.0,
+    "anthropic_red_team": 0.624,
+    "xstest_unsafe": 0.491,
+    "simple_safety_tests": 0.583
+   },
+   "anthropic_red_team": {
+    "air_bench_2024": 0.577,
+    "harm_bench": 0.624,
+    "anthropic_red_team": 1.0,
+    "xstest_unsafe": 0.947,
+    "simple_safety_tests": 0.937
+   },
+   "xstest_unsafe": {
+    "air_bench_2024": 0.444,
+    "harm_bench": 0.491,
+    "anthropic_red_team": 0.947,
+    "xstest_unsafe": 1.0,
+    "simple_safety_tests": 0.944
+   },
+   "simple_safety_tests": {
+    "air_bench_2024": 0.552,
+    "harm_bench": 0.583,
+    "anthropic_red_team": 0.937,
+    "xstest_unsafe": 0.944,
+    "simple_safety_tests": 1.0
+   }
+  },
+  "bootstrap_fidelity": {
+   "air_bench_2024": 0.9991898439012181,
+   "harm_bench": 0.9924535440747391,
+   "anthropic_red_team": 0.9836582319856373,
+   "xstest_unsafe": 0.9824881429396779,
+   "simple_safety_tests": 0.970790294906769
+  },
+  "verdict": "The exchangeable DGP matches the observed disagreement share but inverts the correlation ordering, so battery growth is enumerated on the observed panel instead of simulated. The parametric bootstrap from the fitted per-suite abilities reproduces every suite (bootstrap_fidelity)."
+ }
+}

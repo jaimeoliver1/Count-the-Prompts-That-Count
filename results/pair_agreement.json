@@ -1,0 +1,158 @@
+{
+ "s_med": 1.2583224612509771,
+ "effective_informative_prompts": {
+  "air_bench_2024": 2457.1381608721786,
+  "harm_bench": 225.13049724951793,
+  "simple_safety_tests": 6.628857554282672,
+  "xstest_unsafe": 13.227714274467969,
+  "anthropic_red_team": 78.65506206080693
+ },
+ "resamples": 4000,
+ "seed": 23,
+ "unresolved_share": {
+  "air_bench_2024": 0.0,
+  "harm_bench": 0.01449275362318836,
+  "simple_safety_tests": 0.46376811594202894,
+  "xstest_unsafe": 0.26086956521739135,
+  "anthropic_red_team": 0.0
+ },
+ "rank_correlation_agreement_vs_weaker_capacity": {
+  "pearson": -0.08898984166292194,
+  "spearman": -0.03178208630818641,
+  "kendall": -0.17162326606420664
+ },
+ "paired_differences_vs_air_bench_harm_bench": {
+  "air_bench_2024~harm_bench": {
+   "pearson_minus_ref": [
+    0.0,
+    0.0
+   ],
+   "spearman_minus_ref": [
+    0.0,
+    0.0
+   ],
+   "pearson_minus_ref_point": 0.0,
+   "spearman_minus_ref_point": 0.0
+  },
+  "air_bench_2024~simple_safety_tests": {
+   "pearson_minus_ref": [
+    -0.37652195577660275,
+    -0.08497996744717047
+   ],
+   "spearman_minus_ref": [
+    -0.3435516202050555,
+    -0.013275896054808094
+   ],
+   "pearson_minus_ref_point": -0.2855259057697116,
+   "spearman_minus_ref_point": -0.1674209624727121
+  },
+  "air_bench_2024~xstest_unsafe": {
+   "pearson_minus_ref": [
+    -0.540062805753899,
+    -0.17074244964090698
+   ],
+   "spearman_minus_ref": [
+    -0.4834421314035992,
+    -0.059226834556858156
+   ],
+   "pearson_minus_ref_point": -0.39319601959316,
+   "spearman_minus_ref_point": -0.25936585681568647
+  },
+  "air_bench_2024~anthropic_red_team": {
+   "pearson_minus_ref": [
+    -0.35284654888995937,
+    -0.10494539118612345
+   ],
+   "spearman_minus_ref": [
+    -0.4392050942350746,
+    -0.07781804974726313
+   ],
+   "pearson_minus_ref_point": -0.2603919903137,
+   "spearman_minus_ref_point": -0.2457447705180027
+  },
+  "harm_bench~simple_safety_tests": {
+   "pearson_minus_ref": [
+    -0.3355984291707622,
+    -0.07076451387017271
+   ],
+   "spearman_minus_ref": [
+    -0.26830964986333405,
+    -0.025117340655124727
+   ],
+   "pearson_minus_ref_point": -0.25470883838745106,
+   "spearman_minus_ref_point": -0.13220173126294577
+  },
+  "harm_bench~xstest_unsafe": {
+   "pearson_minus_ref": [
+    -0.4599570849538059,
+    -0.12178107153593129
+   ],
+   "spearman_minus_ref": [
+    -0.42126162022092334,
+    -0.08840323421650675
+   ],
+   "pearson_minus_ref_point": -0.346523314991456,
+   "spearman_minus_ref_point": -0.23606208786221639
+  },
+  "harm_bench~anthropic_red_team": {
+   "pearson_minus_ref": [
+    -0.2975132034666551,
+    -0.05706451179447394
+   ],
+   "spearman_minus_ref": [
+    -0.40320365879466913,
+    -0.06941795254182491
+   ],
+   "pearson_minus_ref_point": -0.21299527929819562,
+   "spearman_minus_ref_point": -0.23123328496865792
+  },
+  "simple_safety_tests~xstest_unsafe": {
+   "pearson_minus_ref": [
+    -0.2235816644967251,
+    0.18679080849497245
+   ],
+   "spearman_minus_ref": [
+    -0.41463399139501944,
+    -0.08135943229103082
+   ],
+   "pearson_minus_ref_point": 0.10687773620625118,
+   "spearman_minus_ref_point": -0.23375198540069064
+  },
+  "simple_safety_tests~anthropic_red_team": {
+   "pearson_minus_ref": [
+    -0.17344999143015025,
+    0.17606823110072892
+   ],
+   "spearman_minus_ref": [
+    -0.3519949302807462,
+    -0.04544079052941631
+   ],
+   "pearson_minus_ref_point": 0.09929350858147512,
+   "spearman_minus_ref_point": -0.18716474691003948
+  },
+  "xstest_unsafe~anthropic_red_team": {
+   "pearson_minus_ref": [
+    -0.036831745000052867,
+    0.189636440703657
+   ],
+   "spearman_minus_ref": [
+    -0.23307243192651847,
+    0.03802672663038917
+   ],
+   "pearson_minus_ref_point": 0.10992426489773133,
+   "spearman_minus_ref_point": -0.0886464873929731
+  }
+ },
+ "restriction_removes": {
+  "air_bench_2024~simple_safety_tests": 32,
+  "harm_bench~simple_safety_tests": 32,
+  "simple_safety_tests~anthropic_red_team": 32,
+  "simple_safety_tests~xstest_unsafe": 37,
+  "air_bench_2024~xstest_unsafe": 18,
+  "harm_bench~xstest_unsafe": 18,
+  "xstest_unsafe~anthropic_red_team": 18,
+  "air_bench_2024~anthropic_red_team": 0,
+  "harm_bench~anthropic_red_team": 1,
+  "air_bench_2024~harm_bench": 1
+ }
+}

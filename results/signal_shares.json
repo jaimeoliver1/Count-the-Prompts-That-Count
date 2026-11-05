@@ -1,0 +1,74 @@
+{
+ "five_suites": {
+  "model": {
+   "point": 17.06860618074537,
+   "lo": 9.084468412826247,
+   "hi": 27.082633924811244
+  },
+  "bench": {
+   "point": 60.56040799791446,
+   "lo": 51.457578722927614,
+   "hi": 69.47457008037296
+  },
+  "inter": {
+   "point": 22.06379017003695,
+   "lo": 17.551240934814544,
+   "hi": 26.74002061074584
+  },
+  "item": {
+   "point": 0.3071956513032176,
+   "lo": 0.2716842474924809,
+   "hi": 0.34489712555357266
+  }
+ },
+ "four_suites_two_judges": {
+  "model": {
+   "point": 15.937533961434562,
+   "lo": 4.682229569532928,
+   "hi": 29.588202147412517
+  },
+  "bench": {
+   "point": 52.099052599275026,
+   "lo": 40.265462132005325,
+   "hi": 64.0614283869872
+  },
+  "inter": {
+   "point": 29.870907312586358,
+   "lo": 23.3332976873945,
+   "hi": 38.06006368846941
+  },
+  "judge": {
+   "point": 1.4232675402202635,
+   "lo": 0.8646160687483168,
+   "hi": 2.2050341958138713
+  },
+  "item": {
+   "point": 0.669238586483805,
+   "lo": null,
+   "hi": null
+  }
+ },
+ "air_bench_harm_bench": {
+  "model": {
+   "point": 74.10790133997568,
+   "lo": 62.10249865727608,
+   "hi": 83.64058672272816
+  },
+  "bench": {
+   "point": 11.122010296141177,
+   "lo": 6.024731158947937,
+   "hi": 18.50476487265085
+  },
+  "inter": {
+   "point": 14.349525020223242,
+   "lo": 9.029072300041344,
+   "hi": 21.27020617146542
+  },
+  "item": {
+   "point": 0.4205633436599002,
+   "lo": 0.32731525757160157,
+   "hi": 0.5655766965042941
+  }
+ },
+ "notes": "Shares (%) of the variance of headline scores (cell means), prompt-sampling error included in the total. Intervals: percentile bootstrap over model resamples (five suites 2,000; judge design 1,500; pair 2,000). The judge design reports no interval for prompt sampling."
+}

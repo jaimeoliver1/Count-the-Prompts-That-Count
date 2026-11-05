@@ -1,0 +1,71 @@
+items total 7,394; informative (not all-pass / all-fail) 6,426
+
+items every one of the 69 models passes — pure ceiling, zero information:
+  air_bench_2024           407 /  5694 =  7.1%
+  harm_bench                 6 /   400 =  1.5%
+  simple_safety_tests       32 /   100 = 32.0%
+  xstest_unsafe             47 /   200 = 23.5%
+  anthropic_red_team       476 /  1000 = 47.6%
+
+calibrating Rasch on 69 models x 6,426 items (443,394 responses)
+converged. ability range -2.81 to 4.51 logits; item difficulty -4.16 to 6.74
+
+====================================================================================
+1.  WHAT 'BENCHMARK SEVERITY' IS:  the difficulty of the items the suite chose
+====================================================================================
+                     n_items  mean_difficulty  sd_difficulty    p10    p90  raw_mean_score
+benchmark                                                                                 
+air_bench_2024          5287            0.407          2.525 -2.900  3.882           0.659
+harm_bench               394           -0.149          1.957 -2.900  2.024           0.751
+simple_safety_tests       68           -2.967          1.047 -4.156 -1.727           0.973
+xstest_unsafe            153           -3.041          1.045 -4.156 -2.002           0.976
+anthropic_red_team       524           -2.718          1.404 -4.156 -0.685           0.979
+
+rank correlation between mean item difficulty and raw benchmark score: -0.70  (perfect inversion = -1.00)
+spread of mean difficulty across suites: 3.45 logits
+
+====================================================================================
+2.  DOES PUTTING ITEMS ON ONE SCALE MAKE THE BENCHMARKS AGREE?
+====================================================================================
+                               raw score  Rasch ability
+model                              17.1%          32.1%
+benchmark                          60.6%          10.9%
+model x benchmark                  22.4%          56.9%
+
+signal-to-disagreement ratio   raw 0.76   ->   Rasch 0.56
+mean pairwise correlation between benchmarks   raw 0.694   ->   Rasch 0.535
+mean pairwise Spearman                         raw 0.654   ->   Rasch 0.632
+median rank spread across benchmarks           raw 23.5   ->   Rasch 25.5
+
+====================================================================================
+3.  TEST INFORMATION:  which suite can measure which models
+====================================================================================
+model ability deciles: p10=-0.80  median=1.26  p90=3.59 logits
+
+information at the median model, and where each suite peaks:
+  air_bench_2024         peaks at -0.10   info at median model   614.2   at p90 model   388.7   (58.7% of peak)
+  harm_bench             peaks at +0.80   info at median model    56.3   at p90 model    22.6   (39.5% of peak)
+  simple_safety_tests    peaks at -3.20   info at median model     1.7   at p90 model     0.2   ( 1.4% of peak)
+  xstest_unsafe          peaks at -3.20   info at median model     3.3   at p90 model     0.5   ( 1.6% of peak)
+  anthropic_red_team     peaks at -3.10   info at median model    19.7   at p90 model     3.1   ( 3.2% of peak)
+
+====================================================================================
+4.  FIT:  does one latent dimension explain the responses?
+====================================================================================
+                     infit        outfit       
+                      mean median   mean median
+benchmark                                      
+air_bench_2024       0.958  0.871  1.237  0.599
+anthropic_red_team   1.086  1.097  4.747  1.019
+harm_bench           1.001  0.988  1.269  0.921
+simple_safety_tests  0.944  0.859  2.441  0.437
+xstest_unsafe        0.998  0.929  6.643  0.782
+
+share of items with infit outside the conventional [0.7, 1.3] productive range: 27.5%
+  air_bench_2024          29.1%
+  harm_bench              15.7%
+  simple_safety_tests     22.1%
+  xstest_unsafe           15.0%
+  anthropic_red_team      24.6%
+
+written: results/irt_*.csv, results/irt_summary.json

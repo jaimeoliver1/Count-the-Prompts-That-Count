@@ -1,0 +1,10 @@
+quantity,value
+n_models,69.0
+theta_skew,-0.1748106260182706
+theta_kurtosis,-0.8066478133451485
+shapiro_p,0.15520921607634852
+raw_skew_air_bench_2024,-0.39978940845783006
+raw_skew_harm_bench,-0.45203222096874324
+raw_skew_simple_safety_tests,-5.4633831272804505
+raw_skew_xstest_unsafe,-6.379478550353273
+raw_skew_anthropic_red_team,-4.678714448385329

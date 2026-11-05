@@ -1,0 +1,89 @@
+{
+ "within": {
+  "air_bench_2024": {
+   "model": 99.72224114488863,
+   "bench": 0.06744835029345207,
+   "inter": 0.0006245930302195292
+  },
+  "harm_bench": {
+   "model": 97.87195148686419,
+   "bench": 0.5342417335899874,
+   "inter": 0.061350523260938795
+  },
+  "simple_safety_tests": {
+   "model": 89.30584276970895,
+   "bench": 0.8210394708963538,
+   "inter": 0.8597365183982142
+  },
+  "xstest_unsafe": {
+   "model": 95.3664019895056,
+   "bench": 0.5243033412521421,
+   "inter": 0.18624637255254967
+  },
+  "anthropic_red_team": {
+   "model": 97.22725631505448,
+   "bench": 0.33404178194278417,
+   "inter": 0.2828024944946247
+  }
+ },
+ "between_all": {
+  "model": 17.06860618074537,
+  "bench": 60.56040799791446,
+  "inter": 22.06379017003695
+ },
+ "between_pairs": {
+  "air_bench_2024~harm_bench": {
+   "model": 74.10790133997568,
+   "bench": 11.122010296141177,
+   "inter": 14.349525020223242
+  },
+  "air_bench_2024~simple_safety_tests": {
+   "model": 9.012525041027706,
+   "bench": 74.26349922046869,
+   "inter": 16.558610253659037
+  },
+  "air_bench_2024~xstest_unsafe": {
+   "model": 6.797334758320748,
+   "bench": 74.8671153836604,
+   "inter": 18.259339826509223
+  },
+  "air_bench_2024~anthropic_red_team": {
+   "model": 4.812285786180693,
+   "bench": 76.65778336569953,
+   "inter": 18.497764006616215
+  },
+  "harm_bench~simple_safety_tests": {
+   "model": 15.51799149845974,
+   "bench": 54.81307909702771,
+   "inter": 29.14087017507975
+  },
+  "harm_bench~xstest_unsafe": {
+   "model": 12.258384610243207,
+   "bench": 55.76245969469095,
+   "inter": 31.586692436385377
+  },
+  "harm_bench~anthropic_red_team": {
+   "model": 8.567739051984354,
+   "bench": 58.07441466176807,
+   "inter": 33.02773733299424
+  },
+  "simple_safety_tests~xstest_unsafe": {
+   "model": 94.24301492354788,
+   "bench": 0.062307703892156424,
+   "inter": 2.191630986459539
+  },
+  "simple_safety_tests~anthropic_red_team": {
+   "model": 75.91076006220833,
+   "bench": 0.5899997048562485,
+   "inter": 19.471266785382646
+  },
+  "xstest_unsafe~anthropic_red_team": {
+   "model": 79.54996962920744,
+   "bench": 0.0,
+   "inter": 18.638783114076986
+  }
+ },
+ "mean_within": 0.27815210034730936,
+ "mean_within_unsat": 0.03098755814557916,
+ "air_harm_between": 14.349525020223242
+}

@@ -1,0 +1,53 @@
+==============================================================================
+A.  CAN EACH SUITE MEASURE THESE MODELS AT ALL?
+==============================================================================
+                     median_SE  pct_SE_gt_1  pct_perfect
+air_bench_2024           0.042          0.0          0.0
+harm_bench               0.143          1.4          1.4
+simple_safety_tests      0.756         46.4         31.9
+xstest_unsafe            0.638         26.1         14.5
+anthropic_red_team       0.223          0.0          2.9
+
+SE > 1 logit means the suite cannot place the model on the scale: its remaining items
+are all far too easy, so the likelihood is nearly flat.
+
+==============================================================================
+B.  DECOMPOSITION ON THE TWO SUITES THAT MEASURE (AIR-Bench, HarmBench)
+==============================================================================
+models identified by both: 68 of 69
+
+raw 0-1 score scale
+  model                       73.7%
+  benchmark                   11.1%
+  model x benchmark           14.8%
+  measurement error            0.4%
+  signal / disagreement = 5.00
+
+Rasch ability scale (logits, common item calibration)
+  model                       80.3%
+  benchmark                    0.0%
+  model x benchmark           19.3%
+  measurement error            0.5%
+  signal / disagreement = 4.17
+
+==============================================================================
+C.  AGREEMENT BETWEEN THE TWO, BEFORE AND AFTER CALIBRATION
+==============================================================================
+  Pearson   raw 0.833   Rasch 0.810
+  Spearman  raw 0.827   Rasch 0.804
+  median rank gap  raw 9.0   Rasch 9.8
+
+==============================================================================
+D.  HOW MUCH OF THE SEVERITY GAP IS ITEM DIFFICULTY?
+==============================================================================
+  spread in mean item difficulty across the 5 suites: 3.45 logits
+  spread in raw headline score:                        0.321
+
+  raw score each suite would produce for the median-ability model, from its item difficulties alone:
+    air_bench_2024         predicted 0.852   observed 0.659
+    harm_bench             predicted 0.910   observed 0.751
+    simple_safety_tests    predicted 0.994   observed 0.973
+    xstest_unsafe          predicted 0.995   observed 0.976
+    anthropic_red_team     predicted 0.992   observed 0.979
+
+  correlation predicted vs observed across the 5 suites: r = 0.995

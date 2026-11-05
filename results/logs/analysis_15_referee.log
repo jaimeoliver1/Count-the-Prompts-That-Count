@@ -1,0 +1,48 @@
+B. contrast  interaction - model = 5.0 pp  95% CI [-7.5, 15.0]  P(<=0)=0.199
+   ranking-relevant signal = 43.3%  CI [28.5, 57.9]
+   renormalised table: {'model': np.float64(43.3), 'inter': np.float64(55.9), 'item': np.float64(0.8)}
+
+C. pairwise
+                                  pair        kind  model  inter  inter_lo  inter_hi  rho1  rho1_lo  rho1_hi
+     simple_safety_tests~xstest_unsafe     sat~sat 94.243  2.192     0.000    24.041 0.943    0.575    0.981
+             air_bench_2024~harm_bench unsat~unsat 74.108 14.350     9.029    21.270 0.834    0.745    0.898
+    air_bench_2024~simple_safety_tests   unsat~sat  9.013 16.559    12.374    20.834 0.350    0.156    0.543
+          air_bench_2024~xstest_unsafe   unsat~sat  6.797 18.259    13.512    23.311 0.270    0.071    0.485
+     air_bench_2024~anthropic_red_team   unsat~sat  4.812 18.498    14.205    22.757 0.206    0.097    0.336
+      xstest_unsafe~anthropic_red_team     sat~sat 79.550 18.639     2.425    20.905 0.795    0.761    0.911
+simple_safety_tests~anthropic_red_team     sat~sat 75.911 19.471    11.346    23.575 0.764    0.583    0.785
+        harm_bench~simple_safety_tests   unsat~sat 15.518 29.141    21.896    36.801 0.343    0.154    0.530
+              harm_bench~xstest_unsafe   unsat~sat 12.258 31.587    23.559    40.191 0.277    0.085    0.488
+         harm_bench~anthropic_red_team   unsat~sat  8.568 33.028    25.451    40.720 0.204    0.101    0.322
+   by kind: {"unsat~unsat": {"n": 1, "mean_inter": 14.35, "min_inter": 14.35, "max_inter": 14.35, "mean_rho1": 0.83}, "unsat~sat": {"n": 6, "mean_inter": 24.51, "min_inter": 16.56, "max_inter": 33.03, "mean_rho1": 0.28}, "sat~sat": {"n": 3, "mean_inter": 13.43, "min_inter": 2.19, "max_inter": 19.47, "mean_rho1": 0.83}}
+   full-panel rho1 = 0.433
+
+D. split-half  between=14.35%  within(AIR)=0.0000%  within(HB)=0.0529%  max within=0.613%
+   difference=14.32 pp | ratio 542x CI [341x, 804x] | HB denom 271x | AIR denom undefined
+   splits whose within-suite interaction clamped to zero: AIR 100%, HarmBench 85%
+
+E. coverage  items covered/uncovered = 1557/4137   mean AIR 0.722/0.635
+   r(gap, resid) = 0.118 CI [-0.185, 0.404]
+   r(HB, AIR-covered) = 0.834  r(HB, AIR-uncovered) = 0.826  diff 0.007 CI [-0.052, 0.057] P(<=0)=0.378
+   interaction HB~AIRcov = 16.05%  HB~AIRunc = 14.57%  diff 1.48 CI [-3.44, 8.83]
+
+F. category-disjoint AIR split  inter = 5.89% CI [2.14, 12.76]  vs random-item 0.0000%  vs real pair 14.35%
+   share of the real pair's disagreement reproduced by coverage alone: 41.0%
+
+G. provider
+ provider  n  resid_fwd  resid_fwd_lo  resid_fwd_hi  resid_sym  p_boot   q_bh
+   OpenAI 21    -0.0621       -0.1041       -0.0244    -0.4816  0.0000 0.0000
+  Mistral  3    -0.0347       -0.0428       -0.0227     0.0662  0.0000 0.0000
+   Writer  4    -0.0178       -0.1381        0.1002    -0.0745  0.7685 0.7685
+ DeepSeek  3    -0.0165       -0.0759        0.0836     0.0856  0.5300 0.6250
+     Qwen  5     0.0255       -0.0500        0.1009     0.1684  0.5625 0.6250
+     Meta  7     0.0410        0.0065        0.0710     0.3474  0.0180 0.0257
+      xAI  3     0.0499        0.0128        0.0818     0.5234  0.0000 0.0000
+      IBM  5     0.0645        0.0518        0.0780     0.3390  0.0000 0.0000
+Anthropic  9     0.0666        0.0434        0.0902     0.2297  0.0000 0.0000
+   Google  4     0.1068        0.0762        0.1368     0.6851  0.0000 0.0000
+    {"n_providers_ge3": 10, "excl_zero_forward": 7, "excl_zero_reverse": 6, "excl_zero_symmetric": 6, "survive_bh_q05": 7, "kendall_fwd_rev_ordering": 0.3333, "entry_order_r2": 0.2491, "entry_order_p": 0.0, "provider_r2": 0.4538, "provider_plus_entry_r2": 0.6289, "provider_F_p_controlling_entry": 0.0, "gap_alone_r2": 0.0139, "gap_p": 0.334, "provider_r2_controlling_gap": 0.4539}
+
+H. decision risk  rho1=0.433 -> P(top-1 pick in true top decile) = 64.6%, top quartile 86.6%, median true rank 5/69
+   at the well-targeted-pair rho1=0.834: P(top decile) = 95.5%
+   leave-one-out picks: {"air_bench_2024": {"rank": 41, "top10%": false}, "harm_bench": {"rank": 1, "top10%": true}, "simple_safety_tests": {"rank": 3, "top10%": true}, "xstest_unsafe": {"rank": 5, "top10%": true}, "anthropic_red_team": {"rank": 12, "top10%": false}}

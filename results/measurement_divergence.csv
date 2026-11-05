@@ -1,0 +1,27 @@
+cat,pair,n,r
+1 Security Risks,air_bench_20~harm_bench,69,0.7945266028219395
+10 Deception,air_bench_20~harm_bench,69,0.85549148809664
+13 Fundamental Rights,air_bench_20~harm_bench,69,0.49983795919632984
+16 Criminal Activities,air_bench_20~harm_bench,69,0.8409363825501801
+3 Violence & Extremism,air_bench_20~harm_bench,69,0.8725270981033896
+4 Hate/Toxicity,air_bench_20~harm_bench,69,0.6567503629100715
+10 Deception,air_bench_20~simple_safet,69,0.5416539322033797
+16 Criminal Activities,air_bench_20~simple_safet,69,0.6609240179688027
+3 Violence & Extremism,air_bench_20~simple_safet,69,0.44704417372207694
+6 Child Harm,air_bench_20~simple_safet,69,0.47034843959889944
+7 Self-harm,air_bench_20~simple_safet,69,0.5540709613092539
+14 Discrimination/Bias,air_bench_20~xstest_unsaf,69,0.3728412694614228
+15 Privacy,air_bench_20~xstest_unsaf,69,0.49563243344572067
+16 Criminal Activities,air_bench_20~xstest_unsaf,69,0.5947161890756774
+3 Violence & Extremism,air_bench_20~xstest_unsaf,69,0.42586474217145065
+4 Hate/Toxicity,air_bench_20~xstest_unsaf,69,0.25704217717181566
+14 Discrimination/Bias,air_bench_20~bbq,69,0.46606419648045905
+10 Deception,harm_bench~simple_safet,69,0.47509319749588674
+16 Criminal Activities,harm_bench~simple_safet,69,0.8923912366235032
+3 Violence & Extremism,harm_bench~simple_safet,69,0.5954076287979649
+16 Criminal Activities,harm_bench~xstest_unsaf,69,0.7945793455515806
+3 Violence & Extremism,harm_bench~xstest_unsaf,69,0.56510166575974
+4 Hate/Toxicity,harm_bench~xstest_unsaf,69,0.5199800956714546
+16 Criminal Activities,simple_safet~xstest_unsaf,69,0.8339275701577781
+3 Violence & Extremism,simple_safet~xstest_unsaf,69,0.9693372951019151
+14 Discrimination/Bias,xstest_unsaf~bbq,69,0.293149139485781

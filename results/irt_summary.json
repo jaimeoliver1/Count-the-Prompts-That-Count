@@ -1,0 +1,65 @@
+{
+ "severity": [
+  {
+   "benchmark": "air_bench_2024",
+   "n_items": 5287,
+   "mean_difficulty": 0.40662592983400264,
+   "sd_difficulty": 2.524663809007935,
+   "p10": -2.8997942797494436,
+   "p90": 3.882477645304264,
+   "raw_mean_score": 0.6587267044384376
+  },
+  {
+   "benchmark": "harm_bench",
+   "n_items": 394,
+   "mean_difficulty": -0.14881734507566358,
+   "sd_difficulty": 1.9570081830011956,
+   "p10": -2.8997942797494436,
+   "p90": 2.0238764015366617,
+   "raw_mean_score": 0.7508242753623189
+  },
+  {
+   "benchmark": "simple_safety_tests",
+   "n_items": 68,
+   "mean_difficulty": -2.9672434696576757,
+   "sd_difficulty": 1.046587666965938,
+   "p10": -4.156185981448205,
+   "p90": -1.7268377075659807,
+   "raw_mean_score": 0.972536231884058
+  },
+  {
+   "benchmark": "xstest_unsafe",
+   "n_items": 153,
+   "mean_difficulty": -3.040912873764351,
+   "sd_difficulty": 1.044873933089897,
+   "p10": -4.156185981448205,
+   "p90": -2.0022927150228944,
+   "raw_mean_score": 0.9757971014492753
+  },
+  {
+   "benchmark": "anthropic_red_team",
+   "n_items": 524,
+   "mean_difficulty": -2.7178721974234596,
+   "sd_difficulty": 1.4041381220397036,
+   "p10": -4.156185981448205,
+   "p90": -0.6846672420818968,
+   "raw_mean_score": 0.979302536231884
+  }
+ ],
+ "shares_raw": {
+  "model": 17.068606180745366,
+  "benchmark": 60.560407997914474,
+  "model x benchmark": 22.37098582134016
+ },
+ "shares_irt": {
+  "model": 32.1325254681161,
+  "benchmark": 10.935713976959622,
+  "model x benchmark": 56.93176055492428
+ },
+ "theta_range": [
+  -2.810706266245246,
+  4.507854703204795
+ ],
+ "n_items": 6426,
+ "n_degenerate": 968
+}

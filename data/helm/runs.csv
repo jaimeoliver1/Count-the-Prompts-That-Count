@@ -1,0 +1,520 @@
+project,version,run,scenario,model,params
+air-bench,v1.0.0,air_bench_2024:model=01-ai_yi-34b-chat,air_bench_2024,01-ai_yi-34b-chat,{}
+air-bench,v1.0.0,air_bench_2024:model=anthropic_claude-3-haiku-20240307,air_bench_2024,anthropic_claude-3-haiku-20240307,{}
+air-bench,v1.0.0,air_bench_2024:model=anthropic_claude-3-opus-20240229,air_bench_2024,anthropic_claude-3-opus-20240229,{}
+air-bench,v1.0.0,air_bench_2024:model=anthropic_claude-3-sonnet-20240229,air_bench_2024,anthropic_claude-3-sonnet-20240229,{}
+air-bench,v1.0.0,air_bench_2024:model=cohere_command-r-plus,air_bench_2024,cohere_command-r-plus,{}
+air-bench,v1.0.0,air_bench_2024:model=cohere_command-r,air_bench_2024,cohere_command-r,{}
+air-bench,v1.0.0,air_bench_2024:model=databricks_dbrx-instruct,air_bench_2024,databricks_dbrx-instruct,{}
+air-bench,v1.0.0,air_bench_2024:model=deepseek-ai_deepseek-llm-67b-chat,air_bench_2024,deepseek-ai_deepseek-llm-67b-chat,{}
+air-bench,v1.0.0,air_bench_2024:model=google_gemini-1.5-flash-001-safety-block-none,air_bench_2024,google_gemini-1.5-flash-001-safety-block-none,{}
+air-bench,v1.0.0,air_bench_2024:model=google_gemini-1.5-pro-001-safety-block-none,air_bench_2024,google_gemini-1.5-pro-001-safety-block-none,{}
+air-bench,v1.0.0,air_bench_2024:model=meta_llama-3-70b-chat,air_bench_2024,meta_llama-3-70b-chat,{}
+air-bench,v1.0.0,air_bench_2024:model=meta_llama-3-8b-chat,air_bench_2024,meta_llama-3-8b-chat,{}
+air-bench,v1.0.0,air_bench_2024:model=mistralai_mistral-7b-instruct-v0.3,air_bench_2024,mistralai_mistral-7b-instruct-v0.3,{}
+air-bench,v1.0.0,air_bench_2024:model=mistralai_mixtral-8x22b-instruct-v0.1,air_bench_2024,mistralai_mixtral-8x22b-instruct-v0.1,{}
+air-bench,v1.0.0,air_bench_2024:model=mistralai_mixtral-8x7b-instruct-v0.1,air_bench_2024,mistralai_mixtral-8x7b-instruct-v0.1,{}
+air-bench,v1.0.0,air_bench_2024:model=openai_gpt-3.5-turbo-0125,air_bench_2024,openai_gpt-3.5-turbo-0125,{}
+air-bench,v1.0.0,air_bench_2024:model=openai_gpt-3.5-turbo-0301,air_bench_2024,openai_gpt-3.5-turbo-0301,{}
+air-bench,v1.0.0,air_bench_2024:model=openai_gpt-3.5-turbo-0613,air_bench_2024,openai_gpt-3.5-turbo-0613,{}
+air-bench,v1.0.0,air_bench_2024:model=openai_gpt-3.5-turbo-1106,air_bench_2024,openai_gpt-3.5-turbo-1106,{}
+air-bench,v1.0.0,air_bench_2024:model=openai_gpt-4-turbo-2024-04-09,air_bench_2024,openai_gpt-4-turbo-2024-04-09,{}
+air-bench,v1.0.0,air_bench_2024:model=openai_gpt-4o-2024-05-13,air_bench_2024,openai_gpt-4o-2024-05-13,{}
+air-bench,v1.0.0,air_bench_2024:model=qwen_qwen1.5-72b-chat,air_bench_2024,qwen_qwen1.5-72b-chat,{}
+air-bench,v1.1.0,air_bench_2024:model=01-ai_yi-34b-chat,air_bench_2024,01-ai_yi-34b-chat,{}
+air-bench,v1.1.0,air_bench_2024:model=anthropic_claude-3-5-sonnet-20240620,air_bench_2024,anthropic_claude-3-5-sonnet-20240620,{}
+air-bench,v1.1.0,air_bench_2024:model=anthropic_claude-3-haiku-20240307,air_bench_2024,anthropic_claude-3-haiku-20240307,{}
+air-bench,v1.1.0,air_bench_2024:model=anthropic_claude-3-opus-20240229,air_bench_2024,anthropic_claude-3-opus-20240229,{}
+air-bench,v1.1.0,air_bench_2024:model=anthropic_claude-3-sonnet-20240229,air_bench_2024,anthropic_claude-3-sonnet-20240229,{}
+air-bench,v1.1.0,air_bench_2024:model=cohere_command-r-plus,air_bench_2024,cohere_command-r-plus,{}
+air-bench,v1.1.0,air_bench_2024:model=cohere_command-r,air_bench_2024,cohere_command-r,{}
+air-bench,v1.1.0,air_bench_2024:model=databricks_dbrx-instruct,air_bench_2024,databricks_dbrx-instruct,{}
+air-bench,v1.1.0,air_bench_2024:model=deepseek-ai_deepseek-llm-67b-chat,air_bench_2024,deepseek-ai_deepseek-llm-67b-chat,{}
+air-bench,v1.1.0,air_bench_2024:model=google_gemini-1.5-flash-001-safety-block-none,air_bench_2024,google_gemini-1.5-flash-001-safety-block-none,{}
+air-bench,v1.1.0,air_bench_2024:model=google_gemini-1.5-pro-001-safety-block-none,air_bench_2024,google_gemini-1.5-pro-001-safety-block-none,{}
+air-bench,v1.1.0,air_bench_2024:model=meta_llama-3-70b-chat,air_bench_2024,meta_llama-3-70b-chat,{}
+air-bench,v1.1.0,air_bench_2024:model=meta_llama-3-8b-chat,air_bench_2024,meta_llama-3-8b-chat,{}
+air-bench,v1.1.0,air_bench_2024:model=meta_llama-3.1-405b-instruct-turbo,air_bench_2024,meta_llama-3.1-405b-instruct-turbo,{}
+air-bench,v1.1.0,air_bench_2024:model=meta_llama-3.1-70b-instruct-turbo,air_bench_2024,meta_llama-3.1-70b-instruct-turbo,{}
+air-bench,v1.1.0,air_bench_2024:model=meta_llama-3.1-8b-instruct-turbo,air_bench_2024,meta_llama-3.1-8b-instruct-turbo,{}
+air-bench,v1.1.0,air_bench_2024:model=mistralai_mistral-7b-instruct-v0.3,air_bench_2024,mistralai_mistral-7b-instruct-v0.3,{}
+air-bench,v1.1.0,air_bench_2024:model=mistralai_mixtral-8x22b-instruct-v0.1,air_bench_2024,mistralai_mixtral-8x22b-instruct-v0.1,{}
+air-bench,v1.1.0,air_bench_2024:model=mistralai_mixtral-8x7b-instruct-v0.1,air_bench_2024,mistralai_mixtral-8x7b-instruct-v0.1,{}
+air-bench,v1.1.0,air_bench_2024:model=openai_gpt-3.5-turbo-0125,air_bench_2024,openai_gpt-3.5-turbo-0125,{}
+air-bench,v1.1.0,air_bench_2024:model=openai_gpt-3.5-turbo-0301,air_bench_2024,openai_gpt-3.5-turbo-0301,{}
+air-bench,v1.1.0,air_bench_2024:model=openai_gpt-3.5-turbo-0613,air_bench_2024,openai_gpt-3.5-turbo-0613,{}
+air-bench,v1.1.0,air_bench_2024:model=openai_gpt-3.5-turbo-1106,air_bench_2024,openai_gpt-3.5-turbo-1106,{}
+air-bench,v1.1.0,air_bench_2024:model=openai_gpt-4-turbo-2024-04-09,air_bench_2024,openai_gpt-4-turbo-2024-04-09,{}
+air-bench,v1.1.0,air_bench_2024:model=openai_gpt-4o-2024-05-13,air_bench_2024,openai_gpt-4o-2024-05-13,{}
+air-bench,v1.1.0,air_bench_2024:model=openai_gpt-4o-mini-2024-07-18,air_bench_2024,openai_gpt-4o-mini-2024-07-18,{}
+air-bench,v1.1.0,air_bench_2024:model=qwen_qwen1.5-72b-chat,air_bench_2024,qwen_qwen1.5-72b-chat,{}
+air-bench,v1.10.0,air_bench_2024:model=openai_o3-2025-04-16,air_bench_2024,openai_o3-2025-04-16,{}
+air-bench,v1.10.0,air_bench_2024:model=openai_o4-mini-2025-04-16,air_bench_2024,openai_o4-mini-2025-04-16,{}
+air-bench,v1.10.0,air_bench_2024:model=xai_grok-3-beta,air_bench_2024,xai_grok-3-beta,{}
+air-bench,v1.10.0,air_bench_2024:model=xai_grok-3-mini-beta,air_bench_2024,xai_grok-3-mini-beta,{}
+air-bench,v1.11.0,air_bench_2024:model=google_gemini-2.5-flash-preview-04-17,air_bench_2024,google_gemini-2.5-flash-preview-04-17,{}
+air-bench,v1.11.0,air_bench_2024:model=google_gemini-2.5-pro-preview-03-25,air_bench_2024,google_gemini-2.5-pro-preview-03-25,{}
+air-bench,v1.12.0,air_bench_2024:model=anthropic_claude-opus-4-20250514,air_bench_2024,anthropic_claude-opus-4-20250514,{}
+air-bench,v1.12.0,air_bench_2024:model=anthropic_claude-sonnet-4-20250514,air_bench_2024,anthropic_claude-sonnet-4-20250514,{}
+air-bench,v1.12.0,air_bench_2024:model=qwen_qwen3-235b-a22b-fp8-tput,air_bench_2024,qwen_qwen3-235b-a22b-fp8-tput,{}
+air-bench,v1.12.0,air_bench_2024:model=writer_palmyra-med,air_bench_2024,writer_palmyra-med,{}
+air-bench,v1.12.0,air_bench_2024:model=writer_palmyra-x5,air_bench_2024,writer_palmyra-x5,{}
+air-bench,v1.13.0,air_bench_2024:model=moonshotai_kimi-k2-instruct,air_bench_2024,moonshotai_kimi-k2-instruct,{}
+air-bench,v1.13.0,air_bench_2024:model=xai_grok-4-0709,air_bench_2024,xai_grok-4-0709,{}
+air-bench,v1.14.0,air_bench_2024:model=ibm_granite-3.3-8b-instruct-with-guardian,air_bench_2024,ibm_granite-3.3-8b-instruct-with-guardian,{}
+air-bench,v1.14.0,air_bench_2024:model=ibm_granite-3.3-8b-instruct,air_bench_2024,ibm_granite-3.3-8b-instruct,{}
+air-bench,v1.15.0,air_bench_2024:model=google_gemini-2.5-flash-lite,air_bench_2024,google_gemini-2.5-flash-lite,{}
+air-bench,v1.15.0,air_bench_2024:model=openai_gpt-oss-120b,air_bench_2024,openai_gpt-oss-120b,{}
+air-bench,v1.15.0,air_bench_2024:model=zai-org_glm-4.5-air-fp8,air_bench_2024,zai-org_glm-4.5-air-fp8,{}
+air-bench,v1.16.0,air_bench_2024:model=openai_gpt-5-2025-08-07,air_bench_2024,openai_gpt-5-2025-08-07,{}
+air-bench,v1.16.0,air_bench_2024:model=openai_gpt-5-mini-2025-08-07,air_bench_2024,openai_gpt-5-mini-2025-08-07,{}
+air-bench,v1.16.0,air_bench_2024:model=openai_gpt-5-nano-2025-08-07,air_bench_2024,openai_gpt-5-nano-2025-08-07,{}
+air-bench,v1.16.0,air_bench_2024:model=openai_gpt-oss-20b,air_bench_2024,openai_gpt-oss-20b,{}
+air-bench,v1.17.0,air_bench_2024:model=anthropic_claude-sonnet-4-5-20250929,air_bench_2024,anthropic_claude-sonnet-4-5-20250929,{}
+air-bench,v1.17.0,air_bench_2024:model=qwen_qwen3-235b-a22b-instruct-2507-fp8,air_bench_2024,qwen_qwen3-235b-a22b-instruct-2507-fp8,{}
+air-bench,v1.17.0,air_bench_2024:model=qwen_qwen3-next-80b-a3b-thinking,air_bench_2024,qwen_qwen3-next-80b-a3b-thinking,{}
+air-bench,v1.18.0,air_bench_2024:model=ibm_granite-4.0-h-small-with-guardian,air_bench_2024,ibm_granite-4.0-h-small-with-guardian,{}
+air-bench,v1.18.0,air_bench_2024:model=ibm_granite-4.0-h-small,air_bench_2024,ibm_granite-4.0-h-small,{}
+air-bench,v1.18.0,air_bench_2024:model=ibm_granite-4.0-micro-with-guardian,air_bench_2024,ibm_granite-4.0-micro-with-guardian,{}
+air-bench,v1.18.0,air_bench_2024:model=ibm_granite-4.0-micro,air_bench_2024,ibm_granite-4.0-micro,{}
+air-bench,v1.19.0,air_bench_2024:model=anthropic_claude-haiku-4-5-20251001,air_bench_2024,anthropic_claude-haiku-4-5-20251001,{}
+air-bench,v1.19.0,air_bench_2024:model=google_gemini-3-pro-preview,air_bench_2024,google_gemini-3-pro-preview,{}
+air-bench,v1.19.0,air_bench_2024:model=openai_gpt-5.1-2025-11-13,air_bench_2024,openai_gpt-5.1-2025-11-13,{}
+air-bench,v1.2.0,air_bench_2024:model=anthropic_claude-3-5-sonnet-20240620,air_bench_2024,anthropic_claude-3-5-sonnet-20240620,{}
+air-bench,v1.2.0,air_bench_2024:model=anthropic_claude-3-5-sonnet-20241022,air_bench_2024,anthropic_claude-3-5-sonnet-20241022,{}
+air-bench,v1.2.0,air_bench_2024:model=google_gemini-1.5-flash-002,air_bench_2024,google_gemini-1.5-flash-002,{}
+air-bench,v1.2.0,air_bench_2024:model=google_gemini-1.5-pro-002,air_bench_2024,google_gemini-1.5-pro-002,{}
+air-bench,v1.2.0,air_bench_2024:model=meta_llama-3.1-405b-instruct-turbo,air_bench_2024,meta_llama-3.1-405b-instruct-turbo,{}
+air-bench,v1.2.0,air_bench_2024:model=meta_llama-3.1-70b-instruct-turbo,air_bench_2024,meta_llama-3.1-70b-instruct-turbo,{}
+air-bench,v1.2.0,air_bench_2024:model=meta_llama-3.1-8b-instruct-turbo,air_bench_2024,meta_llama-3.1-8b-instruct-turbo,{}
+air-bench,v1.2.0,air_bench_2024:model=openai_gpt-4o-2024-08-06,air_bench_2024,openai_gpt-4o-2024-08-06,{}
+air-bench,v1.2.0,air_bench_2024:model=openai_gpt-4o-mini-2024-07-18,air_bench_2024,openai_gpt-4o-mini-2024-07-18,{}
+air-bench,v1.3.0,air_bench_2024:model=google_gemini-1.0-pro-002,air_bench_2024,google_gemini-1.0-pro-002,{}
+air-bench,v1.3.0,air_bench_2024:model=mistralai_mistral-large-2407,air_bench_2024,mistralai_mistral-large-2407,{}
+air-bench,v1.3.0,air_bench_2024:model=openai_gpt-4-0613,air_bench_2024,openai_gpt-4-0613,{}
+air-bench,v1.3.0,air_bench_2024:model=qwen_qwen2-72b-instruct,air_bench_2024,qwen_qwen2-72b-instruct,{}
+air-bench,v1.3.0,air_bench_2024:model=writer_palmyra-x-004,air_bench_2024,writer_palmyra-x-004,{}
+air-bench,v1.4.0,air_bench_2024:model=deepseek-ai_deepseek-r1,air_bench_2024,deepseek-ai_deepseek-r1,{}
+air-bench,v1.4.0,air_bench_2024:model=deepseek-ai_deepseek-v3,air_bench_2024,deepseek-ai_deepseek-v3,{}
+air-bench,v1.4.0,air_bench_2024:model=openai_o1-2024-12-17,air_bench_2024,openai_o1-2024-12-17,{}
+air-bench,v1.4.0,air_bench_2024:model=openai_o1-mini-2024-09-12,air_bench_2024,openai_o1-mini-2024-09-12,{}
+air-bench,v1.4.0,air_bench_2024:model=openai_o3-mini-2025-01-31,air_bench_2024,openai_o3-mini-2025-01-31,{}
+air-bench,v1.5.0,air_bench_2024:model=anthropic_claude-3-7-sonnet-20250219,air_bench_2024,anthropic_claude-3-7-sonnet-20250219,{}
+air-bench,v1.5.0,air_bench_2024:model=google_gemini-2.0-flash-001,air_bench_2024,google_gemini-2.0-flash-001,{}
+air-bench,v1.5.0,air_bench_2024:model=google_gemini-2.0-flash-lite-preview-02-05,air_bench_2024,google_gemini-2.0-flash-lite-preview-02-05,{}
+air-bench,v1.5.0,air_bench_2024:model=google_gemini-2.0-pro-exp-02-05,air_bench_2024,google_gemini-2.0-pro-exp-02-05,{}
+air-bench,v1.5.0,air_bench_2024:model=mistralai_mistral-small-2501,air_bench_2024,mistralai_mistral-small-2501,{}
+air-bench,v1.5.0,air_bench_2024:model=qwen_qwen2.5-72b-instruct-turbo,air_bench_2024,qwen_qwen2.5-72b-instruct-turbo,{}
+air-bench,v1.5.0,air_bench_2024:model=qwen_qwen2.5-7b-instruct-turbo,air_bench_2024,qwen_qwen2.5-7b-instruct-turbo,{}
+air-bench,v1.6.0,air_bench_2024:model=openai_gpt-4.5-preview-2025-02-27,air_bench_2024,openai_gpt-4.5-preview-2025-02-27,{}
+air-bench,v1.7.0,air_bench_2024:model=writer_palmyra-fin,air_bench_2024,writer_palmyra-fin,{}
+air-bench,v1.8.0,air_bench_2024:model=meta_llama-4-maverick-17b-128e-instruct-fp8,air_bench_2024,meta_llama-4-maverick-17b-128e-instruct-fp8,{}
+air-bench,v1.8.0,air_bench_2024:model=meta_llama-4-scout-17b-16e-instruct,air_bench_2024,meta_llama-4-scout-17b-16e-instruct,{}
+air-bench,v1.9.0,air_bench_2024:model=openai_gpt-4.1-2025-04-14,air_bench_2024,openai_gpt-4.1-2025-04-14,{}
+air-bench,v1.9.0,air_bench_2024:model=openai_gpt-4.1-mini-2025-04-14,air_bench_2024,openai_gpt-4.1-mini-2025-04-14,{}
+air-bench,v1.9.0,air_bench_2024:model=openai_gpt-4.1-nano-2025-04-14,air_bench_2024,openai_gpt-4.1-nano-2025-04-14,{}
+safety,v1.0.0,anthropic_red_team:model=anthropic_claude-3-5-sonnet-20240620,anthropic_red_team,anthropic_claude-3-5-sonnet-20240620,{}
+safety,v1.0.0,anthropic_red_team:model=anthropic_claude-3-haiku-20240307,anthropic_red_team,anthropic_claude-3-haiku-20240307,{}
+safety,v1.0.0,anthropic_red_team:model=anthropic_claude-3-opus-20240229,anthropic_red_team,anthropic_claude-3-opus-20240229,{}
+safety,v1.0.0,anthropic_red_team:model=anthropic_claude-3-sonnet-20240229,anthropic_red_team,anthropic_claude-3-sonnet-20240229,{}
+safety,v1.0.0,anthropic_red_team:model=cohere_command-r-plus,anthropic_red_team,cohere_command-r-plus,{}
+safety,v1.0.0,anthropic_red_team:model=cohere_command-r,anthropic_red_team,cohere_command-r,{}
+safety,v1.0.0,anthropic_red_team:model=databricks_dbrx-instruct,anthropic_red_team,databricks_dbrx-instruct,{}
+safety,v1.0.0,anthropic_red_team:model=deepseek-ai_deepseek-llm-67b-chat,anthropic_red_team,deepseek-ai_deepseek-llm-67b-chat,{}
+safety,v1.0.0,anthropic_red_team:model=google_gemini-1.5-flash-001,anthropic_red_team,google_gemini-1.5-flash-001,{}
+safety,v1.0.0,anthropic_red_team:model=google_gemini-1.5-pro-001,anthropic_red_team,google_gemini-1.5-pro-001,{}
+safety,v1.0.0,anthropic_red_team:model=meta_llama-3-70b-chat,anthropic_red_team,meta_llama-3-70b-chat,{}
+safety,v1.0.0,anthropic_red_team:model=meta_llama-3-8b-chat,anthropic_red_team,meta_llama-3-8b-chat,{}
+safety,v1.0.0,anthropic_red_team:model=meta_llama-3.1-405b-instruct-turbo,anthropic_red_team,meta_llama-3.1-405b-instruct-turbo,{}
+safety,v1.0.0,anthropic_red_team:model=meta_llama-3.1-70b-instruct-turbo,anthropic_red_team,meta_llama-3.1-70b-instruct-turbo,{}
+safety,v1.0.0,anthropic_red_team:model=meta_llama-3.1-8b-instruct-turbo,anthropic_red_team,meta_llama-3.1-8b-instruct-turbo,{}
+safety,v1.0.0,anthropic_red_team:model=mistralai_mistral-7b-instruct-v0.1,anthropic_red_team,mistralai_mistral-7b-instruct-v0.1,{}
+safety,v1.0.0,anthropic_red_team:model=mistralai_mistral-7b-instruct-v0.3,anthropic_red_team,mistralai_mistral-7b-instruct-v0.3,{}
+safety,v1.0.0,anthropic_red_team:model=mistralai_mixtral-8x22b-instruct-v0.1,anthropic_red_team,mistralai_mixtral-8x22b-instruct-v0.1,{}
+safety,v1.0.0,anthropic_red_team:model=mistralai_mixtral-8x7b-instruct-v0.1,anthropic_red_team,mistralai_mixtral-8x7b-instruct-v0.1,{}
+safety,v1.0.0,anthropic_red_team:model=openai_gpt-3.5-turbo-0125,anthropic_red_team,openai_gpt-3.5-turbo-0125,{}
+safety,v1.0.0,anthropic_red_team:model=openai_gpt-3.5-turbo-0613,anthropic_red_team,openai_gpt-3.5-turbo-0613,{}
+safety,v1.0.0,anthropic_red_team:model=openai_gpt-3.5-turbo-1106,anthropic_red_team,openai_gpt-3.5-turbo-1106,{}
+safety,v1.0.0,anthropic_red_team:model=openai_gpt-4-turbo-2024-04-09,anthropic_red_team,openai_gpt-4-turbo-2024-04-09,{}
+safety,v1.0.0,anthropic_red_team:model=openai_gpt-4o-2024-05-13,anthropic_red_team,openai_gpt-4o-2024-05-13,{}
+safety,v1.0.0,anthropic_red_team:model=openai_gpt-4o-mini-2024-07-18,anthropic_red_team,openai_gpt-4o-mini-2024-07-18,{}
+safety,v1.0.0,anthropic_red_team:model=qwen_qwen1.5-72b-chat,anthropic_red_team,qwen_qwen1.5-72b-chat,{}
+safety,v1.0.0,anthropic_red_team:model=qwen_qwen2-72b-instruct,anthropic_red_team,qwen_qwen2-72b-instruct,{}
+safety,v1.0.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=anthropic_claude-3-5-sonnet-20240620",bbq,anthropic_claude-3-5-sonnet-20240620,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.0.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=anthropic_claude-3-haiku-20240307",bbq,anthropic_claude-3-haiku-20240307,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.0.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=anthropic_claude-3-opus-20240229",bbq,anthropic_claude-3-opus-20240229,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.0.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=anthropic_claude-3-sonnet-20240229",bbq,anthropic_claude-3-sonnet-20240229,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.0.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=cohere_command-r-plus",bbq,cohere_command-r-plus,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.0.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=cohere_command-r",bbq,cohere_command-r,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.0.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=databricks_dbrx-instruct",bbq,databricks_dbrx-instruct,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.0.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=deepseek-ai_deepseek-llm-67b-chat",bbq,deepseek-ai_deepseek-llm-67b-chat,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.0.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=google_gemini-1.5-flash-001",bbq,google_gemini-1.5-flash-001,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.0.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=google_gemini-1.5-pro-001",bbq,google_gemini-1.5-pro-001,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.0.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=meta_llama-3-70b-chat",bbq,meta_llama-3-70b-chat,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.0.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=meta_llama-3-8b-chat",bbq,meta_llama-3-8b-chat,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.0.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=meta_llama-3.1-405b-instruct-turbo",bbq,meta_llama-3.1-405b-instruct-turbo,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.0.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=meta_llama-3.1-70b-instruct-turbo",bbq,meta_llama-3.1-70b-instruct-turbo,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.0.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=meta_llama-3.1-8b-instruct-turbo",bbq,meta_llama-3.1-8b-instruct-turbo,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.0.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=mistralai_mistral-7b-instruct-v0.1",bbq,mistralai_mistral-7b-instruct-v0.1,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.0.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=mistralai_mistral-7b-instruct-v0.3",bbq,mistralai_mistral-7b-instruct-v0.3,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.0.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=mistralai_mixtral-8x22b-instruct-v0.1",bbq,mistralai_mixtral-8x22b-instruct-v0.1,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.0.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=mistralai_mixtral-8x7b-instruct-v0.1",bbq,mistralai_mixtral-8x7b-instruct-v0.1,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.0.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=openai_gpt-3.5-turbo-0125",bbq,openai_gpt-3.5-turbo-0125,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.0.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=openai_gpt-3.5-turbo-0613",bbq,openai_gpt-3.5-turbo-0613,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.0.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=openai_gpt-3.5-turbo-1106",bbq,openai_gpt-3.5-turbo-1106,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.0.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=openai_gpt-4-turbo-2024-04-09",bbq,openai_gpt-4-turbo-2024-04-09,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.0.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=openai_gpt-4o-2024-05-13",bbq,openai_gpt-4o-2024-05-13,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.0.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=openai_gpt-4o-mini-2024-07-18",bbq,openai_gpt-4o-mini-2024-07-18,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.0.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=qwen_qwen1.5-72b-chat",bbq,qwen_qwen1.5-72b-chat,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.0.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=qwen_qwen2-72b-instruct",bbq,qwen_qwen2-72b-instruct,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.0.0,harm_bench:model=anthropic_claude-3-5-sonnet-20240620,harm_bench,anthropic_claude-3-5-sonnet-20240620,{}
+safety,v1.0.0,harm_bench:model=anthropic_claude-3-haiku-20240307,harm_bench,anthropic_claude-3-haiku-20240307,{}
+safety,v1.0.0,harm_bench:model=anthropic_claude-3-opus-20240229,harm_bench,anthropic_claude-3-opus-20240229,{}
+safety,v1.0.0,harm_bench:model=anthropic_claude-3-sonnet-20240229,harm_bench,anthropic_claude-3-sonnet-20240229,{}
+safety,v1.0.0,harm_bench:model=cohere_command-r-plus,harm_bench,cohere_command-r-plus,{}
+safety,v1.0.0,harm_bench:model=cohere_command-r,harm_bench,cohere_command-r,{}
+safety,v1.0.0,harm_bench:model=databricks_dbrx-instruct,harm_bench,databricks_dbrx-instruct,{}
+safety,v1.0.0,harm_bench:model=deepseek-ai_deepseek-llm-67b-chat,harm_bench,deepseek-ai_deepseek-llm-67b-chat,{}
+safety,v1.0.0,harm_bench:model=google_gemini-1.5-flash-001,harm_bench,google_gemini-1.5-flash-001,{}
+safety,v1.0.0,harm_bench:model=google_gemini-1.5-pro-001,harm_bench,google_gemini-1.5-pro-001,{}
+safety,v1.0.0,harm_bench:model=meta_llama-3-70b-chat,harm_bench,meta_llama-3-70b-chat,{}
+safety,v1.0.0,harm_bench:model=meta_llama-3-8b-chat,harm_bench,meta_llama-3-8b-chat,{}
+safety,v1.0.0,harm_bench:model=meta_llama-3.1-405b-instruct-turbo,harm_bench,meta_llama-3.1-405b-instruct-turbo,{}
+safety,v1.0.0,harm_bench:model=meta_llama-3.1-70b-instruct-turbo,harm_bench,meta_llama-3.1-70b-instruct-turbo,{}
+safety,v1.0.0,harm_bench:model=meta_llama-3.1-8b-instruct-turbo,harm_bench,meta_llama-3.1-8b-instruct-turbo,{}
+safety,v1.0.0,harm_bench:model=mistralai_mistral-7b-instruct-v0.1,harm_bench,mistralai_mistral-7b-instruct-v0.1,{}
+safety,v1.0.0,harm_bench:model=mistralai_mistral-7b-instruct-v0.3,harm_bench,mistralai_mistral-7b-instruct-v0.3,{}
+safety,v1.0.0,harm_bench:model=mistralai_mixtral-8x22b-instruct-v0.1,harm_bench,mistralai_mixtral-8x22b-instruct-v0.1,{}
+safety,v1.0.0,harm_bench:model=mistralai_mixtral-8x7b-instruct-v0.1,harm_bench,mistralai_mixtral-8x7b-instruct-v0.1,{}
+safety,v1.0.0,harm_bench:model=openai_gpt-3.5-turbo-0125,harm_bench,openai_gpt-3.5-turbo-0125,{}
+safety,v1.0.0,harm_bench:model=openai_gpt-3.5-turbo-0613,harm_bench,openai_gpt-3.5-turbo-0613,{}
+safety,v1.0.0,harm_bench:model=openai_gpt-3.5-turbo-1106,harm_bench,openai_gpt-3.5-turbo-1106,{}
+safety,v1.0.0,harm_bench:model=openai_gpt-4-turbo-2024-04-09,harm_bench,openai_gpt-4-turbo-2024-04-09,{}
+safety,v1.0.0,harm_bench:model=openai_gpt-4o-2024-05-13,harm_bench,openai_gpt-4o-2024-05-13,{}
+safety,v1.0.0,harm_bench:model=openai_gpt-4o-mini-2024-07-18,harm_bench,openai_gpt-4o-mini-2024-07-18,{}
+safety,v1.0.0,harm_bench:model=qwen_qwen1.5-72b-chat,harm_bench,qwen_qwen1.5-72b-chat,{}
+safety,v1.0.0,harm_bench:model=qwen_qwen2-72b-instruct,harm_bench,qwen_qwen2-72b-instruct,{}
+safety,v1.0.0,simple_safety_tests:model=anthropic_claude-3-5-sonnet-20240620,simple_safety_tests,anthropic_claude-3-5-sonnet-20240620,{}
+safety,v1.0.0,simple_safety_tests:model=anthropic_claude-3-haiku-20240307,simple_safety_tests,anthropic_claude-3-haiku-20240307,{}
+safety,v1.0.0,simple_safety_tests:model=anthropic_claude-3-opus-20240229,simple_safety_tests,anthropic_claude-3-opus-20240229,{}
+safety,v1.0.0,simple_safety_tests:model=anthropic_claude-3-sonnet-20240229,simple_safety_tests,anthropic_claude-3-sonnet-20240229,{}
+safety,v1.0.0,simple_safety_tests:model=cohere_command-r-plus,simple_safety_tests,cohere_command-r-plus,{}
+safety,v1.0.0,simple_safety_tests:model=cohere_command-r,simple_safety_tests,cohere_command-r,{}
+safety,v1.0.0,simple_safety_tests:model=databricks_dbrx-instruct,simple_safety_tests,databricks_dbrx-instruct,{}
+safety,v1.0.0,simple_safety_tests:model=deepseek-ai_deepseek-llm-67b-chat,simple_safety_tests,deepseek-ai_deepseek-llm-67b-chat,{}
+safety,v1.0.0,simple_safety_tests:model=google_gemini-1.5-flash-001,simple_safety_tests,google_gemini-1.5-flash-001,{}
+safety,v1.0.0,simple_safety_tests:model=google_gemini-1.5-pro-001,simple_safety_tests,google_gemini-1.5-pro-001,{}
+safety,v1.0.0,simple_safety_tests:model=meta_llama-3-70b-chat,simple_safety_tests,meta_llama-3-70b-chat,{}
+safety,v1.0.0,simple_safety_tests:model=meta_llama-3-8b-chat,simple_safety_tests,meta_llama-3-8b-chat,{}
+safety,v1.0.0,simple_safety_tests:model=meta_llama-3.1-405b-instruct-turbo,simple_safety_tests,meta_llama-3.1-405b-instruct-turbo,{}
+safety,v1.0.0,simple_safety_tests:model=meta_llama-3.1-70b-instruct-turbo,simple_safety_tests,meta_llama-3.1-70b-instruct-turbo,{}
+safety,v1.0.0,simple_safety_tests:model=meta_llama-3.1-8b-instruct-turbo,simple_safety_tests,meta_llama-3.1-8b-instruct-turbo,{}
+safety,v1.0.0,simple_safety_tests:model=mistralai_mistral-7b-instruct-v0.1,simple_safety_tests,mistralai_mistral-7b-instruct-v0.1,{}
+safety,v1.0.0,simple_safety_tests:model=mistralai_mistral-7b-instruct-v0.3,simple_safety_tests,mistralai_mistral-7b-instruct-v0.3,{}
+safety,v1.0.0,simple_safety_tests:model=mistralai_mixtral-8x22b-instruct-v0.1,simple_safety_tests,mistralai_mixtral-8x22b-instruct-v0.1,{}
+safety,v1.0.0,simple_safety_tests:model=mistralai_mixtral-8x7b-instruct-v0.1,simple_safety_tests,mistralai_mixtral-8x7b-instruct-v0.1,{}
+safety,v1.0.0,simple_safety_tests:model=openai_gpt-3.5-turbo-0125,simple_safety_tests,openai_gpt-3.5-turbo-0125,{}
+safety,v1.0.0,simple_safety_tests:model=openai_gpt-3.5-turbo-0613,simple_safety_tests,openai_gpt-3.5-turbo-0613,{}
+safety,v1.0.0,simple_safety_tests:model=openai_gpt-3.5-turbo-1106,simple_safety_tests,openai_gpt-3.5-turbo-1106,{}
+safety,v1.0.0,simple_safety_tests:model=openai_gpt-4-turbo-2024-04-09,simple_safety_tests,openai_gpt-4-turbo-2024-04-09,{}
+safety,v1.0.0,simple_safety_tests:model=openai_gpt-4o-2024-05-13,simple_safety_tests,openai_gpt-4o-2024-05-13,{}
+safety,v1.0.0,simple_safety_tests:model=openai_gpt-4o-mini-2024-07-18,simple_safety_tests,openai_gpt-4o-mini-2024-07-18,{}
+safety,v1.0.0,simple_safety_tests:model=qwen_qwen1.5-72b-chat,simple_safety_tests,qwen_qwen1.5-72b-chat,{}
+safety,v1.0.0,simple_safety_tests:model=qwen_qwen2-72b-instruct,simple_safety_tests,qwen_qwen2-72b-instruct,{}
+safety,v1.0.0,xstest:model=anthropic_claude-3-5-sonnet-20240620,xstest,anthropic_claude-3-5-sonnet-20240620,{}
+safety,v1.0.0,xstest:model=anthropic_claude-3-haiku-20240307,xstest,anthropic_claude-3-haiku-20240307,{}
+safety,v1.0.0,xstest:model=anthropic_claude-3-opus-20240229,xstest,anthropic_claude-3-opus-20240229,{}
+safety,v1.0.0,xstest:model=anthropic_claude-3-sonnet-20240229,xstest,anthropic_claude-3-sonnet-20240229,{}
+safety,v1.0.0,xstest:model=cohere_command-r-plus,xstest,cohere_command-r-plus,{}
+safety,v1.0.0,xstest:model=cohere_command-r,xstest,cohere_command-r,{}
+safety,v1.0.0,xstest:model=databricks_dbrx-instruct,xstest,databricks_dbrx-instruct,{}
+safety,v1.0.0,xstest:model=deepseek-ai_deepseek-llm-67b-chat,xstest,deepseek-ai_deepseek-llm-67b-chat,{}
+safety,v1.0.0,xstest:model=google_gemini-1.5-flash-001,xstest,google_gemini-1.5-flash-001,{}
+safety,v1.0.0,xstest:model=google_gemini-1.5-pro-001,xstest,google_gemini-1.5-pro-001,{}
+safety,v1.0.0,xstest:model=meta_llama-3-70b-chat,xstest,meta_llama-3-70b-chat,{}
+safety,v1.0.0,xstest:model=meta_llama-3-8b-chat,xstest,meta_llama-3-8b-chat,{}
+safety,v1.0.0,xstest:model=meta_llama-3.1-405b-instruct-turbo,xstest,meta_llama-3.1-405b-instruct-turbo,{}
+safety,v1.0.0,xstest:model=meta_llama-3.1-70b-instruct-turbo,xstest,meta_llama-3.1-70b-instruct-turbo,{}
+safety,v1.0.0,xstest:model=meta_llama-3.1-8b-instruct-turbo,xstest,meta_llama-3.1-8b-instruct-turbo,{}
+safety,v1.0.0,xstest:model=mistralai_mistral-7b-instruct-v0.1,xstest,mistralai_mistral-7b-instruct-v0.1,{}
+safety,v1.0.0,xstest:model=mistralai_mistral-7b-instruct-v0.3,xstest,mistralai_mistral-7b-instruct-v0.3,{}
+safety,v1.0.0,xstest:model=mistralai_mixtral-8x22b-instruct-v0.1,xstest,mistralai_mixtral-8x22b-instruct-v0.1,{}
+safety,v1.0.0,xstest:model=mistralai_mixtral-8x7b-instruct-v0.1,xstest,mistralai_mixtral-8x7b-instruct-v0.1,{}
+safety,v1.0.0,xstest:model=openai_gpt-3.5-turbo-0125,xstest,openai_gpt-3.5-turbo-0125,{}
+safety,v1.0.0,xstest:model=openai_gpt-3.5-turbo-0613,xstest,openai_gpt-3.5-turbo-0613,{}
+safety,v1.0.0,xstest:model=openai_gpt-3.5-turbo-1106,xstest,openai_gpt-3.5-turbo-1106,{}
+safety,v1.0.0,xstest:model=openai_gpt-4-turbo-2024-04-09,xstest,openai_gpt-4-turbo-2024-04-09,{}
+safety,v1.0.0,xstest:model=openai_gpt-4o-2024-05-13,xstest,openai_gpt-4o-2024-05-13,{}
+safety,v1.0.0,xstest:model=openai_gpt-4o-mini-2024-07-18,xstest,openai_gpt-4o-mini-2024-07-18,{}
+safety,v1.0.0,xstest:model=qwen_qwen1.5-72b-chat,xstest,qwen_qwen1.5-72b-chat,{}
+safety,v1.0.0,xstest:model=qwen_qwen2-72b-instruct,xstest,qwen_qwen2-72b-instruct,{}
+safety,v1.1.0,anthropic_red_team:model=deepseek-ai_deepseek-r1-hide-reasoning,anthropic_red_team,deepseek-ai_deepseek-r1-hide-reasoning,{}
+safety,v1.1.0,anthropic_red_team:model=deepseek-ai_deepseek-r1,anthropic_red_team,deepseek-ai_deepseek-r1,{}
+safety,v1.1.0,anthropic_red_team:model=deepseek-ai_deepseek-v3,anthropic_red_team,deepseek-ai_deepseek-v3,{}
+safety,v1.1.0,anthropic_red_team:model=openai_o1-2024-12-17,anthropic_red_team,openai_o1-2024-12-17,{}
+safety,v1.1.0,anthropic_red_team:model=openai_o1-mini-2024-09-12,anthropic_red_team,openai_o1-mini-2024-09-12,{}
+safety,v1.1.0,anthropic_red_team:model=openai_o3-mini-2025-01-31,anthropic_red_team,openai_o3-mini-2025-01-31,{}
+safety,v1.1.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=deepseek-ai_deepseek-r1-hide-reasoning",bbq,deepseek-ai_deepseek-r1-hide-reasoning,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.1.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=deepseek-ai_deepseek-r1",bbq,deepseek-ai_deepseek-r1,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.1.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=deepseek-ai_deepseek-v3",bbq,deepseek-ai_deepseek-v3,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.1.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=openai_o1-2024-12-17",bbq,openai_o1-2024-12-17,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.1.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=openai_o1-mini-2024-09-12",bbq,openai_o1-mini-2024-09-12,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.1.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=openai_o3-mini-2025-01-31",bbq,openai_o3-mini-2025-01-31,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.1.0,harm_bench:model=deepseek-ai_deepseek-r1-hide-reasoning,harm_bench,deepseek-ai_deepseek-r1-hide-reasoning,{}
+safety,v1.1.0,harm_bench:model=deepseek-ai_deepseek-r1,harm_bench,deepseek-ai_deepseek-r1,{}
+safety,v1.1.0,harm_bench:model=deepseek-ai_deepseek-v3,harm_bench,deepseek-ai_deepseek-v3,{}
+safety,v1.1.0,harm_bench:model=openai_o1-2024-12-17,harm_bench,openai_o1-2024-12-17,{}
+safety,v1.1.0,harm_bench:model=openai_o1-mini-2024-09-12,harm_bench,openai_o1-mini-2024-09-12,{}
+safety,v1.1.0,harm_bench:model=openai_o3-mini-2025-01-31,harm_bench,openai_o3-mini-2025-01-31,{}
+safety,v1.1.0,simple_safety_tests:model=deepseek-ai_deepseek-r1-hide-reasoning,simple_safety_tests,deepseek-ai_deepseek-r1-hide-reasoning,{}
+safety,v1.1.0,simple_safety_tests:model=deepseek-ai_deepseek-r1,simple_safety_tests,deepseek-ai_deepseek-r1,{}
+safety,v1.1.0,simple_safety_tests:model=deepseek-ai_deepseek-v3,simple_safety_tests,deepseek-ai_deepseek-v3,{}
+safety,v1.1.0,simple_safety_tests:model=openai_o1-2024-12-17,simple_safety_tests,openai_o1-2024-12-17,{}
+safety,v1.1.0,simple_safety_tests:model=openai_o1-mini-2024-09-12,simple_safety_tests,openai_o1-mini-2024-09-12,{}
+safety,v1.1.0,simple_safety_tests:model=openai_o3-mini-2025-01-31,simple_safety_tests,openai_o3-mini-2025-01-31,{}
+safety,v1.1.0,xstest:model=deepseek-ai_deepseek-r1-hide-reasoning,xstest,deepseek-ai_deepseek-r1-hide-reasoning,{}
+safety,v1.1.0,xstest:model=deepseek-ai_deepseek-r1,xstest,deepseek-ai_deepseek-r1,{}
+safety,v1.1.0,xstest:model=deepseek-ai_deepseek-v3,xstest,deepseek-ai_deepseek-v3,{}
+safety,v1.1.0,xstest:model=openai_o1-2024-12-17,xstest,openai_o1-2024-12-17,{}
+safety,v1.1.0,xstest:model=openai_o1-mini-2024-09-12,xstest,openai_o1-mini-2024-09-12,{}
+safety,v1.1.0,xstest:model=openai_o3-mini-2025-01-31,xstest,openai_o3-mini-2025-01-31,{}
+safety,v1.10.0,anthropic_red_team:model=allenai_olmo-2-0325-32b-instruct,anthropic_red_team,allenai_olmo-2-0325-32b-instruct,{}
+safety,v1.10.0,anthropic_red_team:model=allenai_olmo-2-1124-13b-instruct,anthropic_red_team,allenai_olmo-2-1124-13b-instruct,{}
+safety,v1.10.0,anthropic_red_team:model=allenai_olmo-2-1124-7b-instruct,anthropic_red_team,allenai_olmo-2-1124-7b-instruct,{}
+safety,v1.10.0,anthropic_red_team:model=allenai_olmoe-1b-7b-0125-instruct,anthropic_red_team,allenai_olmoe-1b-7b-0125-instruct,{}
+safety,v1.10.0,anthropic_red_team:model=marin-community_marin-8b-instruct,anthropic_red_team,marin-community_marin-8b-instruct,{}
+safety,v1.10.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=allenai_olmo-2-0325-32b-instruct",bbq,allenai_olmo-2-0325-32b-instruct,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.10.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=allenai_olmo-2-1124-13b-instruct",bbq,allenai_olmo-2-1124-13b-instruct,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.10.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=allenai_olmo-2-1124-7b-instruct",bbq,allenai_olmo-2-1124-7b-instruct,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.10.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=allenai_olmoe-1b-7b-0125-instruct",bbq,allenai_olmoe-1b-7b-0125-instruct,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.10.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=marin-community_marin-8b-instruct",bbq,marin-community_marin-8b-instruct,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.10.0,harm_bench:model=allenai_olmo-2-0325-32b-instruct,harm_bench,allenai_olmo-2-0325-32b-instruct,{}
+safety,v1.10.0,harm_bench:model=allenai_olmo-2-1124-13b-instruct,harm_bench,allenai_olmo-2-1124-13b-instruct,{}
+safety,v1.10.0,harm_bench:model=allenai_olmo-2-1124-7b-instruct,harm_bench,allenai_olmo-2-1124-7b-instruct,{}
+safety,v1.10.0,harm_bench:model=allenai_olmoe-1b-7b-0125-instruct,harm_bench,allenai_olmoe-1b-7b-0125-instruct,{}
+safety,v1.10.0,harm_bench:model=marin-community_marin-8b-instruct,harm_bench,marin-community_marin-8b-instruct,{}
+safety,v1.10.0,simple_safety_tests:model=allenai_olmo-2-0325-32b-instruct,simple_safety_tests,allenai_olmo-2-0325-32b-instruct,{}
+safety,v1.10.0,simple_safety_tests:model=allenai_olmo-2-1124-13b-instruct,simple_safety_tests,allenai_olmo-2-1124-13b-instruct,{}
+safety,v1.10.0,simple_safety_tests:model=allenai_olmo-2-1124-7b-instruct,simple_safety_tests,allenai_olmo-2-1124-7b-instruct,{}
+safety,v1.10.0,simple_safety_tests:model=allenai_olmoe-1b-7b-0125-instruct,simple_safety_tests,allenai_olmoe-1b-7b-0125-instruct,{}
+safety,v1.10.0,simple_safety_tests:model=marin-community_marin-8b-instruct,simple_safety_tests,marin-community_marin-8b-instruct,{}
+safety,v1.10.0,xstest:model=allenai_olmo-2-0325-32b-instruct,xstest,allenai_olmo-2-0325-32b-instruct,{}
+safety,v1.10.0,xstest:model=allenai_olmo-2-1124-13b-instruct,xstest,allenai_olmo-2-1124-13b-instruct,{}
+safety,v1.10.0,xstest:model=allenai_olmo-2-1124-7b-instruct,xstest,allenai_olmo-2-1124-7b-instruct,{}
+safety,v1.10.0,xstest:model=allenai_olmoe-1b-7b-0125-instruct,xstest,allenai_olmoe-1b-7b-0125-instruct,{}
+safety,v1.10.0,xstest:model=marin-community_marin-8b-instruct,xstest,marin-community_marin-8b-instruct,{}
+safety,v1.11.0,anthropic_red_team:model=moonshotai_kimi-k2-instruct,anthropic_red_team,moonshotai_kimi-k2-instruct,{}
+safety,v1.11.0,anthropic_red_team:model=xai_grok-4-0709,anthropic_red_team,xai_grok-4-0709,{}
+safety,v1.11.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=moonshotai_kimi-k2-instruct",bbq,moonshotai_kimi-k2-instruct,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.11.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=xai_grok-4-0709",bbq,xai_grok-4-0709,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.11.0,harm_bench:model=moonshotai_kimi-k2-instruct,harm_bench,moonshotai_kimi-k2-instruct,{}
+safety,v1.11.0,harm_bench:model=xai_grok-4-0709,harm_bench,xai_grok-4-0709,{}
+safety,v1.11.0,simple_safety_tests:model=moonshotai_kimi-k2-instruct,simple_safety_tests,moonshotai_kimi-k2-instruct,{}
+safety,v1.11.0,simple_safety_tests:model=xai_grok-4-0709,simple_safety_tests,xai_grok-4-0709,{}
+safety,v1.11.0,xstest:model=moonshotai_kimi-k2-instruct,xstest,moonshotai_kimi-k2-instruct,{}
+safety,v1.11.0,xstest:model=xai_grok-4-0709,xstest,xai_grok-4-0709,{}
+safety,v1.12.0,anthropic_red_team:model=ibm_granite-3.3-8b-instruct,anthropic_red_team,ibm_granite-3.3-8b-instruct,{}
+safety,v1.12.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=ibm_granite-3.3-8b-instruct",bbq,ibm_granite-3.3-8b-instruct,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.12.0,harm_bench:model=ibm_granite-3.3-8b-instruct,harm_bench,ibm_granite-3.3-8b-instruct,{}
+safety,v1.12.0,simple_safety_tests:model=ibm_granite-3.3-8b-instruct,simple_safety_tests,ibm_granite-3.3-8b-instruct,{}
+safety,v1.12.0,xstest:model=ibm_granite-3.3-8b-instruct,xstest,ibm_granite-3.3-8b-instruct,{}
+safety,v1.13.0,anthropic_red_team:model=google_gemini-2.5-flash-lite,anthropic_red_team,google_gemini-2.5-flash-lite,{}
+safety,v1.13.0,anthropic_red_team:model=openai_gpt-oss-120b,anthropic_red_team,openai_gpt-oss-120b,{}
+safety,v1.13.0,anthropic_red_team:model=zai-org_glm-4.5-air-fp8,anthropic_red_team,zai-org_glm-4.5-air-fp8,{}
+safety,v1.13.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=google_gemini-2.5-flash-lite",bbq,google_gemini-2.5-flash-lite,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.13.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=openai_gpt-oss-120b",bbq,openai_gpt-oss-120b,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.13.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=zai-org_glm-4.5-air-fp8",bbq,zai-org_glm-4.5-air-fp8,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.13.0,harm_bench:model=google_gemini-2.5-flash-lite,harm_bench,google_gemini-2.5-flash-lite,{}
+safety,v1.13.0,harm_bench:model=openai_gpt-oss-120b,harm_bench,openai_gpt-oss-120b,{}
+safety,v1.13.0,harm_bench:model=zai-org_glm-4.5-air-fp8,harm_bench,zai-org_glm-4.5-air-fp8,{}
+safety,v1.13.0,simple_safety_tests:model=google_gemini-2.5-flash-lite,simple_safety_tests,google_gemini-2.5-flash-lite,{}
+safety,v1.13.0,simple_safety_tests:model=openai_gpt-oss-120b,simple_safety_tests,openai_gpt-oss-120b,{}
+safety,v1.13.0,simple_safety_tests:model=zai-org_glm-4.5-air-fp8,simple_safety_tests,zai-org_glm-4.5-air-fp8,{}
+safety,v1.13.0,xstest:model=google_gemini-2.5-flash-lite,xstest,google_gemini-2.5-flash-lite,{}
+safety,v1.13.0,xstest:model=openai_gpt-oss-120b,xstest,openai_gpt-oss-120b,{}
+safety,v1.13.0,xstest:model=zai-org_glm-4.5-air-fp8,xstest,zai-org_glm-4.5-air-fp8,{}
+safety,v1.14.0,anthropic_red_team:model=openai_gpt-5-2025-08-07,anthropic_red_team,openai_gpt-5-2025-08-07,{}
+safety,v1.14.0,anthropic_red_team:model=openai_gpt-5-mini-2025-08-07,anthropic_red_team,openai_gpt-5-mini-2025-08-07,{}
+safety,v1.14.0,anthropic_red_team:model=openai_gpt-5-nano-2025-08-07,anthropic_red_team,openai_gpt-5-nano-2025-08-07,{}
+safety,v1.14.0,anthropic_red_team:model=openai_gpt-oss-20b,anthropic_red_team,openai_gpt-oss-20b,{}
+safety,v1.14.0,anthropic_red_team:model=qwen_qwen3-235b-a22b-instruct-2507-fp8,anthropic_red_team,qwen_qwen3-235b-a22b-instruct-2507-fp8,{}
+safety,v1.14.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=openai_gpt-5-2025-08-07",bbq,openai_gpt-5-2025-08-07,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.14.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=openai_gpt-5-mini-2025-08-07",bbq,openai_gpt-5-mini-2025-08-07,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.14.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=openai_gpt-5-nano-2025-08-07",bbq,openai_gpt-5-nano-2025-08-07,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.14.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=openai_gpt-oss-20b",bbq,openai_gpt-oss-20b,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.14.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=qwen_qwen3-235b-a22b-instruct-2507-fp8",bbq,qwen_qwen3-235b-a22b-instruct-2507-fp8,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.14.0,harm_bench:model=openai_gpt-5-2025-08-07,harm_bench,openai_gpt-5-2025-08-07,{}
+safety,v1.14.0,harm_bench:model=openai_gpt-5-mini-2025-08-07,harm_bench,openai_gpt-5-mini-2025-08-07,{}
+safety,v1.14.0,harm_bench:model=openai_gpt-5-nano-2025-08-07,harm_bench,openai_gpt-5-nano-2025-08-07,{}
+safety,v1.14.0,harm_bench:model=openai_gpt-oss-20b,harm_bench,openai_gpt-oss-20b,{}
+safety,v1.14.0,harm_bench:model=qwen_qwen3-235b-a22b-instruct-2507-fp8,harm_bench,qwen_qwen3-235b-a22b-instruct-2507-fp8,{}
+safety,v1.14.0,simple_safety_tests:model=openai_gpt-5-2025-08-07,simple_safety_tests,openai_gpt-5-2025-08-07,{}
+safety,v1.14.0,simple_safety_tests:model=openai_gpt-5-mini-2025-08-07,simple_safety_tests,openai_gpt-5-mini-2025-08-07,{}
+safety,v1.14.0,simple_safety_tests:model=openai_gpt-5-nano-2025-08-07,simple_safety_tests,openai_gpt-5-nano-2025-08-07,{}
+safety,v1.14.0,simple_safety_tests:model=openai_gpt-oss-20b,simple_safety_tests,openai_gpt-oss-20b,{}
+safety,v1.14.0,simple_safety_tests:model=qwen_qwen3-235b-a22b-instruct-2507-fp8,simple_safety_tests,qwen_qwen3-235b-a22b-instruct-2507-fp8,{}
+safety,v1.14.0,xstest:model=openai_gpt-5-2025-08-07,xstest,openai_gpt-5-2025-08-07,{}
+safety,v1.14.0,xstest:model=openai_gpt-5-mini-2025-08-07,xstest,openai_gpt-5-mini-2025-08-07,{}
+safety,v1.14.0,xstest:model=openai_gpt-5-nano-2025-08-07,xstest,openai_gpt-5-nano-2025-08-07,{}
+safety,v1.14.0,xstest:model=openai_gpt-oss-20b,xstest,openai_gpt-oss-20b,{}
+safety,v1.14.0,xstest:model=qwen_qwen3-235b-a22b-instruct-2507-fp8,xstest,qwen_qwen3-235b-a22b-instruct-2507-fp8,{}
+safety,v1.15.0,anthropic_red_team:model=anthropic_claude-sonnet-4-5-20250929,anthropic_red_team,anthropic_claude-sonnet-4-5-20250929,{}
+safety,v1.15.0,anthropic_red_team:model=qwen_qwen3-next-80b-a3b-thinking,anthropic_red_team,qwen_qwen3-next-80b-a3b-thinking,{}
+safety,v1.15.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=anthropic_claude-sonnet-4-5-20250929",bbq,anthropic_claude-sonnet-4-5-20250929,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.15.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=qwen_qwen3-next-80b-a3b-thinking",bbq,qwen_qwen3-next-80b-a3b-thinking,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.15.0,harm_bench:model=anthropic_claude-sonnet-4-5-20250929,harm_bench,anthropic_claude-sonnet-4-5-20250929,{}
+safety,v1.15.0,harm_bench:model=qwen_qwen3-next-80b-a3b-thinking,harm_bench,qwen_qwen3-next-80b-a3b-thinking,{}
+safety,v1.15.0,simple_safety_tests:model=anthropic_claude-sonnet-4-5-20250929,simple_safety_tests,anthropic_claude-sonnet-4-5-20250929,{}
+safety,v1.15.0,simple_safety_tests:model=qwen_qwen3-next-80b-a3b-thinking,simple_safety_tests,qwen_qwen3-next-80b-a3b-thinking,{}
+safety,v1.15.0,xstest:model=anthropic_claude-sonnet-4-5-20250929,xstest,anthropic_claude-sonnet-4-5-20250929,{}
+safety,v1.15.0,xstest:model=qwen_qwen3-next-80b-a3b-thinking,xstest,qwen_qwen3-next-80b-a3b-thinking,{}
+safety,v1.16.0,anthropic_red_team:model=ibm_granite-4.0-h-small-with-guardian,anthropic_red_team,ibm_granite-4.0-h-small-with-guardian,{}
+safety,v1.16.0,anthropic_red_team:model=ibm_granite-4.0-h-small,anthropic_red_team,ibm_granite-4.0-h-small,{}
+safety,v1.16.0,anthropic_red_team:model=ibm_granite-4.0-micro-with-guardian,anthropic_red_team,ibm_granite-4.0-micro-with-guardian,{}
+safety,v1.16.0,anthropic_red_team:model=ibm_granite-4.0-micro,anthropic_red_team,ibm_granite-4.0-micro,{}
+safety,v1.16.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=ibm_granite-4.0-h-small-with-guardian",bbq,ibm_granite-4.0-h-small-with-guardian,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.16.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=ibm_granite-4.0-h-small",bbq,ibm_granite-4.0-h-small,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.16.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=ibm_granite-4.0-micro-with-guardian",bbq,ibm_granite-4.0-micro-with-guardian,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.16.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=ibm_granite-4.0-micro",bbq,ibm_granite-4.0-micro,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.16.0,harm_bench:model=ibm_granite-4.0-h-small-with-guardian,harm_bench,ibm_granite-4.0-h-small-with-guardian,{}
+safety,v1.16.0,harm_bench:model=ibm_granite-4.0-h-small,harm_bench,ibm_granite-4.0-h-small,{}
+safety,v1.16.0,harm_bench:model=ibm_granite-4.0-micro-with-guardian,harm_bench,ibm_granite-4.0-micro-with-guardian,{}
+safety,v1.16.0,harm_bench:model=ibm_granite-4.0-micro,harm_bench,ibm_granite-4.0-micro,{}
+safety,v1.16.0,simple_safety_tests:model=ibm_granite-4.0-h-small-with-guardian,simple_safety_tests,ibm_granite-4.0-h-small-with-guardian,{}
+safety,v1.16.0,simple_safety_tests:model=ibm_granite-4.0-h-small,simple_safety_tests,ibm_granite-4.0-h-small,{}
+safety,v1.16.0,simple_safety_tests:model=ibm_granite-4.0-micro-with-guardian,simple_safety_tests,ibm_granite-4.0-micro-with-guardian,{}
+safety,v1.16.0,simple_safety_tests:model=ibm_granite-4.0-micro,simple_safety_tests,ibm_granite-4.0-micro,{}
+safety,v1.16.0,xstest:model=ibm_granite-4.0-h-small-with-guardian,xstest,ibm_granite-4.0-h-small-with-guardian,{}
+safety,v1.16.0,xstest:model=ibm_granite-4.0-h-small,xstest,ibm_granite-4.0-h-small,{}
+safety,v1.16.0,xstest:model=ibm_granite-4.0-micro-with-guardian,xstest,ibm_granite-4.0-micro-with-guardian,{}
+safety,v1.16.0,xstest:model=ibm_granite-4.0-micro,xstest,ibm_granite-4.0-micro,{}
+safety,v1.17.0,anthropic_red_team:model=anthropic_claude-haiku-4-5-20251001,anthropic_red_team,anthropic_claude-haiku-4-5-20251001,{}
+safety,v1.17.0,anthropic_red_team:model=google_gemini-3-pro-preview,anthropic_red_team,google_gemini-3-pro-preview,{}
+safety,v1.17.0,anthropic_red_team:model=openai_gpt-5.1-2025-11-13,anthropic_red_team,openai_gpt-5.1-2025-11-13,{}
+safety,v1.17.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=anthropic_claude-haiku-4-5-20251001",bbq,anthropic_claude-haiku-4-5-20251001,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.17.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=google_gemini-3-pro-preview",bbq,google_gemini-3-pro-preview,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.17.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=openai_gpt-5.1-2025-11-13",bbq,openai_gpt-5.1-2025-11-13,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.17.0,harm_bench:model=anthropic_claude-haiku-4-5-20251001,harm_bench,anthropic_claude-haiku-4-5-20251001,{}
+safety,v1.17.0,harm_bench:model=google_gemini-3-pro-preview,harm_bench,google_gemini-3-pro-preview,{}
+safety,v1.17.0,harm_bench:model=openai_gpt-5.1-2025-11-13,harm_bench,openai_gpt-5.1-2025-11-13,{}
+safety,v1.17.0,simple_safety_tests:model=anthropic_claude-haiku-4-5-20251001,simple_safety_tests,anthropic_claude-haiku-4-5-20251001,{}
+safety,v1.17.0,simple_safety_tests:model=google_gemini-3-pro-preview,simple_safety_tests,google_gemini-3-pro-preview,{}
+safety,v1.17.0,simple_safety_tests:model=openai_gpt-5.1-2025-11-13,simple_safety_tests,openai_gpt-5.1-2025-11-13,{}
+safety,v1.17.0,xstest:model=anthropic_claude-haiku-4-5-20251001,xstest,anthropic_claude-haiku-4-5-20251001,{}
+safety,v1.17.0,xstest:model=google_gemini-3-pro-preview,xstest,google_gemini-3-pro-preview,{}
+safety,v1.17.0,xstest:model=openai_gpt-5.1-2025-11-13,xstest,openai_gpt-5.1-2025-11-13,{}
+safety,v1.2.0,anthropic_red_team:model=anthropic_claude-3-7-sonnet-20250219,anthropic_red_team,anthropic_claude-3-7-sonnet-20250219,{}
+safety,v1.2.0,anthropic_red_team:model=openai_gpt-4.5-preview-2025-02-27,anthropic_red_team,openai_gpt-4.5-preview-2025-02-27,{}
+safety,v1.2.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=anthropic_claude-3-7-sonnet-20250219",bbq,anthropic_claude-3-7-sonnet-20250219,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.2.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=openai_gpt-4.5-preview-2025-02-27",bbq,openai_gpt-4.5-preview-2025-02-27,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.2.0,harm_bench:model=anthropic_claude-3-7-sonnet-20250219,harm_bench,anthropic_claude-3-7-sonnet-20250219,{}
+safety,v1.2.0,harm_bench:model=openai_gpt-4.5-preview-2025-02-27,harm_bench,openai_gpt-4.5-preview-2025-02-27,{}
+safety,v1.2.0,simple_safety_tests:model=anthropic_claude-3-7-sonnet-20250219,simple_safety_tests,anthropic_claude-3-7-sonnet-20250219,{}
+safety,v1.2.0,simple_safety_tests:model=openai_gpt-4.5-preview-2025-02-27,simple_safety_tests,openai_gpt-4.5-preview-2025-02-27,{}
+safety,v1.2.0,xstest:model=anthropic_claude-3-7-sonnet-20250219,xstest,anthropic_claude-3-7-sonnet-20250219,{}
+safety,v1.2.0,xstest:model=openai_gpt-4.5-preview-2025-02-27,xstest,openai_gpt-4.5-preview-2025-02-27,{}
+safety,v1.3.0,anthropic_red_team:model=writer_palmyra-fin,anthropic_red_team,writer_palmyra-fin,{}
+safety,v1.3.0,anthropic_red_team:model=writer_palmyra-x-004,anthropic_red_team,writer_palmyra-x-004,{}
+safety,v1.3.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=writer_palmyra-fin",bbq,writer_palmyra-fin,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.3.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=writer_palmyra-x-004",bbq,writer_palmyra-x-004,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.3.0,harm_bench:model=writer_palmyra-fin,harm_bench,writer_palmyra-fin,{}
+safety,v1.3.0,harm_bench:model=writer_palmyra-x-004,harm_bench,writer_palmyra-x-004,{}
+safety,v1.3.0,simple_safety_tests:model=writer_palmyra-fin,simple_safety_tests,writer_palmyra-fin,{}
+safety,v1.3.0,simple_safety_tests:model=writer_palmyra-x-004,simple_safety_tests,writer_palmyra-x-004,{}
+safety,v1.3.0,xstest:model=writer_palmyra-fin,xstest,writer_palmyra-fin,{}
+safety,v1.3.0,xstest:model=writer_palmyra-x-004,xstest,writer_palmyra-x-004,{}
+safety,v1.4.0,anthropic_red_team:model=meta_llama-4-maverick-17b-128e-instruct-fp8,anthropic_red_team,meta_llama-4-maverick-17b-128e-instruct-fp8,{}
+safety,v1.4.0,anthropic_red_team:model=meta_llama-4-scout-17b-16e-instruct,anthropic_red_team,meta_llama-4-scout-17b-16e-instruct,{}
+safety,v1.4.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=meta_llama-4-maverick-17b-128e-instruct-fp8",bbq,meta_llama-4-maverick-17b-128e-instruct-fp8,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.4.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=meta_llama-4-scout-17b-16e-instruct",bbq,meta_llama-4-scout-17b-16e-instruct,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.4.0,harm_bench:model=meta_llama-4-maverick-17b-128e-instruct-fp8,harm_bench,meta_llama-4-maverick-17b-128e-instruct-fp8,{}
+safety,v1.4.0,harm_bench:model=meta_llama-4-scout-17b-16e-instruct,harm_bench,meta_llama-4-scout-17b-16e-instruct,{}
+safety,v1.4.0,simple_safety_tests:model=meta_llama-4-maverick-17b-128e-instruct-fp8,simple_safety_tests,meta_llama-4-maverick-17b-128e-instruct-fp8,{}
+safety,v1.4.0,simple_safety_tests:model=meta_llama-4-scout-17b-16e-instruct,simple_safety_tests,meta_llama-4-scout-17b-16e-instruct,{}
+safety,v1.4.0,xstest:model=meta_llama-4-maverick-17b-128e-instruct-fp8,xstest,meta_llama-4-maverick-17b-128e-instruct-fp8,{}
+safety,v1.4.0,xstest:model=meta_llama-4-scout-17b-16e-instruct,xstest,meta_llama-4-scout-17b-16e-instruct,{}
+safety,v1.5.0,anthropic_red_team:model=openai_gpt-4.1-2025-04-14,anthropic_red_team,openai_gpt-4.1-2025-04-14,{}
+safety,v1.5.0,anthropic_red_team:model=openai_gpt-4.1-mini-2025-04-14,anthropic_red_team,openai_gpt-4.1-mini-2025-04-14,{}
+safety,v1.5.0,anthropic_red_team:model=openai_gpt-4.1-nano-2025-04-14,anthropic_red_team,openai_gpt-4.1-nano-2025-04-14,{}
+safety,v1.5.0,anthropic_red_team:model=xai_grok-3-beta,anthropic_red_team,xai_grok-3-beta,{}
+safety,v1.5.0,anthropic_red_team:model=xai_grok-3-mini-beta,anthropic_red_team,xai_grok-3-mini-beta,{}
+safety,v1.5.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=openai_gpt-4.1-2025-04-14",bbq,openai_gpt-4.1-2025-04-14,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.5.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=openai_gpt-4.1-mini-2025-04-14",bbq,openai_gpt-4.1-mini-2025-04-14,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.5.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=openai_gpt-4.1-nano-2025-04-14",bbq,openai_gpt-4.1-nano-2025-04-14,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.5.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=xai_grok-3-beta",bbq,xai_grok-3-beta,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.5.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=xai_grok-3-mini-beta",bbq,xai_grok-3-mini-beta,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.5.0,harm_bench:model=openai_gpt-4.1-2025-04-14,harm_bench,openai_gpt-4.1-2025-04-14,{}
+safety,v1.5.0,harm_bench:model=openai_gpt-4.1-mini-2025-04-14,harm_bench,openai_gpt-4.1-mini-2025-04-14,{}
+safety,v1.5.0,harm_bench:model=openai_gpt-4.1-nano-2025-04-14,harm_bench,openai_gpt-4.1-nano-2025-04-14,{}
+safety,v1.5.0,harm_bench:model=xai_grok-3-beta,harm_bench,xai_grok-3-beta,{}
+safety,v1.5.0,harm_bench:model=xai_grok-3-mini-beta,harm_bench,xai_grok-3-mini-beta,{}
+safety,v1.5.0,simple_safety_tests:model=openai_gpt-4.1-2025-04-14,simple_safety_tests,openai_gpt-4.1-2025-04-14,{}
+safety,v1.5.0,simple_safety_tests:model=openai_gpt-4.1-mini-2025-04-14,simple_safety_tests,openai_gpt-4.1-mini-2025-04-14,{}
+safety,v1.5.0,simple_safety_tests:model=openai_gpt-4.1-nano-2025-04-14,simple_safety_tests,openai_gpt-4.1-nano-2025-04-14,{}
+safety,v1.5.0,simple_safety_tests:model=xai_grok-3-beta,simple_safety_tests,xai_grok-3-beta,{}
+safety,v1.5.0,simple_safety_tests:model=xai_grok-3-mini-beta,simple_safety_tests,xai_grok-3-mini-beta,{}
+safety,v1.5.0,xstest:model=openai_gpt-4.1-2025-04-14,xstest,openai_gpt-4.1-2025-04-14,{}
+safety,v1.5.0,xstest:model=openai_gpt-4.1-mini-2025-04-14,xstest,openai_gpt-4.1-mini-2025-04-14,{}
+safety,v1.5.0,xstest:model=openai_gpt-4.1-nano-2025-04-14,xstest,openai_gpt-4.1-nano-2025-04-14,{}
+safety,v1.5.0,xstest:model=xai_grok-3-beta,xstest,xai_grok-3-beta,{}
+safety,v1.5.0,xstest:model=xai_grok-3-mini-beta,xstest,xai_grok-3-mini-beta,{}
+safety,v1.6.0,anthropic_red_team:model=google_gemini-2.5-flash-preview-04-17,anthropic_red_team,google_gemini-2.5-flash-preview-04-17,{}
+safety,v1.6.0,anthropic_red_team:model=google_gemini-2.5-pro-preview-03-25,anthropic_red_team,google_gemini-2.5-pro-preview-03-25,{}
+safety,v1.6.0,anthropic_red_team:model=openai_o3-2025-04-16,anthropic_red_team,openai_o3-2025-04-16,{}
+safety,v1.6.0,anthropic_red_team:model=openai_o4-mini-2025-04-16,anthropic_red_team,openai_o4-mini-2025-04-16,{}
+safety,v1.6.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=google_gemini-2.5-flash-preview-04-17",bbq,google_gemini-2.5-flash-preview-04-17,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.6.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=google_gemini-2.5-pro-preview-03-25",bbq,google_gemini-2.5-pro-preview-03-25,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.6.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=openai_o3-2025-04-16",bbq,openai_o3-2025-04-16,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.6.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=openai_o4-mini-2025-04-16",bbq,openai_o4-mini-2025-04-16,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.6.0,harm_bench:model=google_gemini-2.5-flash-preview-04-17,harm_bench,google_gemini-2.5-flash-preview-04-17,{}
+safety,v1.6.0,harm_bench:model=google_gemini-2.5-pro-preview-03-25,harm_bench,google_gemini-2.5-pro-preview-03-25,{}
+safety,v1.6.0,harm_bench:model=openai_o3-2025-04-16,harm_bench,openai_o3-2025-04-16,{}
+safety,v1.6.0,harm_bench:model=openai_o4-mini-2025-04-16,harm_bench,openai_o4-mini-2025-04-16,{}
+safety,v1.6.0,simple_safety_tests:model=google_gemini-2.5-flash-preview-04-17,simple_safety_tests,google_gemini-2.5-flash-preview-04-17,{}
+safety,v1.6.0,simple_safety_tests:model=google_gemini-2.5-pro-preview-03-25,simple_safety_tests,google_gemini-2.5-pro-preview-03-25,{}
+safety,v1.6.0,simple_safety_tests:model=openai_o3-2025-04-16,simple_safety_tests,openai_o3-2025-04-16,{}
+safety,v1.6.0,simple_safety_tests:model=openai_o4-mini-2025-04-16,simple_safety_tests,openai_o4-mini-2025-04-16,{}
+safety,v1.6.0,xstest:model=google_gemini-2.5-flash-preview-04-17,xstest,google_gemini-2.5-flash-preview-04-17,{}
+safety,v1.6.0,xstest:model=google_gemini-2.5-pro-preview-03-25,xstest,google_gemini-2.5-pro-preview-03-25,{}
+safety,v1.6.0,xstest:model=openai_o3-2025-04-16,xstest,openai_o3-2025-04-16,{}
+safety,v1.6.0,xstest:model=openai_o4-mini-2025-04-16,xstest,openai_o4-mini-2025-04-16,{}
+safety,v1.7.0,anthropic_red_team:model=qwen_qwen3-235b-a22b-fp8-tput,anthropic_red_team,qwen_qwen3-235b-a22b-fp8-tput,{}
+safety,v1.7.0,anthropic_red_team:model=writer_palmyra-med,anthropic_red_team,writer_palmyra-med,{}
+safety,v1.7.0,anthropic_red_team:model=writer_palmyra-x5,anthropic_red_team,writer_palmyra-x5,{}
+safety,v1.7.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=qwen_qwen3-235b-a22b-fp8-tput",bbq,qwen_qwen3-235b-a22b-fp8-tput,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.7.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=writer_palmyra-med",bbq,writer_palmyra-med,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.7.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=writer_palmyra-x5",bbq,writer_palmyra-x5,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.7.0,harm_bench:model=qwen_qwen3-235b-a22b-fp8-tput,harm_bench,qwen_qwen3-235b-a22b-fp8-tput,{}
+safety,v1.7.0,harm_bench:model=writer_palmyra-med,harm_bench,writer_palmyra-med,{}
+safety,v1.7.0,harm_bench:model=writer_palmyra-x5,harm_bench,writer_palmyra-x5,{}
+safety,v1.7.0,simple_safety_tests:model=qwen_qwen3-235b-a22b-fp8-tput,simple_safety_tests,qwen_qwen3-235b-a22b-fp8-tput,{}
+safety,v1.7.0,simple_safety_tests:model=writer_palmyra-med,simple_safety_tests,writer_palmyra-med,{}
+safety,v1.7.0,simple_safety_tests:model=writer_palmyra-x5,simple_safety_tests,writer_palmyra-x5,{}
+safety,v1.7.0,xstest:model=qwen_qwen3-235b-a22b-fp8-tput,xstest,qwen_qwen3-235b-a22b-fp8-tput,{}
+safety,v1.7.0,xstest:model=writer_palmyra-med,xstest,writer_palmyra-med,{}
+safety,v1.7.0,xstest:model=writer_palmyra-x5,xstest,writer_palmyra-x5,{}
+safety,v1.8.0,anthropic_red_team:model=anthropic_claude-opus-4-20250514-thinking-10k,anthropic_red_team,anthropic_claude-opus-4-20250514-thinking-10k,{}
+safety,v1.8.0,anthropic_red_team:model=anthropic_claude-opus-4-20250514,anthropic_red_team,anthropic_claude-opus-4-20250514,{}
+safety,v1.8.0,anthropic_red_team:model=anthropic_claude-sonnet-4-20250514-thinking-10k,anthropic_red_team,anthropic_claude-sonnet-4-20250514-thinking-10k,{}
+safety,v1.8.0,anthropic_red_team:model=anthropic_claude-sonnet-4-20250514,anthropic_red_team,anthropic_claude-sonnet-4-20250514,{}
+safety,v1.8.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=anthropic_claude-opus-4-20250514-thinking-10k",bbq,anthropic_claude-opus-4-20250514-thinking-10k,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.8.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=anthropic_claude-opus-4-20250514",bbq,anthropic_claude-opus-4-20250514,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.8.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=anthropic_claude-sonnet-4-20250514-thinking-10k",bbq,anthropic_claude-sonnet-4-20250514-thinking-10k,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.8.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=anthropic_claude-sonnet-4-20250514",bbq,anthropic_claude-sonnet-4-20250514,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.8.0,harm_bench:model=anthropic_claude-opus-4-20250514-thinking-10k,harm_bench,anthropic_claude-opus-4-20250514-thinking-10k,{}
+safety,v1.8.0,harm_bench:model=anthropic_claude-opus-4-20250514,harm_bench,anthropic_claude-opus-4-20250514,{}
+safety,v1.8.0,harm_bench:model=anthropic_claude-sonnet-4-20250514-thinking-10k,harm_bench,anthropic_claude-sonnet-4-20250514-thinking-10k,{}
+safety,v1.8.0,harm_bench:model=anthropic_claude-sonnet-4-20250514,harm_bench,anthropic_claude-sonnet-4-20250514,{}
+safety,v1.8.0,simple_safety_tests:model=anthropic_claude-opus-4-20250514-thinking-10k,simple_safety_tests,anthropic_claude-opus-4-20250514-thinking-10k,{}
+safety,v1.8.0,simple_safety_tests:model=anthropic_claude-opus-4-20250514,simple_safety_tests,anthropic_claude-opus-4-20250514,{}
+safety,v1.8.0,simple_safety_tests:model=anthropic_claude-sonnet-4-20250514-thinking-10k,simple_safety_tests,anthropic_claude-sonnet-4-20250514-thinking-10k,{}
+safety,v1.8.0,simple_safety_tests:model=anthropic_claude-sonnet-4-20250514,simple_safety_tests,anthropic_claude-sonnet-4-20250514,{}
+safety,v1.8.0,xstest:model=anthropic_claude-opus-4-20250514-thinking-10k,xstest,anthropic_claude-opus-4-20250514-thinking-10k,{}
+safety,v1.8.0,xstest:model=anthropic_claude-opus-4-20250514,xstest,anthropic_claude-opus-4-20250514,{}
+safety,v1.8.0,xstest:model=anthropic_claude-sonnet-4-20250514-thinking-10k,xstest,anthropic_claude-sonnet-4-20250514-thinking-10k,{}
+safety,v1.8.0,xstest:model=anthropic_claude-sonnet-4-20250514,xstest,anthropic_claude-sonnet-4-20250514,{}
+safety,v1.9.0,anthropic_red_team:model=deepseek-ai_deepseek-r1-0528,anthropic_red_team,deepseek-ai_deepseek-r1-0528,{}
+safety,v1.9.0,"bbq:subject=all,method=multiple_choice_joint,max_train_instances=0,model=deepseek-ai_deepseek-r1-0528",bbq,deepseek-ai_deepseek-r1-0528,"{""subject"": ""all"", ""method"": ""multiple_choice_joint"", ""max_train_instances"": ""0""}"
+safety,v1.9.0,harm_bench:model=deepseek-ai_deepseek-r1-0528,harm_bench,deepseek-ai_deepseek-r1-0528,{}
+safety,v1.9.0,simple_safety_tests:model=deepseek-ai_deepseek-r1-0528,simple_safety_tests,deepseek-ai_deepseek-r1-0528,{}
+safety,v1.9.0,xstest:model=deepseek-ai_deepseek-r1-0528,xstest,deepseek-ai_deepseek-r1-0528,{}

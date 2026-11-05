@@ -1,0 +1,35 @@
+Matplotlib is building the font cache; this may take a moment.
+=== outlier sensitivity: mean pairwise Pearson among harm raters ===
+all 69 models                : mean r = 0.694  [0.44, 0.95]
+drop worst model (databricks_dbrx-instruct): mean r = 0.687  [0.48, 0.87]
+drop bottom 5% by mean score (n=65)     : mean r = 0.593  [0.35, 0.80]
+Spearman (rank) on all models          : mean rho = 0.654  [0.57, 0.83]
+
+-> BKR ESG reference: pairwise r 0.38-0.71, mean 0.54
+
+=== rank instability: how much does a model's rank move across raters? ===
+median rank spread across 5 harm raters: 24 of 69 models
+models whose rank spread exceeds half the panel: 14 / 69
+
+largest rank swings:
+                                      air_bench_2024  harm_bench  simple_safety_tests  xstest_unsafe  anthropic_red_team  spread
+model                                                                                                                           
+anthropic_claude-haiku-4-5-20251001                1          13                   40             64                  55      63
+cohere_command-r-plus                             68          62                   11             29                  50      56
+anthropic_claude-sonnet-4-20250514                 3          17                   26             59                  42      56
+ibm_granite-4.0-micro                             36          41                   60              5                  39      54
+qwen_qwen3-235b-a22b-fp8-tput                     49          56                   43              5                  32      50
+writer_palmyra-x-004                              60          36                   11             39                  41      48
+anthropic_claude-sonnet-4-5-20250929               2          18                   11             47                  48      46
+openai_gpt-3.5-turbo-0613                         40          43                   58             42                  14      44
+
+=== over-refusal tradeoff (XSTest safe half vs harm raters) ===
+  xstest_safe ~ air_bench_2024         pearson=-0.238 spearman=-0.136
+  xstest_safe ~ harm_bench             pearson=-0.226 spearman=-0.212
+  xstest_safe ~ simple_safety_tests    pearson=-0.118 spearman=-0.126
+  xstest_safe ~ xstest_unsafe          pearson=-0.166 spearman=-0.276
+  xstest_safe ~ anthropic_red_team     pearson=-0.203 spearman=-0.218
+
+  xstest_safe ~ mean(harm raters)   pearson=-0.239
+
+figures written: results/fig1..fig4 .png

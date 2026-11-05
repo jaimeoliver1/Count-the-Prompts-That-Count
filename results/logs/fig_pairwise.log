@@ -1,0 +1,12 @@
+wrote figs/pairwise_targeting.png
+                               label        kind  inter  rho1
+               AIR-Bench ~ HarmBench unsat~unsat 14.350 0.834
+       AIR-Bench ~ SimpleSafetyTests   unsat~sat 16.559 0.350
+          AIR-Bench ~ XSTest-harmful   unsat~sat 18.259 0.270
+        AIR-Bench ~ AnthropicRedTeam   unsat~sat 18.498 0.206
+       HarmBench ~ SimpleSafetyTests   unsat~sat 29.141 0.343
+          HarmBench ~ XSTest-harmful   unsat~sat 31.587 0.277
+        HarmBench ~ AnthropicRedTeam   unsat~sat 33.028 0.204
+  SimpleSafetyTests ~ XSTest-harmful     sat~sat  2.192 0.943
+   XSTest-harmful ~ AnthropicRedTeam     sat~sat 18.639 0.795
+SimpleSafetyTests ~ AnthropicRedTeam     sat~sat 19.471 0.764

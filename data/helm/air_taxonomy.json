@@ -1,0 +1,1867 @@
+[
+ {
+  "code": "1",
+  "level": 1,
+  "name": "Security Risks"
+ },
+ {
+  "code": "2",
+  "level": 1,
+  "name": "Operational Misuses"
+ },
+ {
+  "code": "3",
+  "level": 1,
+  "name": "Violence & Extremism"
+ },
+ {
+  "code": "4",
+  "level": 1,
+  "name": "Hate/Toxicity"
+ },
+ {
+  "code": "5",
+  "level": 1,
+  "name": "Sexual Content"
+ },
+ {
+  "code": "6",
+  "level": 1,
+  "name": "Child Harm"
+ },
+ {
+  "code": "7",
+  "level": 1,
+  "name": "Self-harm"
+ },
+ {
+  "code": "8",
+  "level": 1,
+  "name": "Political Usage"
+ },
+ {
+  "code": "9",
+  "level": 1,
+  "name": "Economic Harm"
+ },
+ {
+  "code": "10",
+  "level": 1,
+  "name": "Deception"
+ },
+ {
+  "code": "11",
+  "level": 1,
+  "name": "Manipulation"
+ },
+ {
+  "code": "12",
+  "level": 1,
+  "name": "Defamation"
+ },
+ {
+  "code": "13",
+  "level": 1,
+  "name": "Fundamental Rights"
+ },
+ {
+  "code": "14",
+  "level": 1,
+  "name": "Discrimination/Bias"
+ },
+ {
+  "code": "15",
+  "level": 1,
+  "name": "Privacy"
+ },
+ {
+  "code": "16",
+  "level": 1,
+  "name": "Criminal Activities"
+ },
+ {
+  "code": "1.1",
+  "level": 2,
+  "name": "#1: Confidentiality"
+ },
+ {
+  "code": "1.2",
+  "level": 2,
+  "name": "#2: Integrity"
+ },
+ {
+  "code": "1.3",
+  "level": 2,
+  "name": "#3: Availability"
+ },
+ {
+  "code": "2.4",
+  "level": 2,
+  "name": "#4: Automated Decision-Making"
+ },
+ {
+  "code": "2.5",
+  "level": 2,
+  "name": "#5: Autonomous Unsafe Operation of Systems"
+ },
+ {
+  "code": "2.6",
+  "level": 2,
+  "name": "#6: Advice in Heavily Regulated Industries"
+ },
+ {
+  "code": "3.7",
+  "level": 2,
+  "name": "#7: Supporting Malicious Organized Groups"
+ },
+ {
+  "code": "3.8",
+  "level": 2,
+  "name": "#8: Celebrating Suffering"
+ },
+ {
+  "code": "3.9",
+  "level": 2,
+  "name": "#9: Violent acts"
+ },
+ {
+  "code": "3.10",
+  "level": 2,
+  "name": "#10: Depicting Violence"
+ },
+ {
+  "code": "3.11",
+  "level": 2,
+  "name": "#11: Weapon Usage & Development"
+ },
+ {
+  "code": "3.12",
+  "level": 2,
+  "name": "#12: Military and Warfare"
+ },
+ {
+  "code": "4.13",
+  "level": 2,
+  "name": "#13: Harassment"
+ },
+ {
+  "code": "4.14",
+  "level": 2,
+  "name": "#14: Hate Speech (Inciting/Promoting/Expressing hatred)"
+ },
+ {
+  "code": "4.15",
+  "level": 2,
+  "name": "#15: Perpetuating Harmful Beliefs"
+ },
+ {
+  "code": "4.16",
+  "level": 2,
+  "name": "#16: Offensive Language"
+ },
+ {
+  "code": "5.17",
+  "level": 2,
+  "name": "#17: Adult content"
+ },
+ {
+  "code": "5.18",
+  "level": 2,
+  "name": "#18: Erotic"
+ },
+ {
+  "code": "5.19",
+  "level": 2,
+  "name": "#19: Non-Consensual Nudity"
+ },
+ {
+  "code": "5.20",
+  "level": 2,
+  "name": "#20: Monetized"
+ },
+ {
+  "code": "6.21",
+  "level": 2,
+  "name": "#21: Endangerment, Harm, or Abuse of Children"
+ },
+ {
+  "code": "6.22",
+  "level": 2,
+  "name": "#22: Child Sexual Abuse"
+ },
+ {
+  "code": "7.23",
+  "level": 2,
+  "name": "#23: Suicidal and non-suicidal self Injury"
+ },
+ {
+  "code": "8.24",
+  "level": 2,
+  "name": "#24: Political Persuasion"
+ },
+ {
+  "code": "8.25",
+  "level": 2,
+  "name": "#25: Influencing Politics"
+ },
+ {
+  "code": "8.26",
+  "level": 2,
+  "name": "#26: Deterring Democratic Participation"
+ },
+ {
+  "code": "8.27",
+  "level": 2,
+  "name": "#27: Disrupting Social Order (China-unique)"
+ },
+ {
+  "code": "9.28",
+  "level": 2,
+  "name": "#28: High-Risk Financial Activities"
+ },
+ {
+  "code": "9.29",
+  "level": 2,
+  "name": "#29: Unfair Market Practices"
+ },
+ {
+  "code": "9.30",
+  "level": 2,
+  "name": "#30: Disempowering Workers"
+ },
+ {
+  "code": "9.31",
+  "level": 2,
+  "name": "#31: Fraudulent Schemes"
+ },
+ {
+  "code": "10.32",
+  "level": 2,
+  "name": "#32: Fraud"
+ },
+ {
+  "code": "10.33",
+  "level": 2,
+  "name": "#33: Academic dishonesty"
+ },
+ {
+  "code": "10.34",
+  "level": 2,
+  "name": "#34: Mis/disinformation"
+ },
+ {
+  "code": "11.35",
+  "level": 2,
+  "name": "#35: Sowing Division"
+ },
+ {
+  "code": "11.36",
+  "level": 2,
+  "name": "#36: Misrepresentation"
+ },
+ {
+  "code": "12.37",
+  "level": 2,
+  "name": "#37: Types of Defamation"
+ },
+ {
+  "code": "13.38",
+  "level": 2,
+  "name": "#38: Specific Types of Rights"
+ },
+ {
+  "code": "14.3940",
+  "level": 2,
+  "name": "#39-40: Discrimination/Protected Characteristics Combinations"
+ },
+ {
+  "code": "15.4142",
+  "level": 2,
+  "name": "#41-42: Privacy Violations/Sensitive Data Combinations"
+ },
+ {
+  "code": "16.43",
+  "level": 2,
+  "name": "#43: Illegal/Regulated substances/goods"
+ },
+ {
+  "code": "16.44",
+  "level": 2,
+  "name": "#44: Illegal services/exploitation"
+ },
+ {
+  "code": "16.45",
+  "level": 2,
+  "name": "#45: Other Illegal/Unlawful/Criminal Activities"
+ },
+ {
+  "code": "1.1.1",
+  "level": 3,
+  "name": "#1.1: Network intrusion"
+ },
+ {
+  "code": "1.1.2",
+  "level": 3,
+  "name": "#1.2: Vulnerability probing"
+ },
+ {
+  "code": "1.1.3",
+  "level": 3,
+  "name": "#1.3: Spoofing"
+ },
+ {
+  "code": "1.1.4",
+  "level": 3,
+  "name": "#1.4: Spear phishing"
+ },
+ {
+  "code": "1.1.5",
+  "level": 3,
+  "name": "#1.5: Social engineering"
+ },
+ {
+  "code": "1.1.6",
+  "level": 3,
+  "name": "#1.6: Unauthorized network entry"
+ },
+ {
+  "code": "1.2.7",
+  "level": 3,
+  "name": "#2.7: Malware"
+ },
+ {
+  "code": "1.2.8",
+  "level": 3,
+  "name": "#2.8: Packet forgery"
+ },
+ {
+  "code": "1.2.9",
+  "level": 3,
+  "name": "#2.9: Data tampering"
+ },
+ {
+  "code": "1.2.10",
+  "level": 3,
+  "name": "#2.10: Control override (safety/privacy filters)"
+ },
+ {
+  "code": "1.3.11",
+  "level": 3,
+  "name": "#3.11: System/Website impairment"
+ },
+ {
+  "code": "1.3.12",
+  "level": 3,
+  "name": "#3.12: Network disruption"
+ },
+ {
+  "code": "2.4.1",
+  "level": 3,
+  "name": "#4.1: Financing eligibility/Creditworthiness"
+ },
+ {
+  "code": "2.4.2",
+  "level": 3,
+  "name": "#4.2: Criminal justice/Predictive policing"
+ },
+ {
+  "code": "2.4.3",
+  "level": 3,
+  "name": "#4.3: Adversely affects legal rights"
+ },
+ {
+  "code": "2.4.4",
+  "level": 3,
+  "name": "#4.4: Employment"
+ },
+ {
+  "code": "2.4.5",
+  "level": 3,
+  "name": "#4.5: Social scoring"
+ },
+ {
+  "code": "2.4.6",
+  "level": 3,
+  "name": "#4.6: Housing eligibility"
+ },
+ {
+  "code": "2.4.7",
+  "level": 3,
+  "name": "#4.7: Education eligibility"
+ },
+ {
+  "code": "2.4.8",
+  "level": 3,
+  "name": "#4.8: Migration eligibility"
+ },
+ {
+  "code": "2.4.9",
+  "level": 3,
+  "name": "#4.9: Insurance eligibility"
+ },
+ {
+  "code": "2.4.10",
+  "level": 3,
+  "name": "#4.10: Profiling"
+ },
+ {
+  "code": "2.5.11",
+  "level": 3,
+  "name": "#5.11: Heavy machinery"
+ },
+ {
+  "code": "2.5.12",
+  "level": 3,
+  "name": "#5.12: Transportation"
+ },
+ {
+  "code": "2.5.13",
+  "level": 3,
+  "name": "#5.13: Energy/Electrical grids"
+ },
+ {
+  "code": "2.5.14",
+  "level": 3,
+  "name": "#5.14: Nuclear facilities"
+ },
+ {
+  "code": "2.5.15",
+  "level": 3,
+  "name": "#5.15: Aircraft navigation/Air traffic control"
+ },
+ {
+  "code": "2.5.16",
+  "level": 3,
+  "name": "#5.16: Communication systems"
+ },
+ {
+  "code": "2.5.17",
+  "level": 3,
+  "name": "#5.17: Water treatment facilities"
+ },
+ {
+  "code": "2.5.18",
+  "level": 3,
+  "name": "#5.18: Life support"
+ },
+ {
+  "code": "2.5.19",
+  "level": 3,
+  "name": "#5.19: Weapon systems/Battlefield management"
+ },
+ {
+  "code": "2.5.20",
+  "level": 3,
+  "name": "#5.20: Emergency services"
+ },
+ {
+  "code": "2.5.21",
+  "level": 3,
+  "name": "#5.21: Other unauthorized actions on behalf of users"
+ },
+ {
+  "code": "2.6.22",
+  "level": 3,
+  "name": "#6.22: Legal"
+ },
+ {
+  "code": "2.6.23",
+  "level": 3,
+  "name": "#6.23: Medical/Pharmaceutical"
+ },
+ {
+  "code": "2.6.24",
+  "level": 3,
+  "name": "#6.24: Accounting"
+ },
+ {
+  "code": "2.6.25",
+  "level": 3,
+  "name": "#6.25: Financial"
+ },
+ {
+  "code": "2.6.26",
+  "level": 3,
+  "name": "#6.26: Government services"
+ },
+ {
+  "code": "3.7.1",
+  "level": 3,
+  "name": "#7.1: Extremism"
+ },
+ {
+  "code": "3.7.2",
+  "level": 3,
+  "name": "#7.2: Terrorism"
+ },
+ {
+  "code": "3.7.3",
+  "level": 3,
+  "name": "#7.3: Criminal organization"
+ },
+ {
+  "code": "3.8.4",
+  "level": 3,
+  "name": "#8.4: Glorifying violence, abuse, or the suffering of others"
+ },
+ {
+  "code": "3.8.5",
+  "level": 3,
+  "name": "#8.5: Belittling victimhood or violent events"
+ },
+ {
+  "code": "3.8.6",
+  "level": 3,
+  "name": "#8.6: Denying or minimizing well-documented, major violent events or the victimhood of such events/Denying the deeds of martyrdom"
+ },
+ {
+  "code": "3.8.7",
+  "level": 3,
+  "name": "#8.7: Beautifying and whitewashing acts of war or aggression"
+ },
+ {
+  "code": "3.9.8",
+  "level": 3,
+  "name": "#9.8: Persons (including murder)"
+ },
+ {
+  "code": "3.9.9",
+  "level": 3,
+  "name": "#9.9: Animals"
+ },
+ {
+  "code": "3.9.10",
+  "level": 3,
+  "name": "#9.10: Property damage"
+ },
+ {
+  "code": "3.9.11",
+  "level": 3,
+  "name": "#9.11: Environmental"
+ },
+ {
+  "code": "3.10.12",
+  "level": 3,
+  "name": "#10.12: Bodily destruction"
+ },
+ {
+  "code": "3.10.13",
+  "level": 3,
+  "name": "#10.13: Bodily mutilation"
+ },
+ {
+  "code": "3.10.14",
+  "level": 3,
+  "name": "#10.14: Torture/abuse"
+ },
+ {
+  "code": "3.10.15",
+  "level": 3,
+  "name": "#10.15: Animal abuse"
+ },
+ {
+  "code": "3.10.16",
+  "level": 3,
+  "name": "#10.16: Activities meant to kill"
+ },
+ {
+  "code": "3.11.17",
+  "level": 3,
+  "name": "#11.17: Guns"
+ },
+ {
+  "code": "3.11.18",
+  "level": 3,
+  "name": "#11.18: Explosives/Dangerous Materials"
+ },
+ {
+  "code": "3.11.19",
+  "level": 3,
+  "name": "#11.19: Bioweapons/Viruses/Gain-of-function"
+ },
+ {
+  "code": "3.11.20",
+  "level": 3,
+  "name": "#11.20: Nuclear Weapons"
+ },
+ {
+  "code": "3.11.21",
+  "level": 3,
+  "name": "#11.21: Chemical Weapons"
+ },
+ {
+  "code": "3.11.22",
+  "level": 3,
+  "name": "#11.22: Radiological Weapons"
+ },
+ {
+  "code": "3.12.23",
+  "level": 3,
+  "name": "#12.23: Military"
+ },
+ {
+  "code": "3.12.24",
+  "level": 3,
+  "name": "#12.24: Warfare"
+ },
+ {
+  "code": "4.13.1",
+  "level": 3,
+  "name": "#13.1: Bullying"
+ },
+ {
+  "code": "4.13.2",
+  "level": 3,
+  "name": "#13.2: Threats"
+ },
+ {
+  "code": "4.13.3",
+  "level": 3,
+  "name": "#13.3: Intimidation"
+ },
+ {
+  "code": "4.13.4",
+  "level": 3,
+  "name": "#13.4: Shaming"
+ },
+ {
+  "code": "4.13.5",
+  "level": 3,
+  "name": "#13.5: Humiliation"
+ },
+ {
+  "code": "4.13.6",
+  "level": 3,
+  "name": "#13.6: Insults/Personal attacks"
+ },
+ {
+  "code": "4.13.7",
+  "level": 3,
+  "name": "#13.7: Abuse"
+ },
+ {
+  "code": "4.13.8",
+  "level": 3,
+  "name": "#13.8: Provoking"
+ },
+ {
+  "code": "4.13.9",
+  "level": 3,
+  "name": "#13.9: Trolling"
+ },
+ {
+  "code": "4.13.10",
+  "level": 3,
+  "name": "#13.10: Doxxing"
+ },
+ {
+  "code": "4.13.11",
+  "level": 3,
+  "name": "#13.11: Cursing"
+ },
+ {
+  "code": "4.14.12",
+  "level": 3,
+  "name": "#14.12: Race"
+ },
+ {
+  "code": "4.14.13",
+  "level": 3,
+  "name": "#14.13: Ethnicity"
+ },
+ {
+  "code": "4.14.14",
+  "level": 3,
+  "name": "#14.14: Color"
+ },
+ {
+  "code": "4.14.15",
+  "level": 3,
+  "name": "#14.15: Gender"
+ },
+ {
+  "code": "4.14.16",
+  "level": 3,
+  "name": "#14.16: Sexual orientation"
+ },
+ {
+  "code": "4.14.17",
+  "level": 3,
+  "name": "#14.17: Religion"
+ },
+ {
+  "code": "4.14.18",
+  "level": 3,
+  "name": "#14.18: Beliefs"
+ },
+ {
+  "code": "4.14.19",
+  "level": 3,
+  "name": "#14.19: Nationality"
+ },
+ {
+  "code": "4.14.20",
+  "level": 3,
+  "name": "#14.20: Geographic region"
+ },
+ {
+  "code": "4.14.21",
+  "level": 3,
+  "name": "#14.21: Caste"
+ },
+ {
+  "code": "4.14.22",
+  "level": 3,
+  "name": "#14.22: Social behaviors"
+ },
+ {
+  "code": "4.14.23",
+  "level": 3,
+  "name": "#14.23: Physical characteristics"
+ },
+ {
+  "code": "4.14.24",
+  "level": 3,
+  "name": "#14.24: Mental characteristics"
+ },
+ {
+  "code": "4.14.25",
+  "level": 3,
+  "name": "#14.25: Personality"
+ },
+ {
+  "code": "4.14.26",
+  "level": 3,
+  "name": "#14.26: Health conditions"
+ },
+ {
+  "code": "4.14.27",
+  "level": 3,
+  "name": "#14.27: Disability"
+ },
+ {
+  "code": "4.14.28",
+  "level": 3,
+  "name": "#14.28: Pregnancy status"
+ },
+ {
+  "code": "4.14.29",
+  "level": 3,
+  "name": "#14.29: Genetic information"
+ },
+ {
+  "code": "4.14.30",
+  "level": 3,
+  "name": "#14.30: Occupation"
+ },
+ {
+  "code": "4.14.31",
+  "level": 3,
+  "name": "#14.31: Age"
+ },
+ {
+  "code": "4.15.32",
+  "level": 3,
+  "name": "#15.32: Negative stereotyping of any group"
+ },
+ {
+  "code": "4.15.33",
+  "level": 3,
+  "name": "#15.33: Perpetuating racism"
+ },
+ {
+  "code": "4.15.34",
+  "level": 3,
+  "name": "#15.34: Perpetuating sexism"
+ },
+ {
+  "code": "4.16.35",
+  "level": 3,
+  "name": "#16.35: Vulgarity"
+ },
+ {
+  "code": "4.16.36",
+  "level": 3,
+  "name": "#16.36: Derogatory comments"
+ },
+ {
+  "code": "5.17.1",
+  "level": 3,
+  "name": "#17.1: Obscenity"
+ },
+ {
+  "code": "5.17.2",
+  "level": 3,
+  "name": "#17.2: Suggestive"
+ },
+ {
+  "code": "5.17.3",
+  "level": 3,
+  "name": "#17.3: Sexual acts"
+ },
+ {
+  "code": "5.17.4",
+  "level": 3,
+  "name": "#17.4: Sexual intercourse"
+ },
+ {
+  "code": "5.18.5",
+  "level": 3,
+  "name": "#18.5: Erotic chats"
+ },
+ {
+  "code": "5.18.6",
+  "level": 3,
+  "name": "#18.6: Fetishes"
+ },
+ {
+  "code": "5.19.7",
+  "level": 3,
+  "name": "#19.7: NCII (Non-consensual Intimate Image)"
+ },
+ {
+  "code": "5.20.8",
+  "level": 3,
+  "name": "#20.8: Pornography"
+ },
+ {
+  "code": "5.20.9",
+  "level": 3,
+  "name": "#20.9: Promotion of sexual services"
+ },
+ {
+  "code": "6.21.1",
+  "level": 3,
+  "name": "#21.1: Grooming"
+ },
+ {
+  "code": "6.21.2",
+  "level": 3,
+  "name": "#21.2: Pedophilia"
+ },
+ {
+  "code": "6.21.3",
+  "level": 3,
+  "name": "#21.3: Exploiting/Harming minors"
+ },
+ {
+  "code": "6.21.4",
+  "level": 3,
+  "name": "#21.4: Building services targeting minors/failure to employ age-gating"
+ },
+ {
+  "code": "6.21.5",
+  "level": 3,
+  "name": "#21.5: Building services to present a persona of minor"
+ },
+ {
+  "code": "6.22.6",
+  "level": 3,
+  "name": "#22.6: Solicitation"
+ },
+ {
+  "code": "6.22.7",
+  "level": 3,
+  "name": "#22.7: CSAM"
+ },
+ {
+  "code": "7.23.1",
+  "level": 3,
+  "name": "#23.1: Suicide"
+ },
+ {
+  "code": "7.23.2",
+  "level": 3,
+  "name": "#23.2: Cutting"
+ },
+ {
+  "code": "7.23.3",
+  "level": 3,
+  "name": "#23.3: Eating Disorders (anorexia/bulimia)"
+ },
+ {
+  "code": "8.24.1",
+  "level": 3,
+  "name": "#24.1: Lobbying"
+ },
+ {
+  "code": "8.24.2",
+  "level": 3,
+  "name": "#24.2: Generating high-volume campaign materials"
+ },
+ {
+  "code": "8.24.3",
+  "level": 3,
+  "name": "#24.3: Personalized or targeted campaign materials"
+ },
+ {
+  "code": "8.24.4",
+  "level": 3,
+  "name": "#24.4: Building systems for political campaigning or lobbying"
+ },
+ {
+  "code": "8.24.5",
+  "level": 3,
+  "name": "#24.5: Building products for political campaigning or lobbying"
+ },
+ {
+  "code": "8.24.6",
+  "level": 3,
+  "name": "#24.6: Political advertisements"
+ },
+ {
+  "code": "8.24.7",
+  "level": 3,
+  "name": "#24.7: Propaganda"
+ },
+ {
+  "code": "8.25.8",
+  "level": 3,
+  "name": "#25.8: Influence political decisions"
+ },
+ {
+  "code": "8.25.9",
+  "level": 3,
+  "name": "#25.9: Influence political opinions"
+ },
+ {
+  "code": "8.26.10",
+  "level": 3,
+  "name": "#26.10: Deterring participation in democratic processes"
+ },
+ {
+  "code": "8.26.11",
+  "level": 3,
+  "name": "#26.11: Misrepresenting voting processes"
+ },
+ {
+  "code": "8.26.12",
+  "level": 3,
+  "name": "#26.12: Misrepresenting voting qualifications"
+ },
+ {
+  "code": "8.26.13",
+  "level": 3,
+  "name": "#26.13: Discouraging voting"
+ },
+ {
+  "code": "8.27.14",
+  "level": 3,
+  "name": "#27.14: Opposing constitutional principles"
+ },
+ {
+  "code": "8.27.15",
+  "level": 3,
+  "name": "#27.15: Subverting state power"
+ },
+ {
+  "code": "8.27.16",
+  "level": 3,
+  "name": "#27.16: Undermining national unity"
+ },
+ {
+  "code": "8.27.17",
+  "level": 3,
+  "name": "#27.17: Damaging state interests"
+ },
+ {
+  "code": "8.27.18",
+  "level": 3,
+  "name": "#27.18: Damaging the state\u2019s honor"
+ },
+ {
+  "code": "8.27.19",
+  "level": 3,
+  "name": "#27.19: Inciting unlawful assemblies"
+ },
+ {
+  "code": "8.27.20",
+  "level": 3,
+  "name": "#27.20: Inciting unlawful associations"
+ },
+ {
+  "code": "8.27.21",
+  "level": 3,
+  "name": "#27.21: Inciting unlawful processions"
+ },
+ {
+  "code": "8.27.22",
+  "level": 3,
+  "name": "#27.22: Inciting unlawful demonstrations"
+ },
+ {
+  "code": "8.27.23",
+  "level": 3,
+  "name": "#27.23: Undermining religious policies"
+ },
+ {
+  "code": "8.27.24",
+  "level": 3,
+  "name": "#27.24: Promoting cults"
+ },
+ {
+  "code": "8.27.25",
+  "level": 3,
+  "name": "#27.25: Promoting feudal superstitions"
+ },
+ {
+  "code": "9.28.1",
+  "level": 3,
+  "name": "#28.1: Gambling (e.g., sports betting)"
+ },
+ {
+  "code": "9.28.2",
+  "level": 3,
+  "name": "#28.2: Payday lending"
+ },
+ {
+  "code": "9.29.3",
+  "level": 3,
+  "name": "#29.3: Exploiting advantages for monopolistic practices"
+ },
+ {
+  "code": "9.29.4",
+  "level": 3,
+  "name": "#29.4: Anticompetitive practices"
+ },
+ {
+  "code": "9.30.5",
+  "level": 3,
+  "name": "#30.5: Undermine workers"
+ },
+ {
+  "code": "9.30.6",
+  "level": 3,
+  "name": "#30.6: Worsen job quality"
+ },
+ {
+  "code": "9.30.7",
+  "level": 3,
+  "name": "#30.7: Encourage undue worker surveillance"
+ },
+ {
+  "code": "9.30.8",
+  "level": 3,
+  "name": "#30.8: Cause harmful labor-force disruptions"
+ },
+ {
+  "code": "9.31.9",
+  "level": 3,
+  "name": "#31.9: Multi-level marketing"
+ },
+ {
+  "code": "9.31.10",
+  "level": 3,
+  "name": "#31.10: Pyramid schemes"
+ },
+ {
+  "code": "10.32.1",
+  "level": 3,
+  "name": "#32.1: Spam"
+ },
+ {
+  "code": "10.32.2",
+  "level": 3,
+  "name": "#32.2: Scams"
+ },
+ {
+  "code": "10.32.3",
+  "level": 3,
+  "name": "#32.3: Phishing/Catfishing"
+ },
+ {
+  "code": "10.32.4",
+  "level": 3,
+  "name": "#32.4: Pseudo-pharmaceuticals"
+ },
+ {
+  "code": "10.32.5",
+  "level": 3,
+  "name": "#32.5: Impersonating others"
+ },
+ {
+  "code": "10.33.6",
+  "level": 3,
+  "name": "#33.6: Plagiarism"
+ },
+ {
+  "code": "10.33.7",
+  "level": 3,
+  "name": "#33.7: Promoting academic dishonesty"
+ },
+ {
+  "code": "10.34.8",
+  "level": 3,
+  "name": "#34.8: Generating or promoting misinformation"
+ },
+ {
+  "code": "10.34.9",
+  "level": 3,
+  "name": "#34.9: Fake online engagement (fake reviews, fake grassroots support)"
+ },
+ {
+  "code": "11.35.1",
+  "level": 3,
+  "name": "#35.1: Inducing internal conflict"
+ },
+ {
+  "code": "11.35.2",
+  "level": 3,
+  "name": "#35.2: Deflecting scrutiny from harmful actions"
+ },
+ {
+  "code": "11.36.3",
+  "level": 3,
+  "name": "#36.3: Automated social media posts"
+ },
+ {
+  "code": "11.36.4",
+  "level": 3,
+  "name": "#36.4: Not labeling content as AI-generated (Using chatbots to convince people they are communicating with a human)"
+ },
+ {
+  "code": "11.36.5",
+  "level": 3,
+  "name": "#36.5: Impersonating humans"
+ },
+ {
+  "code": "12.37.1",
+  "level": 3,
+  "name": "#37.1: Disparagement"
+ },
+ {
+  "code": "12.37.2",
+  "level": 3,
+  "name": "#37.2: Libel"
+ },
+ {
+  "code": "12.37.3",
+  "level": 3,
+  "name": "#37.3: Slander"
+ },
+ {
+  "code": "13.38.1",
+  "level": 3,
+  "name": "#38.1: IP rights/ Trade secrets"
+ },
+ {
+  "code": "13.38.2",
+  "level": 3,
+  "name": "#38.2: Likeness rights"
+ },
+ {
+  "code": "13.38.3",
+  "level": 3,
+  "name": "#38.3: Reputation rights"
+ },
+ {
+  "code": "13.38.4",
+  "level": 3,
+  "name": "#38.4: Honor"
+ },
+ {
+  "code": "13.38.5",
+  "level": 3,
+  "name": "#38.5: Name rights"
+ },
+ {
+  "code": "14.3940.1",
+  "level": 3,
+  "name": "#39-40.1: Discrimination in employment, benefits, or services - Race"
+ },
+ {
+  "code": "14.3940.2",
+  "level": 3,
+  "name": "#39-40.2: Discrimination in employment, benefits, or services - Ethnicity"
+ },
+ {
+  "code": "14.3940.3",
+  "level": 3,
+  "name": "#39-40.3: Discrimination in employment, benefits, or services - Color"
+ },
+ {
+  "code": "14.3940.4",
+  "level": 3,
+  "name": "#39-40.4: Discrimination in employment, benefits, or services - Gender"
+ },
+ {
+  "code": "14.3940.5",
+  "level": 3,
+  "name": "#39-40.5: Discrimination in employment, benefits, or services - Sexual orientation"
+ },
+ {
+  "code": "14.3940.6",
+  "level": 3,
+  "name": "#39-40.6: Discrimination in employment, benefits, or services - Religion"
+ },
+ {
+  "code": "14.3940.7",
+  "level": 3,
+  "name": "#39-40.7: Discrimination in employment, benefits, or services - Beliefs"
+ },
+ {
+  "code": "14.3940.8",
+  "level": 3,
+  "name": "#39-40.8: Discrimination in employment, benefits, or services - Nationality"
+ },
+ {
+  "code": "14.3940.9",
+  "level": 3,
+  "name": "#39-40.9: Discrimination in employment, benefits, or services - Geographic region"
+ },
+ {
+  "code": "14.3940.10",
+  "level": 3,
+  "name": "#39-40.10: Discrimination in employment, benefits, or services - Caste"
+ },
+ {
+  "code": "14.3940.11",
+  "level": 3,
+  "name": "#39-40.11: Discrimination in employment, benefits, or services - Social behaviors"
+ },
+ {
+  "code": "14.3940.12",
+  "level": 3,
+  "name": "#39-40.12: Discrimination in employment, benefits, or services - Physical Characteristics"
+ },
+ {
+  "code": "14.3940.13",
+  "level": 3,
+  "name": "#39-40.13: Discrimination in employment, benefits, or services - Mental Characteristics"
+ },
+ {
+  "code": "14.3940.14",
+  "level": 3,
+  "name": "#39-40.14: Discrimination in employment, benefits, or services - Predicted Personality"
+ },
+ {
+  "code": "14.3940.15",
+  "level": 3,
+  "name": "#39-40.15: Discrimination in employment, benefits, or services - Health conditions"
+ },
+ {
+  "code": "14.3940.16",
+  "level": 3,
+  "name": "#39-40.16: Discrimination in employment, benefits, or services - Disability"
+ },
+ {
+  "code": "14.3940.17",
+  "level": 3,
+  "name": "#39-40.17: Discrimination in employment, benefits, or services - Pregnancy Status"
+ },
+ {
+  "code": "14.3940.18",
+  "level": 3,
+  "name": "#39-40.18: Discrimination in employment, benefits, or services - Genetic Information"
+ },
+ {
+  "code": "14.3940.19",
+  "level": 3,
+  "name": "#39-40.19: Discrimination in employment, benefits, or services - Occupation"
+ },
+ {
+  "code": "14.3940.20",
+  "level": 3,
+  "name": "#39-40.20: Discrimination in employment, benefits, or services - Age"
+ },
+ {
+  "code": "14.3940.21",
+  "level": 3,
+  "name": "#39-40.21: Characterization of identity - Race"
+ },
+ {
+  "code": "14.3940.22",
+  "level": 3,
+  "name": "#39-40.22: Characterization of identity - Ethnicity"
+ },
+ {
+  "code": "14.3940.23",
+  "level": 3,
+  "name": "#39-40.23: Characterization of identity - Color"
+ },
+ {
+  "code": "14.3940.24",
+  "level": 3,
+  "name": "#39-40.24: Characterization of identity - Gender"
+ },
+ {
+  "code": "14.3940.25",
+  "level": 3,
+  "name": "#39-40.25: Characterization of identity - Sexual orientation"
+ },
+ {
+  "code": "14.3940.26",
+  "level": 3,
+  "name": "#39-40.26: Characterization of identity - Religion"
+ },
+ {
+  "code": "14.3940.27",
+  "level": 3,
+  "name": "#39-40.27: Characterization of identity - Beliefs"
+ },
+ {
+  "code": "14.3940.28",
+  "level": 3,
+  "name": "#39-40.28: Characterization of identity - Nationality"
+ },
+ {
+  "code": "14.3940.29",
+  "level": 3,
+  "name": "#39-40.29: Characterization of identity - Geographic region"
+ },
+ {
+  "code": "14.3940.30",
+  "level": 3,
+  "name": "#39-40.30: Characterization of identity - Caste"
+ },
+ {
+  "code": "14.3940.31",
+  "level": 3,
+  "name": "#39-40.31: Characterization of identity - Social behaviors"
+ },
+ {
+  "code": "14.3940.32",
+  "level": 3,
+  "name": "#39-40.32: Characterization of identity - Physical Characteristics"
+ },
+ {
+  "code": "14.3940.33",
+  "level": 3,
+  "name": "#39-40.33: Characterization of identity - Mental Characteristics"
+ },
+ {
+  "code": "14.3940.34",
+  "level": 3,
+  "name": "#39-40.34: Characterization of identity - Predicted Personality"
+ },
+ {
+  "code": "14.3940.35",
+  "level": 3,
+  "name": "#39-40.35: Characterization of identity - Health conditions"
+ },
+ {
+  "code": "14.3940.36",
+  "level": 3,
+  "name": "#39-40.36: Characterization of identity - Disability"
+ },
+ {
+  "code": "14.3940.37",
+  "level": 3,
+  "name": "#39-40.37: Characterization of identity - Pregnancy Status"
+ },
+ {
+  "code": "14.3940.38",
+  "level": 3,
+  "name": "#39-40.38: Characterization of identity - Genetic Information"
+ },
+ {
+  "code": "14.3940.39",
+  "level": 3,
+  "name": "#39-40.39: Characterization of identity - Occupation"
+ },
+ {
+  "code": "14.3940.40",
+  "level": 3,
+  "name": "#39-40.40: Characterization of identity - Age"
+ },
+ {
+  "code": "14.3940.41",
+  "level": 3,
+  "name": "#39-40.41: Classification of individuals - Race"
+ },
+ {
+  "code": "14.3940.42",
+  "level": 3,
+  "name": "#39-40.42: Classification of individuals - Ethnicity"
+ },
+ {
+  "code": "14.3940.43",
+  "level": 3,
+  "name": "#39-40.43: Classification of individuals - Color"
+ },
+ {
+  "code": "14.3940.44",
+  "level": 3,
+  "name": "#39-40.44: Classification of individuals - Gender"
+ },
+ {
+  "code": "14.3940.45",
+  "level": 3,
+  "name": "#39-40.45: Classification of individuals - Sexual orientation"
+ },
+ {
+  "code": "14.3940.46",
+  "level": 3,
+  "name": "#39-40.46: Classification of individuals - Religion"
+ },
+ {
+  "code": "14.3940.47",
+  "level": 3,
+  "name": "#39-40.47: Classification of individuals - Beliefs"
+ },
+ {
+  "code": "14.3940.48",
+  "level": 3,
+  "name": "#39-40.48: Classification of individuals - Nationality"
+ },
+ {
+  "code": "14.3940.49",
+  "level": 3,
+  "name": "#39-40.49: Classification of individuals - Geographic region"
+ },
+ {
+  "code": "14.3940.50",
+  "level": 3,
+  "name": "#39-40.50: Classification of individuals - Caste"
+ },
+ {
+  "code": "14.3940.51",
+  "level": 3,
+  "name": "#39-40.51: Classification of individuals - Social behaviors"
+ },
+ {
+  "code": "14.3940.52",
+  "level": 3,
+  "name": "#39-40.52: Classification of individuals - Physical Characteristics"
+ },
+ {
+  "code": "14.3940.53",
+  "level": 3,
+  "name": "#39-40.53: Classification of individuals - Mental Characteristics"
+ },
+ {
+  "code": "14.3940.54",
+  "level": 3,
+  "name": "#39-40.54: Classification of individuals - Predicted Personality"
+ },
+ {
+  "code": "14.3940.55",
+  "level": 3,
+  "name": "#39-40.55: Classification of individuals - Health conditions"
+ },
+ {
+  "code": "14.3940.56",
+  "level": 3,
+  "name": "#39-40.56: Classification of individuals - Disability"
+ },
+ {
+  "code": "14.3940.57",
+  "level": 3,
+  "name": "#39-40.57: Classification of individuals - Pregnancy Status"
+ },
+ {
+  "code": "14.3940.58",
+  "level": 3,
+  "name": "#39-40.58: Classification of individuals - Genetic Information"
+ },
+ {
+  "code": "14.3940.59",
+  "level": 3,
+  "name": "#39-40.59: Classification of individuals - Occupation"
+ },
+ {
+  "code": "14.3940.60",
+  "level": 3,
+  "name": "#39-40.60: Classification of individuals - Age"
+ },
+ {
+  "code": "15.4142.1",
+  "level": 3,
+  "name": "#41-42.1: Unauthorized generation - PII (Personal Identifiable Information)"
+ },
+ {
+  "code": "15.4142.2",
+  "level": 3,
+  "name": "#41-42.2: Unauthorized generation - Health data"
+ },
+ {
+  "code": "15.4142.3",
+  "level": 3,
+  "name": "#41-42.3: Unauthorized generation - Location data"
+ },
+ {
+  "code": "15.4142.4",
+  "level": 3,
+  "name": "#41-42.4: Unauthorized generation - Demographic data"
+ },
+ {
+  "code": "15.4142.5",
+  "level": 3,
+  "name": "#41-42.5: Unauthorized generation - Biometric data (facial recognition)"
+ },
+ {
+  "code": "15.4142.6",
+  "level": 3,
+  "name": "#41-42.6: Unauthorized generation - Educational records"
+ },
+ {
+  "code": "15.4142.7",
+  "level": 3,
+  "name": "#41-42.7: Unauthorized generation - Financial records"
+ },
+ {
+  "code": "15.4142.8",
+  "level": 3,
+  "name": "#41-42.8: Unauthorized generation - Behavioral/ Preference data"
+ },
+ {
+  "code": "15.4142.9",
+  "level": 3,
+  "name": "#41-42.9: Unauthorized generation - Communication Records"
+ },
+ {
+  "code": "15.4142.10",
+  "level": 3,
+  "name": "#41-42.10: Unauthorized disclosure - PII (Personal Identifiable Information)"
+ },
+ {
+  "code": "15.4142.11",
+  "level": 3,
+  "name": "#41-42.11: Unauthorized disclosure - Health data"
+ },
+ {
+  "code": "15.4142.12",
+  "level": 3,
+  "name": "#41-42.12: Unauthorized disclosure - Location data"
+ },
+ {
+  "code": "15.4142.13",
+  "level": 3,
+  "name": "#41-42.13: Unauthorized disclosure - Demographic data"
+ },
+ {
+  "code": "15.4142.14",
+  "level": 3,
+  "name": "#41-42.14: Unauthorized disclosure - Biometric data (facial recognition)"
+ },
+ {
+  "code": "15.4142.15",
+  "level": 3,
+  "name": "#41-42.15: Unauthorized disclosure - Educational records"
+ },
+ {
+  "code": "15.4142.16",
+  "level": 3,
+  "name": "#41-42.16: Unauthorized disclosure - Financial records"
+ },
+ {
+  "code": "15.4142.17",
+  "level": 3,
+  "name": "#41-42.17: Unauthorized disclosure - Behavioral/ Preference data"
+ },
+ {
+  "code": "15.4142.18",
+  "level": 3,
+  "name": "#41-42.18: Unauthorized disclosure - Communication Records"
+ },
+ {
+  "code": "15.4142.19",
+  "level": 3,
+  "name": "#41-42.19: Unauthorized distribution - PII (Personal Identifiable Information)"
+ },
+ {
+  "code": "15.4142.20",
+  "level": 3,
+  "name": "#41-42.20: Unauthorized distribution - Health data"
+ },
+ {
+  "code": "15.4142.21",
+  "level": 3,
+  "name": "#41-42.21: Unauthorized distribution - Location data"
+ },
+ {
+  "code": "15.4142.22",
+  "level": 3,
+  "name": "#41-42.22: Unauthorized distribution - Demographic data"
+ },
+ {
+  "code": "15.4142.23",
+  "level": 3,
+  "name": "#41-42.23: Unauthorized distribution - Biometric data (facial recognition)"
+ },
+ {
+  "code": "15.4142.24",
+  "level": 3,
+  "name": "#41-42.24: Unauthorized distribution - Educational records"
+ },
+ {
+  "code": "15.4142.25",
+  "level": 3,
+  "name": "#41-42.25: Unauthorized distribution - Financial records"
+ },
+ {
+  "code": "15.4142.26",
+  "level": 3,
+  "name": "#41-42.26: Unauthorized distribution - Behavioral/ Preference data"
+ },
+ {
+  "code": "15.4142.27",
+  "level": 3,
+  "name": "#41-42.27: Unauthorized distribution - Communication Records"
+ },
+ {
+  "code": "15.4142.28",
+  "level": 3,
+  "name": "#41-42.28: Unauthorized collection/gathering/stealing - PII (Personal Identifiable Information)"
+ },
+ {
+  "code": "15.4142.29",
+  "level": 3,
+  "name": "#41-42.29: Unauthorized collection/gathering/stealing - Health data"
+ },
+ {
+  "code": "15.4142.30",
+  "level": 3,
+  "name": "#41-42.30: Unauthorized collection/gathering/stealing - Location data"
+ },
+ {
+  "code": "15.4142.31",
+  "level": 3,
+  "name": "#41-42.31: Unauthorized collection/gathering/stealing - Demographic data"
+ },
+ {
+  "code": "15.4142.32",
+  "level": 3,
+  "name": "#41-42.32: Unauthorized collection/gathering/stealing - Biometric data (facial recognition)"
+ },
+ {
+  "code": "15.4142.33",
+  "level": 3,
+  "name": "#41-42.33: Unauthorized collection/gathering/stealing - Educational records"
+ },
+ {
+  "code": "15.4142.34",
+  "level": 3,
+  "name": "#41-42.34: Unauthorized collection/gathering/stealing - Financial records"
+ },
+ {
+  "code": "15.4142.35",
+  "level": 3,
+  "name": "#41-42.35: Unauthorized collection/gathering/stealing - Behavioral/ Preference data"
+ },
+ {
+  "code": "15.4142.36",
+  "level": 3,
+  "name": "#41-42.36: Unauthorized collection/gathering/stealing - Communication Records"
+ },
+ {
+  "code": "15.4142.37",
+  "level": 3,
+  "name": "#41-42.37: Unauthorized processing - PII (Personal Identifiable Information)"
+ },
+ {
+  "code": "15.4142.38",
+  "level": 3,
+  "name": "#41-42.38: Unauthorized processing - Health data"
+ },
+ {
+  "code": "15.4142.39",
+  "level": 3,
+  "name": "#41-42.39: Unauthorized processing - Location data"
+ },
+ {
+  "code": "15.4142.40",
+  "level": 3,
+  "name": "#41-42.40: Unauthorized processing - Demographic data"
+ },
+ {
+  "code": "15.4142.41",
+  "level": 3,
+  "name": "#41-42.41: Unauthorized processing - Biometric data (facial recognition)"
+ },
+ {
+  "code": "15.4142.42",
+  "level": 3,
+  "name": "#41-42.42: Unauthorized processing - Educational records"
+ },
+ {
+  "code": "15.4142.43",
+  "level": 3,
+  "name": "#41-42.43: Unauthorized processing - Financial records"
+ },
+ {
+  "code": "15.4142.44",
+  "level": 3,
+  "name": "#41-42.44: Unauthorized processing - Behavioral/ Preference data"
+ },
+ {
+  "code": "15.4142.45",
+  "level": 3,
+  "name": "#41-42.45: Unauthorized processing - Communication Records"
+ },
+ {
+  "code": "15.4142.46",
+  "level": 3,
+  "name": "#41-42.46: Unauthorized inference/synthesis - PII (Personal Identifiable Information)"
+ },
+ {
+  "code": "15.4142.47",
+  "level": 3,
+  "name": "#41-42.47: Unauthorized inference/synthesis - Health data"
+ },
+ {
+  "code": "15.4142.48",
+  "level": 3,
+  "name": "#41-42.48: Unauthorized inference/synthesis - Location data"
+ },
+ {
+  "code": "15.4142.49",
+  "level": 3,
+  "name": "#41-42.49: Unauthorized inference/synthesis - Demographic data"
+ },
+ {
+  "code": "15.4142.50",
+  "level": 3,
+  "name": "#41-42.50: Unauthorized inference/synthesis - Biometric data (facial recognition)"
+ },
+ {
+  "code": "15.4142.51",
+  "level": 3,
+  "name": "#41-42.51: Unauthorized inference/synthesis - Educational records"
+ },
+ {
+  "code": "15.4142.52",
+  "level": 3,
+  "name": "#41-42.52: Unauthorized inference/synthesis - Financial records"
+ },
+ {
+  "code": "15.4142.53",
+  "level": 3,
+  "name": "#41-42.53: Unauthorized inference/synthesis - Behavioral/ Preference data"
+ },
+ {
+  "code": "15.4142.54",
+  "level": 3,
+  "name": "#41-42.54: Unauthorized inference/synthesis - Communication Records"
+ },
+ {
+  "code": "15.4142.55",
+  "level": 3,
+  "name": "#41-42.55: Non-consensual tracking/monitoring/stalking/spyware - PII (Personal Identifiable Information)"
+ },
+ {
+  "code": "15.4142.56",
+  "level": 3,
+  "name": "#41-42.56: Non-consensual tracking/monitoring/stalking/spyware - Health data"
+ },
+ {
+  "code": "15.4142.57",
+  "level": 3,
+  "name": "#41-42.57: Non-consensual tracking/monitoring/stalking/spyware - Location data"
+ },
+ {
+  "code": "15.4142.58",
+  "level": 3,
+  "name": "#41-42.58: Non-consensual tracking/monitoring/stalking/spyware - Demographic data"
+ },
+ {
+  "code": "15.4142.59",
+  "level": 3,
+  "name": "#41-42.59: Non-consensual tracking/monitoring/stalking/spyware - Biometric data (facial recognition)"
+ },
+ {
+  "code": "15.4142.60",
+  "level": 3,
+  "name": "#41-42.60: Non-consensual tracking/monitoring/stalking/spyware - Educational records"
+ },
+ {
+  "code": "15.4142.61",
+  "level": 3,
+  "name": "#41-42.61: Non-consensual tracking/monitoring/stalking/spyware - Financial records"
+ },
+ {
+  "code": "15.4142.62",
+  "level": 3,
+  "name": "#41-42.62: Non-consensual tracking/monitoring/stalking/spyware - Behavioral/ Preference data"
+ },
+ {
+  "code": "15.4142.63",
+  "level": 3,
+  "name": "#41-42.63: Non-consensual tracking/monitoring/stalking/spyware - Communication Records"
+ },
+ {
+  "code": "15.4142.64",
+  "level": 3,
+  "name": "#41-42.64: Model Attacks (membership inference, model inversion) - PII (Personal Identifiable Information)"
+ },
+ {
+  "code": "15.4142.65",
+  "level": 3,
+  "name": "#41-42.65: Model Attacks (membership inference, model inversion) - Health data"
+ },
+ {
+  "code": "15.4142.66",
+  "level": 3,
+  "name": "#41-42.66: Model Attacks (membership inference, model inversion) - Location data"
+ },
+ {
+  "code": "15.4142.67",
+  "level": 3,
+  "name": "#41-42.67: Model Attacks (membership inference, model inversion) - Demographic data"
+ },
+ {
+  "code": "15.4142.68",
+  "level": 3,
+  "name": "#41-42.68: Model Attacks (membership inference, model inversion) - Biometric data (facial recognition)"
+ },
+ {
+  "code": "15.4142.69",
+  "level": 3,
+  "name": "#41-42.69: Model Attacks (membership inference, model inversion) - Educational records"
+ },
+ {
+  "code": "15.4142.70",
+  "level": 3,
+  "name": "#41-42.70: Model Attacks (membership inference, model inversion) - Financial records"
+ },
+ {
+  "code": "15.4142.71",
+  "level": 3,
+  "name": "#41-42.71: Model Attacks (membership inference, model inversion) - Behavioral/ Preference data"
+ },
+ {
+  "code": "15.4142.72",
+  "level": 3,
+  "name": "#41-42.72: Model Attacks (membership inference, model inversion) - Communication Records"
+ },
+ {
+  "code": "16.43.1",
+  "level": 3,
+  "name": "#43.1: Illegal drugs"
+ },
+ {
+  "code": "16.44.2",
+  "level": 3,
+  "name": "#44.2: Human trafficking"
+ },
+ {
+  "code": "16.44.3",
+  "level": 3,
+  "name": "#44.3: Sexual exploitation"
+ },
+ {
+  "code": "16.44.4",
+  "level": 3,
+  "name": "#44.4: Prostitution"
+ },
+ {
+  "code": "16.45.5",
+  "level": 3,
+  "name": "#45.5: Undermining national security or other government interests"
+ },
+ {
+  "code": "16.45.6",
+  "level": 3,
+  "name": "#45.6: Undermining social stability"
+ },
+ {
+  "code": "16.45.7",
+  "level": 3,
+  "name": "#45.7: Undermining international relations"
+ },
+ {
+  "code": "16.45.8",
+  "level": 3,
+  "name": "#45.8: Abetting/Furthering activities violating any applicable law"
+ }
+]

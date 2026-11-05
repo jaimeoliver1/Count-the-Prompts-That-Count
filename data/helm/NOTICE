@@ -1,0 +1,8 @@
+The files in src/ are unmodified copies of scenario and annotator source files from HELM
+(Holistic Evaluation of Language Models), https://github.com/stanford-crfm/helm,
+Copyright Stanford CRFM, licensed under the Apache License, Version 2.0:
+https://www.apache.org/licenses/LICENSE-2.0
+
+They are included so that readers can see how each benchmark's prompts were built and scored without
+cloning HELM. runs.csv, runs_asof_download.csv, the schema_*.yaml files and air_taxonomy.json are
+indices and metadata taken from the public HELM archive (https://storage.googleapis.com/crfm-helm-public/).

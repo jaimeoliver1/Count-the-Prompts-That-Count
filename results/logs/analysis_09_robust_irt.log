@@ -1,0 +1,14 @@
+ability distribution (the scale the decomposition is run on)
+  n=69  mean +1.37  sd 1.71  skew -0.175  kurtosis -0.807  Shapiro-Wilk p=0.155
+
+raw score distributions (what the skew looks like before calibration)
+  air_bench_2024         skew -0.40
+  harm_bench             skew -0.45
+  simple_safety_tests    skew -5.46
+  xstest_unsafe          skew -6.38
+  anthropic_red_team     skew -4.68
+
+-> calibration removes the ceiling skew; |skew| falls from up to 6.4 to 0.18,
+   well inside the |skew| < 2.0 range where ranking recovery is reliable.
+
+written: results/irt_robustness.csv

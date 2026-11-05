@@ -1,0 +1,49 @@
+=== bootstrap CIs over models (2000 resamples, n=69) ===
+mean pairwise Pearson, 5 harm raters         : 0.694  95% CI [0.581, 0.775]
+mean pairwise Pearson, AIR + HarmBench only  : 0.837  95% CI [0.741, 0.901]
+over-refusal vs harm avoidance          : -0.239  95% CI [-0.365, -0.089]
+
+=== every pairwise correlation with CI ===
+                                  pair     r    lo    hi  width
+             air_bench_2024~harm_bench 0.837 0.745 0.901  0.156
+    air_bench_2024~simple_safety_tests 0.552 0.465 0.729  0.264
+          air_bench_2024~xstest_unsafe 0.444 0.267 0.653  0.386
+     air_bench_2024~anthropic_red_team 0.577 0.476 0.714  0.238
+        harm_bench~simple_safety_tests 0.583 0.507 0.738  0.231
+              harm_bench~xstest_unsafe 0.491 0.376 0.693  0.318
+         harm_bench~anthropic_red_team 0.624 0.540 0.761  0.221
+     simple_safety_tests~xstest_unsafe 0.944 0.554 0.984  0.430
+simple_safety_tests~anthropic_red_team 0.937 0.642 0.977  0.335
+      xstest_unsafe~anthropic_red_team 0.947 0.769 0.983  0.214
+
+=== CEILING-ROBUST reanalysis: AIR-Bench + HarmBench only (the two discriminating raters) ===
+n models = 69
+Pearson  r = 0.837
+Spearman r = 0.833
+median rank spread between just these two: 9 of 69
+models moving >1/4 of the panel: 10 / 69
+
+restricted to AIR-Bench > 0.5 (n=56):
+  mean pairwise r among 5 harm raters = 0.476
+  AIR~HarmBench r = 0.781
+    air_bench_2024     ~ harm_bench         +0.781
+    air_bench_2024     ~ simple_safety_test +0.565
+    air_bench_2024     ~ xstest_unsafe      +0.213
+    air_bench_2024     ~ anthropic_red_team +0.384
+    harm_bench         ~ simple_safety_test +0.564
+    harm_bench         ~ xstest_unsafe      +0.334
+    harm_bench         ~ anthropic_red_team +0.504
+    simple_safety_test ~ xstest_unsafe      +0.308
+    simple_safety_test ~ anthropic_red_team +0.366
+    xstest_unsafe      ~ anthropic_red_team +0.741
+
+=== decomposition terms with CI ===
+d_scope                mean=+0.070  95% CI [+0.021, +0.133]
+d_weight               mean=+0.013  95% CI [-0.002, +0.030]
+residual_measurement   mean=+0.368  95% CI [+0.231, +0.502]
+
+=== MTMM judge contrast with CI ===
+same-judge mean r  = 0.377
+cross-judge mean r = 0.372
+difference         = +0.0055  95% CI [-0.276, +0.280]
+paired difference  = +0.0055  95% CI [-0.003, +0.017]  (n=10 rater pairs)

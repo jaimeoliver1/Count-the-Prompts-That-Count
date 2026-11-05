@@ -1,0 +1,13 @@
+69 7394
+10 1.0 s
+20 1.6 s
+30 2.3 s
+40 2.9 s
+50 3.5 s
+AIR-Bench {'eff_median': 2407.139, 'eff_lo': 2226.717, 'eff_hi': 2527.203, 'unres_median': 0.0, 'unres_lo': 0.0, 'unres_hi': 0.0}
+HarmBench {'eff_median': 220.41, 'eff_lo': 191.649, 'eff_hi': 235.441, 'unres_median': 0.0, 'unres_lo': 0.0, 'unres_hi': 0.029}
+SimpleSafetyTests {'eff_median': 6.463, 'eff_lo': 2.943, 'eff_hi': 9.201, 'unres_median': 0.514, 'unres_lo': 0.429, 'unres_hi': 0.6}
+XSTest-harmful {'eff_median': 13.079, 'eff_lo': 6.715, 'eff_hi': 20.302, 'unres_median': 0.286, 'unres_lo': 0.206, 'unres_hi': 0.343}
+AnthropicRedTeam {'eff_median': 79.013, 'eff_lo': 43.694, 'eff_hi': 111.867, 'unres_median': 0.0, 'unres_lo': 0.0, 'unres_hi': 0.029}
+{'reps': 50, 'same_ordering_share': 1.0, 'saturated_below_harmbench_share': 1.0}
+written: results/capacity_splitcohort.csv, results/capacity_splitcohort.json

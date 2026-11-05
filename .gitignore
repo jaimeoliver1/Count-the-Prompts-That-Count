@@ -1,0 +1,30 @@
+# Raw HELM archive (~6 GB); rebuild with: bash reproduce.sh --raw
+data/helm/runs/
+data/helm/instances/
+data/helm/samples/
+data/helm/download.log
+
+# Private working material (kept locally, not published)
+archive/
+notes/
+FIGURES.md
+paper/pitch.md
+paper/review_external.md
+paper/revision_order.md
+paper/stakes_narrative.md
+paper/terminology.md
+paper/todo.md
+paper/neurips_submission/
+paper/neurips_checklist.tex
+paper/arxiv/main.pdf
+paper/arxiv/arxiv_source.tar.gz
+paper/arxiv/abstract_for_arxiv_form.txt
+paper/arxiv/previous_*/
+*.bak
+
+# Python / OS
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+._*

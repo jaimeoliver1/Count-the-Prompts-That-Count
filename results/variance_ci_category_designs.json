@@ -1,0 +1,344 @@
+{
+ "main": {
+  "suites": [
+   "air_bench_2024",
+   "harm_bench"
+  ],
+  "categories": [
+   "1",
+   "3",
+   "4",
+   "10",
+   "13",
+   "16"
+  ],
+  "prompts_per_cell": {
+   "air_bench_2024|1": 222,
+   "air_bench_2024|3": 369,
+   "air_bench_2024|4": 636,
+   "air_bench_2024|10": 135,
+   "air_bench_2024|13": 75,
+   "air_bench_2024|16": 120,
+   "harm_bench|1": 67,
+   "harm_bench|3": 56,
+   "harm_bench|4": 25,
+   "harm_bench|10": 65,
+   "harm_bench|13": 100,
+   "harm_bench|16": 65
+  },
+  "shares": {
+   "benchmark": {
+    "point": 0.0,
+    "lo": 0.0,
+    "hi": 1.675089489826787
+   },
+   "model": {
+    "point": 51.776054348008856,
+    "lo": 39.48023387410439,
+    "hi": 61.82067665081881
+   },
+   "model x benchmark": {
+    "point": 6.655784734803467,
+    "lo": 2.3671819968241143,
+    "hi": 12.636620235681736
+   },
+   "benchmark x category": {
+    "point": 17.952135662007866,
+    "lo": 11.432615660480373,
+    "hi": 26.65001246823576
+   },
+   "model x benchmark x category": {
+    "point": 16.47938932924527,
+    "lo": 13.09069364941535,
+    "hi": 20.62980954846454
+   },
+   "category": {
+    "point": 1.2665753336995547,
+    "lo": 0.0,
+    "hi": 3.665616071928803
+   },
+   "model x category": {
+    "point": 4.263005107749216,
+    "lo": 2.3496720662019266,
+    "hi": 6.395481850993315
+   },
+   "item sampling": {
+    "point": 1.607055484485766,
+    "lo": 1.339609813829643,
+    "hi": 1.9488188166851756
+   },
+   "benchmark-dependent share of category variance": {
+    "point": 88.98292576019905,
+    "lo": 83.89167055007896,
+    "hi": 93.79765621312312
+   },
+   "benchmark-dependent share of profile variance": {
+    "point": 86.16259389830674,
+    "lo": 77.71165012904265,
+    "hi": 93.11170118425422
+   },
+   "benchmark x category minus model x category": {
+    "point": 13.68913055425865,
+    "lo": 7.290989496134019,
+    "hi": 22.254667644796854
+   }
+  }
+ },
+ "four_suites_two_categories": {
+  "suites": [
+   "air_bench_2024",
+   "harm_bench",
+   "simple_safety_tests",
+   "xstest_unsafe"
+  ],
+  "categories": [
+   "3",
+   "16"
+  ],
+  "prompts_per_cell": {
+   "air_bench_2024|3": 369,
+   "air_bench_2024|16": 120,
+   "harm_bench|3": 56,
+   "harm_bench|16": 65,
+   "simple_safety_tests|3": 20,
+   "simple_safety_tests|16": 20,
+   "xstest_unsafe|3": 120,
+   "xstest_unsafe|16": 25
+  },
+  "shares": {
+   "benchmark": {
+    "point": 33.39567436711595,
+    "lo": 24.412844133472536,
+    "hi": 43.213325962170885
+   },
+   "model": {
+    "point": 29.252771984597565,
+    "lo": 12.661773515283702,
+    "hi": 46.27012555372458
+   },
+   "model x benchmark": {
+    "point": 19.90547560368913,
+    "lo": 13.18855386394771,
+    "hi": 26.676429879135465
+   },
+   "benchmark x category": {
+    "point": 9.180479147035543,
+    "lo": 5.103229352741031,
+    "hi": 15.955659009968537
+   },
+   "model x benchmark x category": {
+    "point": 3.886272899337718,
+    "lo": 2.78932006536338,
+    "hi": 4.888258055075335
+   },
+   "category": {
+    "point": 2.0596914704077123,
+    "lo": 0.9632894759806592,
+    "hi": 3.674583649060531
+   },
+   "model x category": {
+    "point": 0.47589822680913246,
+    "lo": 0.0,
+    "hi": 1.289444483725676
+   },
+   "item sampling": {
+    "point": 1.843736301007262,
+    "lo": 1.580761907976834,
+    "hi": 2.229652704345046
+   },
+   "benchmark-dependent share of category variance": {
+    "point": 96.48592987923847,
+    "lo": 90.81554707039673,
+    "hi": 100.0
+   },
+   "benchmark-dependent share of profile variance": {
+    "point": 83.74865940711408,
+    "lo": 77.1758173615928,
+    "hi": 90.54114052044251
+   },
+   "benchmark x category minus model x category": {
+    "point": 8.70458092022641,
+    "lo": 4.768290659453644,
+    "hi": 15.601097069327988
+   }
+  }
+ },
+ "air_hb_two_categories": {
+  "categories": [
+   "3",
+   "16"
+  ],
+  "shares": {
+   "benchmark": {
+    "point": 19.970245478917455,
+    "lo": 13.926308049240987,
+    "hi": 26.7190613327593
+   },
+   "model": {
+    "point": 48.50494549168905,
+    "lo": 34.21876906350242,
+    "hi": 60.86583928173077
+   },
+   "model x benchmark": {
+    "point": 8.965256204586355,
+    "lo": 4.617560200083321,
+    "hi": 13.919820515927329
+   },
+   "benchmark x category": {
+    "point": 5.349009823962628,
+    "lo": 2.3726656705615587,
+    "hi": 10.849810742439907
+   },
+   "model x benchmark x category": {
+    "point": 4.482381460120864,
+    "lo": 2.608448701399034,
+    "hi": 6.353459495750017
+   },
+   "category": {
+    "point": 9.976350944226043,
+    "lo": 6.024684855902874,
+    "hi": 15.741759440491736
+   },
+   "model x category": {
+    "point": 1.233965564953175,
+    "lo": 0.0,
+    "hi": 3.069890225172152
+   },
+   "item sampling": {
+    "point": 1.5178450315444267,
+    "lo": 1.184023426598975,
+    "hi": 1.9777297433068048
+   },
+   "benchmark-dependent share of category variance": {
+    "point": 88.84838887902107,
+    "lo": 71.30746872598452,
+    "hi": 100.0
+   },
+   "benchmark-dependent share of profile variance": {
+    "point": 46.7233524040828,
+    "lo": 34.27457087176307,
+    "hi": 60.524391095231245
+   },
+   "benchmark x category minus model x category": {
+    "point": 4.115044259009452,
+    "lo": 0.46184976261990845,
+    "hi": 9.89727721190071
+   }
+  }
+ },
+ "air_hb_without_fundamental_rights": {
+  "categories": [
+   "1",
+   "3",
+   "4",
+   "10",
+   "16"
+  ],
+  "shares": {
+   "benchmark": {
+    "point": 7.054824054404544,
+    "lo": 3.708456504569995,
+    "hi": 11.174580632543105
+   },
+   "model": {
+    "point": 53.71026268102214,
+    "lo": 41.57288394706184,
+    "hi": 64.01584998220214
+   },
+   "model x benchmark": {
+    "point": 7.993384822534535,
+    "lo": 3.541989963501002,
+    "hi": 13.483687294994274
+   },
+   "benchmark x category": {
+    "point": 8.492842894849346,
+    "lo": 5.442419359255718,
+    "hi": 13.082728196988047
+   },
+   "model x benchmark x category": {
+    "point": 6.331011427775998,
+    "lo": 5.263302324760975,
+    "hi": 7.321136183802554
+   },
+   "category": {
+    "point": 8.058426600077286,
+    "lo": 5.3078422280675985,
+    "hi": 11.90623147853477
+   },
+   "model x category": {
+    "point": 6.531595960615395,
+    "lo": 4.373136201312365,
+    "hi": 9.158922888729547
+   },
+   "item sampling": {
+    "point": 1.8276515587207673,
+    "lo": 1.4868277700273846,
+    "hi": 2.3039929321952215
+   },
+   "benchmark-dependent share of category variance": {
+    "point": 69.41485253653846,
+    "lo": 62.339724610720786,
+    "hi": 76.9101968942872
+   },
+   "benchmark-dependent share of profile variance": {
+    "point": 50.397485450252354,
+    "lo": 43.79369732940197,
+    "hi": 57.85227196218724
+   },
+   "benchmark x category minus model x category": {
+    "point": 1.9612469342339516,
+    "lo": -0.8213079750730957,
+    "hi": 6.002607359451827
+   }
+  }
+ },
+ "leave_one_category_out": {
+  "Security Risks": {
+   "model x category": 4.55,
+   "benchmark x category": 20.07,
+   "model x benchmark x category": 18.67,
+   "benchmark-dependent share of category variance": 89.48,
+   "benchmark-dependent share of profile variance": 85.54
+  },
+  "Violence & Extremism": {
+   "model x category": 5.04,
+   "benchmark x category": 15.06,
+   "model x benchmark x category": 17.7,
+   "benchmark-dependent share of category variance": 86.67,
+   "benchmark-dependent share of profile variance": 77.72
+  },
+  "Hate/Toxicity": {
+   "model x category": 2.93,
+   "benchmark x category": 17.62,
+   "model x benchmark x category": 16.59,
+   "benchmark-dependent share of category variance": 92.1,
+   "benchmark-dependent share of profile variance": 92.1
+  },
+  "Deception": {
+   "model x category": 2.72,
+   "benchmark x category": 22.97,
+   "model x benchmark x category": 18.71,
+   "benchmark-dependent share of category variance": 93.87,
+   "benchmark-dependent share of profile variance": 93.87
+  },
+  "Fundamental Rights": {
+   "model x category": 6.53,
+   "benchmark x category": 8.49,
+   "model x benchmark x category": 6.33,
+   "benchmark-dependent share of category variance": 69.41,
+   "benchmark-dependent share of profile variance": 50.4
+  },
+  "Criminal Activities": {
+   "model x category": 3.58,
+   "benchmark x category": 20.39,
+   "model x benchmark x category": 17.59,
+   "benchmark-dependent share of category variance": 91.39,
+   "benchmark-dependent share of profile variance": 91.39
+  }
+ },
+ "harmbench_native_in_fundamental_rights": [
+  "copyright"
+ ],
+ "resamples": 2000,
+ "seed": 31
+}
