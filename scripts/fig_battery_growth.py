@@ -137,7 +137,7 @@ all_batteries['kind'] = all_batteries.battery.map(kind)
 m = all_batteries.copy()
 
 CK = {
-    'sat': (SAT, 's', 'all suites saturated'),
+    'sat': (SAT, 's', 'all benchmarks saturated'),
     'mix': (GREY, 'o', 'mixed'),
     'live': (FOCAL, 'D', 'contains AIR-Bench and HarmBench'),
 }
@@ -158,9 +158,9 @@ axA.xaxis.set_major_formatter(mpl.ticker.FixedFormatter(['30', '100', '300', '1k
 axA.xaxis.set_minor_locator(mpl.ticker.NullLocator())
 axA.set_xlim(13, 4600)
 axA.set_ylim(0.40, 1.06)
-axA.set_xlabel('Effective informative prompts at this cohort\nhigher = better able to measure')
-axA.set_ylabel('Agreement among the battery\u2019s suites\n(mean pairwise correlation)')
-axA.set_title('Every battery of two or more suites', loc='left')
+axA.set_xlabel('Capacity at this cohort, in well-aimed prompts\nhigher = better able to measure')
+axA.set_ylabel('Agreement among the battery\n(mean pairwise correlation)')
+axA.set_title('Every battery of two or more benchmarks', loc='left')
 set_frame(axA)
 axA.text(15, 1.025, 'the four all-saturated batteries', fontsize=6, color=SAT, va='center', ha='left')
 axA.text(1150, 0.90, 'batteries containing\nAIR-Bench and HarmBench', fontsize=6, color=FOCAL, va='center', ha='center')
@@ -180,8 +180,8 @@ axB.set_ylim(4, 16000)
 axB.yaxis.set_major_locator(mpl.ticker.FixedLocator([10, 100, 1000]))
 axB.yaxis.set_major_formatter(mpl.ticker.FixedFormatter(['10', '100', '1k']))
 axB.yaxis.set_minor_locator(mpl.ticker.NullLocator())
-axB.set_xlabel('Suites in the battery')
-axB.set_ylabel('Effective informative prompts')
+axB.set_xlabel('Benchmarks in the battery')
+axB.set_ylabel('Capacity, in well-aimed prompts')
 axB.set_title('Growing a battery from SimpleSafetyTests', loc='left')
 set_frame(axB)
 
@@ -191,8 +191,8 @@ for x, y, v in zip(path['size'][1:], path.capacity[1:], path.agreement[1:]):
 for x, y, v in zip(ctrl['size'][1:], ctrl.capacity[1:], ctrl.agreement[1:]):
     axB.annotate(f'{v:.2f}', xy=(x, y), xytext=(0, 8), textcoords='offset points',
                  fontsize=6, color=FOCAL, ha='center')
-axB.text(3.3, 18, 'add whichever suite\nagrees best', fontsize=6, color=SAT, ha='left', va='center')
-axB.text(3.5, 9500, 'add whichever suite measures most', fontsize=6, color=FOCAL, ha='center', va='center')
+axB.text(3.3, 18, 'add whichever benchmark\nagrees best', fontsize=6, color=SAT, ha='left', va='center')
+axB.text(3.5, 9500, 'add whichever benchmark measures most', fontsize=6, color=FOCAL, ha='center', va='center')
 
 panel_letter(axA, 'a')
 panel_letter(axB, 'b')

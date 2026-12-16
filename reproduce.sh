@@ -32,11 +32,12 @@ if [[ "$MODE" != "--figures" ]]; then
   else echo ">> analysis_19_matched_prompts.py skipped (needs prompt text: bash reproduce.sh --raw)"; fi
   run analysis_20_rank_terms.py
   run analysis_21_signal_shares.py
+  run analysis_22_review.py      # review analyses of 2026-12-15 (token limits from results/ unless --raw)
 fi
 
 # Figures. The single-figure scripts must run after figures.py, which also writes an older variance figure.
 for s in figures figures_irt figures_elim fig_variance fig_labs_providers fig_battery_growth fig_pairwise \
-         fig_capacity_agreement fig_signal_decomposition; do
+         fig_capacity_agreement fig_signal_decomposition fig_ladder; do
   run "$s.py"
 done
 echo "done: results/ and figs/ regenerated"

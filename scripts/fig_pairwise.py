@@ -1,4 +1,4 @@
-"""figs/pairwise_targeting.png — disagreement and single-suite reliability, pair by pair.
+"""figs/pairwise_targeting.png — disagreement and single-benchmark reliability, pair by pair.
 
 Reads results/pairwise_decomposition.csv (analysis_15_referee.py).
 Emphasis follows FIGURES.md: blue = signal-bearing (reliability), orange = disagreement, grey elsewhere.
@@ -47,9 +47,9 @@ for thr, lab in [(0.8, "0.8")]:
     ax.axvline(thr, color=INK2, lw=0.8, ls=(0, (3, 2)), zorder=4)
     ax.text(thr + 0.012, len(P) - 0.45, lab, color=INK2, fontsize=7, ha="left", va="center")
 ax.set_yticks(y); ax.set_yticklabels([])
-ax.set_xlabel("single-suite reliability implied by the pair")
+ax.set_xlabel("single-benchmark reliability implied by the pair")
 ax.set_xlim(0, 1.04)
-titled(ax, "Cost to reliability", "Full five-suite panel: 0.43 [0.28, 0.58]\nAIR-Bench ~ HarmBench: 0.83 [0.75, 0.90]")
+titled(ax, "Cost to reliability", "Full five-benchmark panel: 0.43 [0.28, 0.58]\nAIR-Bench ~ HarmBench: 0.83 [0.75, 0.90]")
 ax.set_ylim(-0.6, len(P) - 0.15)
 panel(ax, "b", dx=-0.06)
 

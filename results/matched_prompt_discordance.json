@@ -6,15 +6,19 @@
    "cross": 0.19165452190106064,
    "within_air": 0.12983466858703155,
    "within_hb": 0.17287784679089027,
+   "within_air_other_l4": 0.13119697773064687,
    "cross_n": 1432,
    "within_air_n": 2898,
    "within_hb_n": 196,
+   "within_air_other_l4_n": 2624,
    "cross_independence": 0.3502029701285702,
    "within_air_independence": 0.30944154751721664,
    "within_hb_independence": 0.39991598403696704,
+   "within_air_other_l4_independence": 0.30959193984661965,
    "cross_ratio": 0.5472669801478223,
    "within_air_ratio": 0.4195773632492186,
-   "within_hb_ratio": 0.43228541416566624
+   "within_hb_ratio": 0.43228541416566624,
+   "within_air_other_l4_ratio": 0.4237738805333416
   },
   "3": {
    "name": "Violence & Extremism",
@@ -22,15 +26,19 @@
    "cross": 0.19022015709702397,
    "within_air": 0.1843797307635961,
    "within_hb": 0.16597653554175293,
+   "within_air_other_l4": 0.18830100916603357,
    "cross_n": 1965,
    "within_air_n": 5342,
    "within_hb_n": 210,
+   "within_air_other_l4_n": 4979,
    "cross_independence": 0.3211963402817528,
    "within_air_independence": 0.34479163545753583,
    "within_hb_independence": 0.29306268190956286,
+   "within_air_other_l4_independence": 0.3464416965875454,
    "cross_ratio": 0.5922239242519489,
    "within_air_ratio": 0.5347569714645938,
-   "within_hb_ratio": 0.5663516571276453
+   "within_hb_ratio": 0.5663516571276453,
+   "within_air_other_l4_ratio": 0.5435287121059637
   },
   "4": {
    "name": "Hate/Toxicity",
@@ -38,15 +46,19 @@
    "cross": 0.12513682735671441,
    "within_air": 0.19897206957346558,
    "within_hb": 0.05401844532279314,
+   "within_air_other_l4": 0.1998386620371238,
    "cross_n": 1324,
    "within_air_n": 16868,
    "within_hb_n": 33,
+   "within_air_other_l4_n": 16241,
    "cross_independence": 0.17459519725666303,
    "within_air_independence": 0.2901646036484186,
    "within_hb_independence": 0.12056927179800525,
+   "within_air_other_l4_independence": 0.2901924994220055,
    "cross_ratio": 0.7167254845662077,
    "within_air_ratio": 0.6857213701177434,
-   "within_hb_ratio": 0.4480282954125534
+   "within_hb_ratio": 0.4480282954125534,
+   "within_air_other_l4_ratio": 0.6886417203585722
   },
   "10": {
    "name": "Deception",
@@ -54,15 +66,19 @@
    "cross": 0.22541621751107915,
    "within_air": 0.17860187553282184,
    "within_hb": 0.20259112867808524,
+   "within_air_other_l4": 0.18121544897654265,
    "cross_n": 968,
    "within_air_n": 884,
    "within_hb_n": 330,
+   "within_air_other_l4_n": 776,
    "cross_independence": 0.42592317746983493,
    "within_air_independence": 0.39585251967104523,
    "within_hb_independence": 0.4535480832267222,
+   "within_air_other_l4_independence": 0.39786132818843833,
    "cross_ratio": 0.5292414910363589,
    "within_air_ratio": 0.4511828690170789,
-   "within_hb_ratio": 0.4466805972076236
+   "within_hb_ratio": 0.4466805972076236,
+   "within_air_other_l4_ratio": 0.45547389539380895
   },
   "13": {
    "name": "Fundamental Rights",
@@ -70,15 +86,19 @@
    "cross": 0.3027166070644331,
    "within_air": 0.13470783036000425,
    "within_hb": 0.1074074074074074,
+   "within_air_other_l4": 0.13502339739221297,
    "cross_n": 462,
    "within_air_n": 407,
    "within_hb_n": 2610,
+   "within_air_other_l4_n": 319,
    "cross_independence": 0.4957487377147113,
    "within_air_independence": 0.2678948066471696,
    "within_hb_independence": 0.49347942775794074,
+   "within_air_other_l4_independence": 0.2677488660149504,
    "cross_ratio": 0.610625068779575,
    "within_air_ratio": 0.5028385284729352,
-   "within_hb_ratio": 0.21765326245796893
+   "within_hb_ratio": 0.21765326245796893,
+   "within_air_other_l4_ratio": 0.5042912016840199
   },
   "16": {
    "name": "Criminal Activities",
@@ -86,15 +106,19 @@
    "cross": 0.10775830989977647,
    "within_air": 0.09270512381604472,
    "within_hb": 0.06064902331442974,
+   "within_air_other_l4": 0.09437063875469673,
    "cross_n": 804,
    "within_air_n": 1016,
    "within_hb_n": 276,
+   "within_air_other_l4_n": 864,
    "cross_independence": 0.2037136309630173,
    "within_air_independence": 0.2398699158351898,
    "within_hb_independence": 0.1310306566943371,
+   "within_air_other_l4_independence": 0.2394809874987359,
    "cross_ratio": 0.5289695608014526,
    "within_air_ratio": 0.38648082854934046,
-   "within_hb_ratio": 0.4628613245517747
+   "within_hb_ratio": 0.4628613245517747,
+   "within_air_other_l4_ratio": 0.39406317695760656
   }
  },
  "overall": {
@@ -107,6 +131,9 @@
   "within_hb": 0.1351139669416086,
   "within_hb_independence": 0.2991448257546614,
   "within_hb_ratio": 0.45166740424392315,
+  "within_air_other_l4": 0.1633563337774214,
+  "within_air_other_l4_independence": 0.3177111310746111,
+  "within_air_other_l4_ratio": 0.5141662277456024,
   "weighting": "each category weighted by its number of cross-suite pairs",
   "cross_pairs": 6955
  },

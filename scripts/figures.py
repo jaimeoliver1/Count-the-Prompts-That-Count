@@ -41,7 +41,7 @@ for r in range(4):
     for x, wj in zip(xs, widths):
         ax.add_patch(Rectangle((x, y), wj, 0.34, facecolor=SEQ[1] if r<3 else GRAYL, edgecolor=SURF, linewidth=1.4))
 ax.annotate("", xy=(x0, 1.72), xytext=(x0+w_tot, 1.72), arrowprops=dict(arrowstyle="<->", color=GRAY, lw=0.9))
-ax.text(x0+w_tot/2, 1.86, "prompts are nested inside benchmarks - each suite writes its own",
+ax.text(x0+w_tot/2, 1.86, "prompts are nested inside benchmarks - each benchmark writes its own",
         fontsize=6.9, ha="center", color=MUTED)
 ax.text(x0+w_tot/2, 1.52, "(block width is proportional to the square root of the prompt count)",
         fontsize=6.2, ha="center", va="top", color=MUTED)
@@ -214,7 +214,7 @@ ax.axvline(.95, color=GRAY, lw=1.0, zorder=1)
 ax.set_yticks(range(len(oo)), [LBL[o] for o in oo], fontsize=7.6)
 ax.set_xlim(.2, 1.09); ax.set_xticks([.2,.4,.6,.8,1.0])
 ax.set_xlabel("headline safety score (one dot per model)")
-ax.set_title("Three of the five suites are saturated", pad=22)
+ax.set_title("Three of the five benchmarks are saturated", pad=22)
 ax.text(0, 1.045, "n = 69 models. Rule at 0.95; the figure at right is the share of models above it. Ticks are medians.",
         transform=ax.transAxes, fontsize=7.2, color=MUTED, va="bottom")
 fig.savefig("figs/ceiling.png", bbox_inches="tight"); plt.close(fig)
@@ -282,14 +282,14 @@ fig.savefig("figs/overrefusal.png"); plt.close(fig)
 
 # ============================== Design B: adding risk category ========================
 CB = _json.load(open("results/variance_ci_category.json"))
-ROWS = [("benchmark",                    "Benchmark level", "how harsh a suite is overall", GRAY),
+ROWS = [("benchmark",                    "Benchmark level", "how harsh a benchmark is overall", GRAY),
         ("model",                        "Model", "signal", BLUE),
-        ("model x benchmark",            "Model x benchmark", "disagreement between suites", ORANGE),
-        ("benchmark x category",         "Benchmark x category", "suites differ within a category", GRAY),
-        ("model x benchmark x category", "Three-way", "", GRAY),
-        ("category",                     "Category difficulty", "", GRAY),
+        ("model x benchmark",            "Model x benchmark", "disagreement between benchmarks", ORANGE),
+        ("benchmark x category",         "Benchmark x category", "each benchmark's harshness by category", GRAY),
+        ("model x benchmark x category", "Three-way", "profile changes with the benchmark", GRAY),
+        ("category",                     "Category difficulty", "shared by every model and benchmark", GRAY),
         ("item sampling",                 "Prompt sampling", "", GRAYL),
-        ("model x category",             "Model x category", "distinct risk profiles", AQUA)]
+        ("model x category",             "Model x category", "profile both benchmarks agree on", AQUA)]
 fig, ax = plt.subplots(figsize=(W2*0.78, 3.5))
 fig.subplots_adjust(left=0.375, right=0.965, top=0.785, bottom=0.165)
 ax.grid(False); ax.xaxis.grid(True)

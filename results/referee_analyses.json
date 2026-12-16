@@ -123,12 +123,17 @@
  },
  "category_disjoint_split": {
   "n_partitions": 200,
-  "mean_inter": 5.890217437088736,
-  "lo": 2.1379525897909093,
-  "hi": 12.764555051457384,
+  "mean_inter": 5.780272749886576,
+  "lo": 1.9976948086499946,
+  "hi": 12.675512659500638,
   "random_item_split_inter": 0.0,
   "real_pair_inter": 14.349525020223242,
-  "share_of_real_pair_explained": 0.41048170087772695
+  "share_of_real_pair_explained": 0.40281979659537537,
+  "before_2026_12_15_full_suite_error": {
+   "mean_inter": 5.890217437088736,
+   "lo": 2.1379525897909093,
+   "hi": 12.764555051457384
+  }
  },
  "provider": {
   "n_providers_ge3": 10,

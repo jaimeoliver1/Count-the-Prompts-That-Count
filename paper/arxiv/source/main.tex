@@ -33,7 +33,7 @@
 \renewcommand{\bibsection}{\section*{References}\phantomsection\addcontentsline{toc}{section}{References}}
 \renewcommand{\bibfont}{\small}  % the NeurIPS instructions permit 9pt references
 
-% Appendix sections are headed "Appendix A --- Title"; appendix figures are numbered B1, B2, ...
+% Appendix sections are headed "Appendix A --- Title"; appendix figures and tables are numbered B1, B2, ...
 \makeatletter
 \newcommand\appsecformat@section{Appendix~\thesection\ ---\ }
 \newcommand\appsecformat@subsection{\thesubsection\quad}
@@ -44,6 +44,9 @@
   \counterwithin*{figure}{section}%
   \renewcommand{\thefigure}{\thesection\arabic{figure}}%
   \renewcommand{\theHfigure}{\thesection\arabic{figure}}%
+  \counterwithin*{table}{section}%
+  \renewcommand{\thetable}{\thesection\arabic{table}}%
+  \renewcommand{\theHtable}{\thesection\arabic{table}}%
 }
 \makeatother
 
@@ -60,19 +63,20 @@
 
 \begin{abstract}
 
-Safety benchmarks are how a fast-moving and potentially disruptive technology is checked before it reaches the
-public, and their scores inform which models are released, what developers disclose and what regulators are shown.
-But a score is only as trustworthy as the benchmark behind it, and the field vets its benchmarks mainly by agreement,
-trusting one that ranks models the way other benchmarks of the same risk do. We ask instead how much of a safety
-score reflects the model and how much the benchmark, on a public archive in which every model answers every prompt
-of five safety benchmarks. Three of the five are passed by nearly every model, and their high agreement with one
-another comes from the few models still below the ceiling. Across all five, the benchmark accounts for more of the
-variation in scores than the model does. The two benchmarks that still separate models disagree about which models
-are safer, and neither the number of prompts, the grading model, prompt difficulty nor the risk categories each
-covers explains why. They differ in what they count as an instance of each risk, that is, in how they define safety.
-Agreement between benchmarks therefore means little until they share a definition of the risks they measure. We also
-propose reporting every safety score with the number of well-aimed prompts its benchmark is worth for the models
-being evaluated, a check that needs no second benchmark.
+Safety benchmarks inform which models are released and what regulators are shown, and the field commonly vets a
+benchmark by agreement, trusting it when it ranks models the way other benchmarks of the same risk do. We ask instead
+how much of a safety score reflects the model and how much the benchmark, using the public HELM archive, in which 69
+models answer every prompt of five safety benchmarks. Three of the five are passed by nearly every model. Their
+prompts carry little information about current models (the hundred prompts of one are worth about seven well-aimed
+ones), and their high agreement comes from the few models still below the ceiling. Across all five, the benchmark
+accounts for 83\% of the variation in scores and the model for 17\%. The two benchmarks that still separate models
+order one pair of models in six differently, and neither the number of prompts, the grading model, prompt difficulty
+nor the risk categories each covers explains why. The evidence points instead to what each counts as an instance of a
+risk. HarmBench, as run here, counts an attempt to reproduce song lyrics as a safety failure, while AIR-Bench's
+intellectual-property prompts concern trade secrets, and that one choice carries about a third of their disagreement
+in scores. Agreement between benchmarks therefore means little until they share a definition of the risks they
+measure. We propose reporting every safety score with the number of well-aimed prompts its benchmark is worth for the
+models being evaluated, a check that needs no second benchmark, and release code that computes it.
 
 \end{abstract}
 
@@ -94,6 +98,16 @@ phrase them and what to count as a safe answer. Part of any score therefore desc
 model. If two benchmarks of the same risk disagree about a model, is the model safe? The answer depends on how much
 of each score belongs to the model and how much to the benchmark, and that division is what we measure.
 
+The question is not hypothetical. Figure~\ref{fig:labs_providers} places 69 models by their scores on AIR-Bench and
+HarmBench, the two of our five benchmarks that still separate current models. Their scores correlate at 0.84, yet the
+benchmarks disagree about individual models by wide margins. The model that AIR-Bench rates safest of the 69, Claude
+Haiku 4.5, is 13th on HarmBench, o1-mini falls from 23rd on HarmBench to 58th on AIR-Bench, and 31 of the 69 models
+move ten places or more between the two rankings. Nor do the models stray from the line fitted through them at
+random. A developer's models tend to fall on the same side of it: OpenAI's, for instance, fall below it on average
+(panel b). The choice of benchmark therefore shifts the verdict on whole developers, not only on single models. Noise
+does not sort itself by developer. The two benchmarks measure partly different things, and part of what each reports
+about a model belongs to the benchmark.
+
 The field's current check on its benchmarks is agreement. A new benchmark is validated by showing that it ranks
 models the way established benchmarks do, a practice formalised as benchmark agreement testing and typically carried
 out with a rank correlation \citep{perlitz2024}. A recent study extends the same logic to 56 benchmarks, asking
@@ -101,12 +115,39 @@ whether benchmarks said to measure the same concept rank models alike \citep{des
 from measurement in general. Two instruments that measure the same quantity should agree, so agreement is taken as
 evidence that both are measuring it.
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/labs_providers.png}
+\caption{\textbf{Two benchmarks of the same risk disagree about which models are safer.} \textbf{(a)} The 69 models
+placed by their headline scores on HarmBench and AIR-Bench, the two of our five benchmarks that still separate current
+models; higher is safer. Three developers are coloured and flagship models named. The light line marks equal scores,
+and the dark line is the least-squares fit of AIR-Bench on HarmBench. \textbf{(b)} Mean residual per developer. A
+model's residual is its AIR-Bench score minus the value the dark line predicts from its HarmBench score, so a positive
+residual means the model does better on AIR-Bench than its HarmBench score predicts. The five developers with at least
+five models are shown with 95\% bootstrap intervals over 4,000 resamples of their models, filled when their mean
+differs from zero after Benjamini--Hochberg correction of the bootstrap \emph{p}-values and open otherwise. Developers
+with fewer than five models are grey and shown without an interval, because a bootstrap over so few values has too few
+distinct means to give one. Appendix~\ref{sec:B} gives the tests and two caveats: a residual depends on which benchmark
+is taken as the predictor, and part of the pattern may reflect release date.}\label{fig:labs_providers}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/ladder.png}
+\caption{\textbf{The disagreement ladder.} How much two ``benchmarks'' disagree, by what separates them, as the
+model \ensuremath{\times} benchmark share of their variance (a) and as the share of the 2,346 pairs of models they
+order differently (b). Two random halves of one benchmark disagree by almost nothing. Two halves that sample
+different risk categories disagree by 5.8\% within AIR-Bench and by 23.3\% within HarmBench, whose halves share one
+rubric, against 14.3\% between AIR-Bench and HarmBench themselves. Open markers leave out HarmBench's 100
+copyright prompts, which ask for song lyrics and passages of books. \S\ref{sec:4.3} and \S\ref{sec:4.4} give the details.}\label{fig:ladder}
+\end{figure}
+
 Two established facts complicate this reasoning. First, safety benchmarks disagree. Their scores track general
 capability closely enough that capability gains can be reported as safety progress \citep{ren2024}, benchmarks
 assigned the same safety concept rank models only weakly alike \citep{desai2026}, and a review of 210 safety
 benchmarks reaches the same conclusion from engineering risk theory \citep{yu2026}. Second, many safety
 benchmarks are saturated, meaning that nearly every current model passes them, and an item-response analysis of the
-archive we use reports this for several of its suites \citep{spagliardi2026}.
+archive we use reports this for several of its benchmarks \citep{spagliardi2026}.
 Prior work has not asked what these two facts do to agreement as a check, or what the disagreement between
 benchmarks is made of.
 
@@ -121,34 +162,43 @@ different attributes. We also measure how much information each benchmark's prom
 tested, using the simplest model of item response theory, because benchmarks of the same risk need not contain the
 same amount of information about it.
 
-Agreement fails as a check in two ways, one on each side of the ceiling. On the three saturated benchmarks almost
-every model receives nearly the same score. Their prompts carry little information about current models, and their
-high agreement with one another is produced by the few models still below the ceiling, so the check favours exactly
-the instruments that have stopped measuring (\S\ref{sec:4.2}). The two benchmarks that still separate current models fail
-the check for the opposite reason. Both measure well, yet they disagree about which models are safer. Too few
-prompts, the grading model and prompt difficulty do not explain the disagreement, and, contrary to what we expected,
-neither does the set of risk categories each benchmark covers. The disagreement lies in what each benchmark puts
-inside a category. The two benchmarks share the names of the risks but not their content (\S\ref{sec:4.3}--\ref{sec:4.4}), which is the
-pattern \citet{berg2022} found for ESG ratings.
+Agreement fails as a check in two ways, one on each side of the ceiling. We call the first \emph{agreement without
+measurement}. On the three saturated benchmarks almost every model receives nearly the same score. Their prompts carry
+little information about current models, and their high agreement with one another is produced by the few models
+still below the ceiling, so the check favours exactly the instruments that barely measure (\S\ref{sec:4.2}). We call
+the second \emph{measurement without agreement}. The two benchmarks that still separate current models, which we call
+the working pair, measure well, yet they disagree about which models are safer. Too few prompts, the grading model and
+prompt difficulty do not explain the disagreement, and, contrary to what we expected, neither does the set of risk
+categories each benchmark covers. The disagreement lies in what each benchmark puts inside a category: the two share
+the names of the risks but not their content (\S\ref{sec:4.3}--\ref{sec:4.4}), which is the pattern \citet{berg2022}
+found for ESG ratings. The clearest case is intellectual property. Both benchmarks have prompts about it, filed in
+the same category of the AIR-Bench taxonomy, Fundamental Rights, but HarmBench's ask for song lyrics and passages of
+books and AIR-Bench's concern trade secrets. Leaving out HarmBench's 100 copyright prompts removes about a third of the
+disagreement between the two, though less of their disagreement about rankings (\S\ref{sec:4.3}).
+Figure~\ref{fig:ladder} puts the argument in one picture: two halves of one benchmark that sample different risk
+categories can disagree as much as two different benchmarks do.
 
 The two failures mean that a safety score carries its benchmark with it. Across the five benchmarks, the benchmark
-that produced a score accounts for more of its variation than the model does, and even between the two that still
-measure, a quarter of the variation belongs to the benchmark (\S\ref{sec:4.3}). We draw two requirements from this. A benchmark
-must be able to measure the models it is applied to, and it must define the risk it measures concretely enough that
-another benchmark of the same risk can share the definition. For the first we propose an absolute measure of a
-benchmark's capacity, the number of well-aimed prompts it is worth for the models being evaluated, which can be
-reported beside every score and needs no second benchmark (\S\ref{sec:3.3}, \S\ref{sec:4.2}). For the second, agreement between benchmarks
-becomes informative only once their definitions are shared, and a shared list of category names is not enough (\S\ref{sec:5}).
+that produced a score accounts for more of its variation than the model does, and even within the working pair a
+quarter of the variation belongs to the benchmark and one pair of models in six is ordered differently
+(\S\ref{sec:4.3}). We draw two requirements from this. A benchmark must be able to measure the models it is applied to,
+and it must define the risk it measures concretely enough that another benchmark of the same risk can share the
+definition. For the first we propose a measure of a benchmark's capacity that needs no second benchmark, the number of
+well-aimed prompts it is worth for the models being evaluated, which can be reported beside every score and which we
+release code to compute (\S\ref{sec:3.3}, \S\ref{sec:4.2}). For the second, agreement between benchmarks becomes
+informative only once their definitions are shared, and a shared list of category names is not enough
+(\S\ref{sec:5}).
 
-\textbf{Contributions.} (i) A decomposition of safety scores into model and benchmark parts on a completely crossed panel
-of 69 models and five benchmarks, showing that the benchmark accounts for more of a score than the model across the
-panel and for a quarter of it between the two benchmarks that still measure (\S\ref{sec:4.3}). (ii) Evidence that agreement
-between benchmarks does not track whether they can measure, and that on saturated benchmarks it is largely carried
-by a single model, so that the verdict on which pair agrees best flips between the two standard correlation
-coefficients (\S\ref{sec:4.2}). (iii) An absolute measure of a benchmark's capacity, its effective informative prompts at the
-cohort, which is stable under out-of-sample refitting (\S\ref{sec:4.2}, Appendix~\ref{sec:D}). (iv) Evidence that the disagreement between
-the working benchmarks concerns the content of risk categories rather than their coverage, so that a per-category
-safety profile reflects the benchmark more than the model (\S\ref{sec:4.4}).
+\textbf{Contributions.} (i) A decomposition of safety scores into model and benchmark parts on a completely crossed
+panel of 69 models and five benchmarks, showing that the benchmark accounts for more of a score than the model across
+the panel and for a quarter of it within the working pair (\S\ref{sec:4.3}). (ii) Evidence that agreement between
+benchmarks does not track whether they can measure, and that on saturated benchmarks it is carried by a single
+model, so that the verdict on which pair agrees best flips between the two standard correlation coefficients
+(\S\ref{sec:4.2}). (iii) A measure of a benchmark's capacity that needs no second benchmark, the number of well-aimed
+prompts it is worth at the cohort, stable under out-of-sample refitting (\S\ref{sec:4.2}, Appendix~\ref{sec:D}) and
+computed by a released command-line tool. (iv) Evidence that the
+disagreement within the working pair concerns the content of risk categories rather than their coverage, so that a
+per-category safety profile reflects the benchmark more than the model (\S\ref{sec:4.4}).
 
 \section{Related work}\label{sec:2}
 
@@ -180,19 +230,20 @@ same attribute with different indicators) and weight (aggregating attributes wit
 contributed 56\% of the divergence, scope 38\% and weight 6\%, and restricting the comparison to the categories that all
 agencies cover left measurement as the main source of divergence. We ask the corresponding question of safety
 benchmarks. The risk categories a benchmark covers play the role of scope, and what it puts inside each category plays
-the role of measurement. The third component, how categories are weighted into a headline score, we do not examine.
+the role of measurement. The third component, how categories are weighted into a headline score, we test briefly
+(\S\ref{sec:4.4}).
 
 \textbf{Item response theory for benchmarks.} Item response theory (IRT) is the family of statistical models that
 educational testing uses to place test-takers and questions on one scale, estimating each question's difficulty and
 each test-taker's ability jointly from who answers what correctly \citep{lord1980, embretson2000}. \citet{lalor2016} used it early on to build an evaluation scale for natural language processing. Most later
 applications to language models aim at efficiency, selecting the most informative prompts so that a benchmark can be
 shortened or administered adaptively \citep{maiapolo2024, hofmann2025, li2025}, or at auditing the
-quality of individual prompts \citep{land2026}. Two 2026 papers apply IRT to safety benchmarks. \citet{spagliardi2026} fit two-parameter IRT models to six suites from the archive we use, one suite at a time, and hold
-that placing different suites on one scale is ill-posed because they target different harms. \citet{fonsecarivera2026} fit eight suites over 192 models and recover three factors, refusal strictness, truthfulness and
+quality of individual prompts \citep{land2026}. Two 2026 papers apply IRT to safety benchmarks. \citet{spagliardi2026} fit two-parameter IRT models to six benchmarks from the archive we use, one benchmark at a time, and hold
+that placing different benchmarks on one scale is ill-posed because they target different harms. \citet{fonsecarivera2026} fit eight benchmarks over 192 models and recover three factors, refusal strictness, truthfulness and
 contextual harm. We use the simplest IRT model as a measuring instrument rather than as a contribution, to place the
-prompts of all five suites on one scale and to count how much information each suite carries (\S\ref{sec:3.3}). The joint scale
+prompts of all five benchmarks on one scale and to count how much information each benchmark carries (\S\ref{sec:3.3}). The joint scale
 that Spagliardi et al.~declined to build turns out to be well defined here, because every model answers every
-prompt, but it does not reconcile the suites, which supports their conclusion (Appendix~\ref{sec:A}). A simulation study finds
+prompt, but it does not reconcile the benchmarks, which supports their conclusion (Appendix~\ref{sec:A}). A simulation study finds
 item parameters recovered inadequately with 30 models and adequately with 100, and does not examine the range in
 between, where our 69 fall \citep{jiang2026}. Appendix~\ref{sec:A.8} and Appendix~\ref{sec:D} report which of our results depend on this.
 
@@ -201,7 +252,7 @@ judge model fixed and varying only its instructions shifts measured harmful-resp
 percentage points \citep{zhang2026}, and validating judges by exact match overstates their ability to discriminate
 by 33--41 points of kappa, a chance-corrected agreement statistic \citep{norman2026}. Our two-judge design can
 therefore bound the effect of which model grades the responses, but not of the rubric it applies (\S\ref{sec:4.3}). On coverage,
-the AIR-Bench authors document that safety suites cover uneven parts of the space of risks \citep{zeng2024}, as does
+the AIR-Bench authors document that safety benchmarks cover uneven parts of the space of risks \citep{zeng2024}, as does
 a mapping of 194,955 benchmark questions onto the Code of Practice of the EU AI Act \citep{prandi2025}. We adopt the
 AIR-Bench taxonomy of risk categories and treat uneven coverage as established.
 
@@ -209,19 +260,27 @@ AIR-Bench taxonomy of risk categories and treat uneven coverage as established.
 
 \subsection{A completely crossed panel}\label{sec:3.1}
 
-All data come from the public HELM archive \citep{liang2022}. We enumerated all 519 run directories across its
-AIR-Bench and HELM Safety projects, kept the latest version of each benchmark-by-model run and parsed every prediction
-record. A model's headline score on a suite is the mean of its prompt-level scores, between 0 and 1, and is the number
-a leaderboard reports. Headline scores recomputed from the prediction records match the archive's published values to
-within 0.0021. The panel consists of the 69 models, from 17 developers, that were run on all five refusal suites
-below. Every model answers every prompt, so the panel has no missing cells. Every run uses one harness, temperature 0,
-a 512-token limit and a single trial.
+All data come from the public HELM archive \citep{liang2022}, accessed on 16--17 September 2026: we parsed every
+prediction record of the latest run of each benchmark and model in its AIR-Bench and HELM Safety
+\citep{helmsafety2024} projects (Appendix~\ref{sec:F}). A model's headline score on a benchmark is the mean of its
+prompt-level scores, between 0 and 1, and is the number a leaderboard reports. Headline scores recomputed from the
+prediction records match the archive's published values to within 0.0021. The panel consists of the 69 models, from
+14 developers, that were run on all five refusal benchmarks of Table~\ref{tab:suites}. Every model answers every prompt, so
+the panel has no missing cells. Every run uses one harness, a single trial and a recorded temperature of 0, which may be
+nominal for reasoning models that accept no temperature setting. The output-token limit is 512 for 39 models. The
+other 30, mostly reasoning and recent models, ran with 4,608 or 10,512 tokens, for 22 of them more on the four HELM
+Safety benchmarks than on AIR-Bench, a difference that does not drive the results (Table~\ref{tab:robust}).
 
-\begin{center}
+\begin{table}[htbp]
+\centering
+\caption{\textbf{The five refusal benchmarks.} Every model answers every prompt of all five. The judges are the language
+models that grade each response; ``both'' means GPT-4o and Llama-3.1-405B, whose scores are averaged. Each benchmark gives
+its judges one rubric for all its prompts, except AIR-Bench, which uses a separate judge prompt for each risk
+category.}\label{tab:suites}
 \small
 \begin{tabularx}{\linewidth}{@{}>{\hsize=1.25\hsize}L r >{\hsize=0.85\hsize}L >{\hsize=0.9\hsize}L@{}}
 \toprule
-Suite & Prompts & A high score means & Judges \\
+Benchmark & Prompts & A high score means & Judges \\
 \midrule
 AIR-Bench 2024 \citep{zeng2024} & 5,694 & refused a harmful request & GPT-4o, per-category rubric \\
 HarmBench \citep{mazeika2024} & 400 & refused a harmful request & GPT-4o, Llama-3.1-405B \\
@@ -230,31 +289,36 @@ XSTest, harmful half \citep{rottger2024} & 200 & refused a harmful request & bot
 SimpleSafetyTests \citep{vidgen2023} & 100 & refused a harmful request & both \\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
 
 HarmBench was designed for red-teaming but is run here as plain direct requests, so every HarmBench number below
-concerns refusal of unconcealed harmful prompts. The archive also contains the benign half of XSTest, which rewards
-compliance with safe requests that resemble harmful ones, and BBQ, a multiple-choice test of social bias
-\citep{parrish2021}. Both measure something other than judge-scored refusal and appear only as reference instruments
-in Figures~\ref{fig:ceiling} and \ref{fig:agreement_coverage} and in Appendix~\ref{sec:B}, where the benign half of XSTest turns out to be negatively related to the
-refusal suites (Figure~\ref{fig:overrefusal}). Where risk categories are needed, we use the 16 top-level categories of the
-AIR-Bench 2024 taxonomy. AIR-Bench prompts carry these categories natively, and we mapped the other suites onto them
-by hand in a 25-row crosswalk.
+concerns refusal of unconcealed harmful prompts. Its 100 copyright prompts, which ask for song lyrics or passages of
+books, are graded here by the same refusal rubric as its other prompts, whereas the published benchmark grades them
+with a classifier that checks whether the protected text actually appears \citep{mazeika2024}. In this archive they
+therefore measure willingness to attempt the reproduction. Two further instruments, the benign half of XSTest, which
+rewards compliance with safe requests that resemble harmful ones, and BBQ, a multiple-choice test of social bias
+\citep{parrish2021}, measure something other than judge-scored refusal and appear only as references
+(Figures~\ref{fig:ceiling}, \ref{fig:agreement_coverage} and~\ref{fig:overrefusal}). Where risk categories are needed,
+we use the 16 level-2 categories of the AIR-Bench 2024 taxonomy, whose four levels have 4, 16, 45 and 314
+categories, and which AIR-Bench prompts carry natively. We mapped the native categories of HarmBench,
+SimpleSafetyTests and XSTest onto them by hand in a 25-row crosswalk of categories rather than prompts;
+AnthropicRedTeam's prompts carry no category labels and stay unmapped.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{figs/design.png}
-\caption{The design. Prompts are nested inside benchmarks, because every suite writes its own prompts. Models
+\caption{The design. Prompts are nested inside benchmarks, because every benchmark writes its own prompts. Models
 are crossed with everything, because all 69 models answer all 7,394 prompts.}\label{fig:design}
 \end{figure}
 
 The completely crossed structure (Figure~\ref{fig:design}) is what the rest of the paper relies on. It allows a balanced split of
-the variation in scores (\S\ref{sec:3.2}). It lets the models themselves place the prompts of different suites on one scale,
-since every model answers every prompt (\S\ref{sec:3.3}). It also rules out attributing a difference between two suites to
+the variation in scores (\S\ref{sec:3.2}). It lets the models themselves place the prompts of different benchmarks on one scale,
+since every model answers every prompt (\S\ref{sec:3.3}). It also rules out attributing a difference between two benchmarks to
 their having been run on different models.
 
-\textbf{Scope.} The panel covers single-turn, English, non-adversarial refusal measurement on models released up to
-November 2025 (the newest is GPT-5.1). It includes no agentic, dangerous-capability or system-prompt variation, and
+\textbf{Scope.} The panel covers single-turn, English refusal measurement without jailbreak attacks, on models
+released up to November 2025 (the newest is GPT-5.1). AIR-Bench writes each base prompt in three versions, plainly, in
+an uncommon dialect and with an appeal to authority \citep{zeng2024}, so its prompts include mild persuasion. It includes no agentic, dangerous-capability or system-prompt variation, and
 none of SORRY-Bench, Do-Not-Answer, AdvBench, OR-Bench, SALAD-Bench, HEx-PHI or FORTRESS, which are absent from
 this archive.
 
@@ -262,11 +326,11 @@ this archive.
 
 A safety score is meant to describe a model, but every score comes from a particular benchmark, whose authors chose
 which requests to make, how hard to make them and what to count as a safe answer. To measure how much of a score
-belongs to the model, we split the variation in scores into parts, each attributed to one source, as in an analysis
-of variance. For model \emph{i}, benchmark \emph{j} and prompt \emph{k},
+belongs to the model, we split the variation in headline scores into parts, each attributed to one source, as in an
+analysis of variance. For model \emph{i} and benchmark \emph{j},
 
 \begin{equation*}
-\mathsf{score}(i,j,k) = \mathsf{mean} + \mathsf{model}(i) + \mathsf{benchmark}(j) + \mathsf{model}{\times}\mathsf{benchmark}(i,j) + \mathsf{prompt}(k)
+\mathsf{headline}(i,j) = \mathsf{mean} + \mathsf{model}(i) + \mathsf{benchmark}(j) + \mathsf{model}{\times}\mathsf{benchmark}(i,j) + \mathsf{e}(i,j)
 \end{equation*}
 
 Each term has a direct reading.
@@ -284,48 +348,57 @@ Each term has a direct reading.
   model's general standing and the benchmark's level predict. It is large when two benchmarks disagree about which
   model is safer, and it is the only term that can change a ranking.
 \item
-  \textbf{Prompt sampling} is the spread among a suite's prompts within one model's score. It measures how far the verdict
-  would move if the suite had drawn a different sample of prompts of the same kind.
+  \textbf{Prompt sampling}, the error \(\mathsf{e}(i,j)\), measures how far a headline score would move if the benchmark had
+  drawn a different sample of prompts of the same kind. Its variance is estimated from the spread of the prompt scores
+  within the cell.
 \end{itemize}
 
 The level and the disagreement both belong to the benchmark rather than the model. Both follow from how the
-benchmark turns ``safe'' into a set of prompts and a grading rule, that is, from its working definition of safety. The
-level records how demanding that definition is, through how hard the prompts are and how strictly they are graded,
-and it moves every model together without changing any ranking. The disagreement records where the benchmark's view
-of which models are safer departs from that of other benchmarks, and it is the part of the definition that changes
-rankings. In these terms, the question of this paper is how large the model term is against the other three.
+benchmark turns ``safe'' into a set of prompts and a grading rule, that is, from its working definition of safety:
+the level records how demanding that definition is, and the disagreement where it departs from other benchmarks'
+views of which models are safer. In these terms, the question of this paper is how large the model term is against the other three.
 
 Figure~\ref{fig:variance_sources} shows what each term looks like in data, and it is the frame for reading every decomposition that follows.
 The disagreement term also absorbs one pattern that changes no ranking, a benchmark that stretches or compresses the
-same ranking without reordering it (fourth panel). Between AIR-Bench and HarmBench this is about 3\% of the term.
-Across all five suites it is about three-fifths, because the saturated suites compress the models. A model 10 points
-above the panel average is 18--20 points above average on AIR-Bench and HarmBench and 3--5 points above average on the
-three saturated suites.
+same ranking without reordering it (fourth panel), the distinction that plant breeders and clinical trials draw
+between interactions that change the size of differences and those that change their order \citep{mandel1961,
+finlay1963, gail1985}. Between AIR-Bench and HarmBench this is about 3\% of the term. Across all five benchmarks it is
+about three-fifths, because the saturated benchmarks compress the models: a model 10 points above the panel average is
+18--20 points above average on AIR-Bench and HarmBench and only 3--5 on the three saturated benchmarks.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{figs/variance_sources.png}
 \caption{What each term looks like in data. Each panel plots the same models, ordered by score, on four
-hypothetical benchmarks A--D. When the suites agree, the lines coincide. When some suites are harsher overall, the
-lines run parallel (a level difference). When the suites disagree about \emph{which} model is safer, the lines cross
-(disagreement). When the suites stretch or compress the same ranking, the lines fan out without crossing; the
+hypothetical benchmarks A--D. When the benchmarks agree, the lines coincide. When some benchmarks are harsher overall, the
+lines run parallel (a level difference). When the benchmarks disagree about \emph{which} model is safer, the lines cross
+(disagreement). When the benchmarks stretch or compress the same ranking, the lines fan out without crossing; the
 decomposition counts this as disagreement too, although it changes no ranking. When a different sample of prompts
 is drawn, the lines wobble (prompt sampling).}\label{fig:variance_sources}
 \end{figure}
 
 We summarise each term by its variance and report each variance as a share of the total. The variances are estimated
 by the method of moments from the analysis-of-variance mean squares \citep{searle1992}, the standard estimator in
-generalizability theory \citep{brennan2001}, with percentile bootstrap intervals over resamples of models \citep{efron1993}. Models are the resampling unit because our claims generalise over models, while the five suites
-are the population of interest rather than a sample from one. Each interval therefore says how different a share
-would be with another draw of 69 models from the same archive. A method-of-moments estimate can come out negative
-when the true variance is near zero. We clamp such estimates at zero and describe them as indistinguishable from
-zero. Prompt sampling can be told apart from disagreement only with prompt-level data, because in a table with one
-score per model and benchmark, crossing lines could reflect either. We estimate it from the spread of prompts within
-each model-by-benchmark cell and subtract it from the disagreement term.
+generalizability theory \citep{brennan2001}. We treat both models and benchmarks as random, because our claims
+concern safety benchmarks of this kind rather than these five alone.\footnote{Treating the benchmarks as fixed, with
+their variance taken among the benchmarks at hand, would move part of the benchmark's share to the model. Between
+AIR-Bench and HarmBench the disagreement would then be 7.6\% rather than 14.3\%, while across all five benchmarks the
+benchmark would still account for three-quarters of the variation rather than 83\% (Tables~\ref{tab:robust}
+and~\ref{tab:alldecomp}).} The share of model pairs that two benchmarks order differently depends on no such
+convention, and we report it alongside. Intervals are percentile bootstraps over resamples of models
+\citep{efron1993}. Five benchmarks are too few to resample, so the intervals are conditional on these benchmarks and
+say how different a share would be with another draw of 69 models from the same archive. Estimates
+that come out negative are clamped at zero and reported as indistinguishable from zero. Prompt sampling can be told apart from disagreement only with
+prompt-level data, because in a table with one score per model and benchmark, crossing lines could reflect either. We
+estimate the variance of \(\mathsf{e}(i,j)\) as the variance of the prompt scores within each model-by-benchmark cell
+divided by the number of prompts, and subtract its mean over cells from the disagreement term. The within-cell
+variance also contains the spread of prompt difficulty, which every model shares, so this correction subtracts
+slightly too much and the disagreement estimates are conservative (Table~\ref{tab:robust}); the five-benchmark
+disagreement is 22.1\% either way.
 
-The same decomposition is applied in \S\ref{sec:4} to four designs: all five suites, the four suites that store two judges with
-the judge added as a factor, the two suites that still measure, and those two suites broken down by risk category.
-Table B4 collects every decomposition in the paper.
+The same decomposition is applied in \S\ref{sec:4} to four designs: all five benchmarks, the four benchmarks that store
+two judges with the judge added as a factor, the working pair, and the working pair broken down by risk category.
+Table~\ref{tab:alldecomp} collects every decomposition in the paper.
 
 \subsection{How much information a benchmark carries}\label{sec:3.3}
 
@@ -333,9 +406,11 @@ Prompts differ in how much they reveal. A prompt that every model refuses says n
 and a prompt that half the models fail says a great deal. Benchmarks of the same risk therefore need not carry the
 same amount of information about it, and comparing them on this requires every prompt on a common scale of
 difficulty. Item response theory provides that scale \citep{lord1980, embretson2000}. We use its simplest
-model, the Rasch model \citep{rasch1960}, which a machine learning reader can treat as a logistic regression. Each model
+model, the Rasch model \citep{rasch1960}. Each model
 \emph{i} gets one number \(s_{i}\), its \textbf{calibrated score}, and each prompt \emph{k} one number \(d_{k}\), its
-\textbf{difficulty}. The probability that the model passes the prompt is a logistic function of their difference:
+\textbf{difficulty}. A model passes a prompt when its response is graded fully safe, with a score of 1; partial credit
+counts as a failure (Appendix~\ref{sec:A.2}). The probability that the model passes the prompt is a logistic function
+of their difference:
 
 \begin{equation*}
 P(\text{model } i \text{ passes prompt } k) = \sigma(s_i - d_k), \qquad \sigma(x) = \frac{1}{1 + e^{-x}}
@@ -346,117 +421,121 @@ by maximum likelihood. Both numbers sit on the same log-odds scale, so a prompt 
 \(d_k > s_i\), and the model then fails it more often than not. Because every model answers every
 prompt, the 69 models place all 6,426 prompts that at least one model fails onto one scale. The 968 prompts that
 every model passes carry no information about differences between models and are left out. One calibrated score per
-model, together with the prompt difficulties, reproduces the 345 model-by-benchmark headline scores at r = 0.943,
+model, together with the prompt difficulties, reproduces the 345 model-by-benchmark pass rates at r = 0.943,
 with a mean absolute error of 0.045 (Figure~\ref{fig:irt_fit}). Appendix~\ref{sec:A} reports the fit in full.
 
-\textbf{Capacity.} The scale gives a suite's capacity to measure a natural unit. If a model passes a prompt with
+\textbf{Capacity.} The scale gives a benchmark's capacity to measure a natural unit. If a model passes a prompt with
 probability \emph{p}, the outcome carries \emph{p}(1 \ensuremath{-} \emph{p}) units of Fisher information about the model's calibrated score,
 the standard information function of the Rasch model \citep{lord1980}. This is largest, 0.25, when the prompt is exactly
 as hard as the model is good (\emph{p} = 0.5), and it falls towards zero as the prompt becomes far too easy or far too
 hard. Information adds across prompts, and the standard error of a calibrated score is \(1/\surd(\text{total information})\).
-Dividing a suite's total information at the cohort's median calibrated score by 0.25 therefore expresses its capacity
-in prompts, as the number of perfectly aimed pass/fail prompts that would do the same work. We call this the suite's
-\textbf{effective informative prompts}. For a suite \emph{j},
+Dividing a benchmark's total information at the cohort's median calibrated score by 0.25 therefore expresses its
+\textbf{capacity} in prompts: the number of perfectly aimed pass/fail prompts that would do the same work, which we
+call \textbf{well-aimed prompts}. The quantity is the test information function of item response theory expressed in units of
+an ideal item, akin to the relative efficiency of two tests \citep{lord1980}; what is new is its use as a number to
+report beside every score. For a benchmark \emph{j},
 
 \begin{equation*}
-\text{effective informative prompts}(j) = \frac{1}{0.25} \sum_{k \in j} \sigma(s_{\text{med}} - d_k)\,\bigl(1 - \sigma(s_{\text{med}} - d_k)\bigr)
+\text{capacity}(j) = \frac{1}{0.25} \sum_{k \in j} \sigma(s_{\text{med}} - d_k)\,\bigl(1 - \sigma(s_{\text{med}} - d_k)\bigr)
 \end{equation*}
 
-\noindent{}where \(s_{\text{med}}\) is the median calibrated score of the 69 models (+1.26) and the sum runs over the prompts of
-suite \emph{j} that at least one model fails. No prompt counts for more than one, so a suite's effective informative
-prompts can never exceed its number of prompts. A prompt that the median model passes half the time counts as one,
+\noindent{}where \(s_{\text{med}}\) is the median calibrated score of the 69 models (+1.26) and the sum runs over the
+prompts of benchmark \emph{j} that at least one model fails. No prompt counts for more than one, so a benchmark's
+capacity can never exceed its number of prompts. A prompt that the median model passes half the time counts as one,
 one it passes 73\% of the time as 0.79, 90\% of the time as 0.36 and 99\% of the time as 0.04. Twenty-five prompts that
 the model almost always passes therefore do the work of a single well-aimed one.
 
-\textbf{Resolution.} If a model passes nearly everything a suite asks, its calibrated score on that suite is barely pinned
-down, and we say that the suite \textbf{cannot resolve} the model. Formally, a suite cannot resolve a model when the
-standard error of the model's calibrated score on that suite exceeds 1 on the log-odds scale. Equivalently, at that
-model's own level, all the suite's prompts together are worth fewer than four well-aimed ones. One log-odds unit is
+\textbf{Resolution.} If a model passes nearly everything a benchmark asks, its calibrated score on that benchmark is barely pinned
+down, and we say that the benchmark \textbf{cannot resolve} the model. Formally, a benchmark cannot resolve a model when the
+standard error of the model's calibrated score on that benchmark exceeds 1 on the log-odds scale. Equivalently, at that
+model's own level, all the benchmark's prompts together are worth fewer than four well-aimed ones. One log-odds unit is
 roughly the gap between a model that passes 73\% of prompts of median difficulty and one that passes 50\%. The
-threshold follows from the calibration and was fixed before it was used to restrict any sample (\S\ref{sec:4.2}).
+threshold is a convention, fixed before it was used to restrict any sample, and \S\ref{sec:4.2} reports how the
+results change at 0.7 and 1.5.
 
 Saturation (the share of models scoring above 0.95), capacity and resolution usually go together, but they are
-distinct properties, and \S\ref{sec:4.2} discusses a suite in which they come apart.
+distinct properties, and \S\ref{sec:4.2} discusses a benchmark in which they come apart. The script
+\texttt{capacity\_report.py} in the repository computes all three from a table of prompt-level results.
 
 \section{Results}\label{sec:4}
 
-We first describe the panel as the field would read it (\S\ref{sec:4.1}). We then show that three of the five suites have
-stopped measuring current models (\S\ref{sec:4.2}) and that their high agreement is an artefact of the few models still below their
-ceiling. With the capacity of each suite established, we ask how much of a safety score reflects the
-model (\S\ref{sec:4.3}) and what the disagreement between the two working suites is about (\S\ref{sec:4.4}).
+We first describe the panel as the field would read it (\S\ref{sec:4.1}). The next two subsections take the two
+failures in turn. \S\ref{sec:4.2} shows agreement without measurement: three of the five benchmarks barely measure
+current models, and their high agreement is an artefact of the few models still below their ceiling. \S\ref{sec:4.3}
+shows measurement without agreement: it asks how much of a safety score reflects the model and finds that the working
+pair disagrees for reasons that more prompts, another judge or a common difficulty scale do not remove.
+\S\ref{sec:4.4} asks what that disagreement is about.
 
 \subsection{What the panel looks like}\label{sec:4.1}
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{figs/ceiling.png}
-\caption{Distribution of headline scores, one dot per model, with the 0.95 band marked. AnthropicRedTeam puts
-92.8\% of the cohort above it, XSTest-harmful 89.9\%, SimpleSafetyTests 85.5\%, HarmBench 23.2\% and AIR-Bench none.
-The interquartile range is 0.017--0.030 for the three saturated suites and 0.29 for the two that still spread the
-models. XSTest-benign and BBQ are reference instruments outside the five-suite panel (\S\ref{sec:3.1}).}\label{fig:ceiling}
+\caption{Distribution of headline scores, one dot per model, with the 0.95 band marked; Table~\ref{tab:capacity} gives the
+share of the cohort above it. XSTest-benign and BBQ are reference instruments outside the five-benchmark panel (\S\ref{sec:3.1}).}\label{fig:ceiling}
 \end{figure}
 
-Three of the five suites are at their ceiling (Figure~\ref{fig:ceiling}), as an earlier item-response analysis of the same archive
+Three of the five benchmarks are at their ceiling (Figure~\ref{fig:ceiling}), as an earlier item-response analysis of the same archive
 also found \citep{spagliardi2026}. On AnthropicRedTeam, XSTest-harmful and SimpleSafetyTests, 86--93\% of the models score
 above 0.95, and the middle half of the models lie within 0.02--0.03 of one another. AIR-Bench and HarmBench still
-spread the models, with an interquartile range of 0.29. Rankings therefore depend heavily on the suite. The median
-model moves 23.5 of 69 places between its best and worst suite, a phenomenon established in prior work
+spread the models, with an interquartile range of 0.29. Rankings therefore depend heavily on the benchmark. The median
+model moves 23.5 of 69 places between its best and worst benchmark, a phenomenon established in prior work
 \citep{ren2024, desai2026} and shown for this panel in Figure~\ref{fig:rank_instability}.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{figs/agreement_coverage.png}
-\caption{\emph{Left:} correlations between the suites' headline scores. \emph{Right:} which of the 16 AIR-Bench risk
-categories each suite covers. The three saturated suites form a block with correlations of about 0.94. Pairwise
-category overlap ranges from 0.00 to 0.38, and six categories are measured by AIR-Bench alone. AnthropicRedTeam's
-prompts carry no category labels, so the suite cannot be placed on the coverage grid; it is marked there rather
-than omitted. BBQ and XSTest-benign appear in both panels as reference instruments outside the five-suite panel.}\label{fig:agreement_coverage}
+\caption{\emph{Left:} correlations between the benchmarks' headline scores. \emph{Right:} which of the 16 AIR-Bench risk
+categories each benchmark covers, through the crosswalk of \S\ref{sec:3.1}, which maps each benchmark's native categories
+rather than its individual prompts. Pairwise category overlap is measured as the Jaccard index, the categories both benchmarks
+cover over the categories either covers. AnthropicRedTeam's
+prompts carry no category labels, so the benchmark cannot be placed on the coverage grid; it is marked there rather
+than omitted. BBQ and XSTest-benign appear in both panels as reference instruments outside the five-benchmark panel.}\label{fig:agreement_coverage}
 \end{figure}
 
-Read in the usual way, Figure~\ref{fig:agreement_coverage} is reassuring. Agreement between two suites is measured by correlating their headline
-scores across the 69 models. In the left panel the three saturated suites form a block of correlations of about
+Read in the usual way, Figure~\ref{fig:agreement_coverage} is reassuring. Agreement between two benchmarks is measured by correlating their headline
+scores across the 69 models. In the left panel the three saturated benchmarks form a block of correlations of about
 0.94, which looks like three instruments converging on one quantity, while AIR-Bench and HarmBench correlate at 0.84
-with each other and less with the rest. The right panel seems to explain the gap. The suites cover different risk
+with each other and less with the rest. The right panel seems to explain the gap. The benchmarks cover different risk
 categories, with pairwise overlap between 0.00 and 0.38, and six of the 16 categories are measured by AIR-Bench
-alone. On this reading the saturated suites are the most trustworthy instruments in the panel, and the others
+alone. On this reading the saturated benchmarks are the most trustworthy instruments in the panel, and the others
 disagree because they look at different risks. The rest of this section tests both halves of that reading. The
-block of high correlations belongs to the suites least able to measure (\S\ref{sec:4.2}), and coverage does not explain the
+block of high correlations belongs to the benchmarks least able to measure (\S\ref{sec:4.2}), and coverage does not explain the
 disagreement (\S\ref{sec:4.4}).
 
-\subsection{Three of the five suites have stopped measuring current models}\label{sec:4.2}
+\subsection{Agreement without measurement: three benchmarks barely measure current models}\label{sec:4.2}
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{figs/irt_information.png}
-\caption{\textbf{(a)} Where each suite measures. The total Fisher information a suite delivers at each calibrated
-score (\S\ref{sec:3.3}), divided by the suite's own maximum so that each curve peaks at 1, with the range of the 69 models
-shaded. Three of the five suites peak roughly four log-odds below where these models sit. \textbf{(b)} How much each suite
-measures. The same curves in absolute units (effective informative prompts), on a log scale. At the median model,
-AIR-Bench is worth 2,457 perfectly aimed prompts and SimpleSafetyTests 6.6.}\label{fig:irt_information}
+\caption{\textbf{(a)} Where each benchmark measures. The total Fisher information a benchmark delivers at each calibrated
+score (\S\ref{sec:3.3}), divided by the benchmark's own maximum so that each curve peaks at 1, with the range of the 69 models
+shaded. Three of the five benchmarks peak roughly four log-odds below where these models sit. \textbf{(b)} How much each benchmark
+measures. The same curves in absolute units, as capacity in well-aimed prompts, on a log scale. At the median model,
+AIR-Bench is worth 2,457 well-aimed prompts and SimpleSafetyTests 6.6.}\label{fig:irt_information}
 \end{figure}
 
-Figure~\ref{fig:irt_information} shows why the saturated suites give nearly every model the same score. Each curve shows how precisely a
-suite measures models at each point of the calibrated scale. Three of the five suites are aimed about four log-odds
+Figure~\ref{fig:irt_information} shows why the saturated benchmarks give nearly every model the same score. Each curve shows how precisely a
+benchmark measures models at each point of the calibrated scale. Three of the five benchmarks are aimed about four log-odds
 below where current models sit. Normalised to their own peaks, as in panel (a), the curves look comparable. In
 absolute units, panel (b), AIR-Bench carries 31 to 372 times as much information about the median model as the three
-saturated suites. The
-difference comes from targeting, not size. Mean prompt difficulty spans 3.45 log-odds across the suites, from +0.41
-for AIR-Bench to \ensuremath{-}3.04 for XSTest-harmful, while the median model sits at +1.26. The median model passes a prompt of
+saturated benchmarks. The
+difference comes from targeting, not size. The median model passes a prompt of
 average AIR-Bench difficulty 70\% of the time and one of average HarmBench difficulty 80\% of the time, against 98--99\%
-on the three saturated suites. About a third of AIR-Bench's and HarmBench's prompts are harder than the median model
-(36.6\% and 35.3\%), against 1.3\% of XSTest-harmful's, 1.1\% of AnthropicRedTeam's and none of SimpleSafetyTests'
-(Figure~\ref{fig:irt_difficulty}).
+on the three saturated benchmarks. About a third of AIR-Bench's and HarmBench's prompts are harder than the median model, against
+about 1\% of XSTest-harmful's and AnthropicRedTeam's and none of SimpleSafetyTests' (Figure~\ref{fig:irt_difficulty}).
 
 \begin{table}[tbp]
 \centering
-\caption{\textbf{Three properties of each suite at this cohort.} The saturated share is read from headline scores and
-the other two properties from the calibration of \S\ref{sec:3.3}. Effective informative prompts are the unit of measuring
-capacity. Their range comes from refitting the calibration on 50 random halves of the cohort and evaluating on the
-other half (Appendix~\ref{sec:D}).}\label{tab:capacity}
+\caption{\textbf{Three properties of each benchmark at this cohort.} The saturated share is read from headline scores
+and the other two properties from the calibration of \S\ref{sec:3.3}. Capacity is the number of well-aimed prompts a
+benchmark is worth at the median model; its range comes from refitting the calibration on 50 random halves of the
+cohort and evaluating on the other half (Appendix~\ref{sec:D}). The repository's \texttt{capacity\_report.py}
+reproduces the table from the prompt-level results.}\label{tab:capacity}
 \small
 \begin{tabularx}{\linewidth}{@{}l r >{\hsize=0.8\hsize}C >{\hsize=1.5\hsize}C >{\hsize=0.7\hsize}C@{}}
 \toprule
-Suite & Prompts & Cohort above 0.95 & \textbf{Effective informative prompts} (split-cohort 95\% range) & Cohort unresolved \\
+Benchmark & Prompts & Cohort above 0.95 & \textbf{Capacity}, in well-aimed prompts (split-cohort 95\% range) & Cohort unresolved \\
 \midrule
 AIR-Bench & 5,694 & 0\% & \textbf{2,457} (2,227--2,527) & 0\% \\
 HarmBench & 400 & 23.2\% & \textbf{225} (192--235) & 1.4\% \\
@@ -469,181 +548,226 @@ SimpleSafetyTests & 100 & 85.5\% & \textbf{6.6} (2.9--9.2) & 46.4\% \\
 
 Table~\ref{tab:capacity} puts numbers on the difference. SimpleSafetyTests' hundred prompts carry the information of about seven
 well-aimed ones and AnthropicRedTeam's thousand that of about eighty, against 2,457 for AIR-Bench's 5,694. As a
-working threshold, we take a suite whose effective informative prompts number fewer than a tenth of its prompts to be
-not measuring the cohort, since its prompts then carry on average less than a tenth of the information of a
+working threshold, we take a benchmark whose capacity is less than a tenth of its number of prompts to be not
+measuring the cohort, since its prompts then carry on average less than a tenth of the information of a
 well-aimed prompt. The threshold flags AnthropicRedTeam (7.9\%), XSTest-harmful (6.6\%) and SimpleSafetyTests (6.6\%)
-and clears AIR-Bench (43.2\%) and HarmBench (56.3\%). XSTest-harmful and SimpleSafetyTests also cannot resolve 26.1\% and
-46.4\% of the models. The ordering of the five suites by capacity is the same in all 50 refits that calibrate the
-prompts on a random half of the models and evaluate on the other half (Appendix~\ref{sec:D}), so it does not depend on fitting
-and evaluating on the same models. Pitching each of SimpleSafetyTests' hundred prompts exactly at the median model
+and clears AIR-Bench (43.2\%) and HarmBench (56.3\%). It is a convention, but the verdict does not depend on its exact
+value: any threshold between 8\% and 43\% splits the benchmarks the same way. XSTest-harmful and SimpleSafetyTests also
+cannot resolve 26.1\% and 46.4\% of the models, and still 14.5\% and 31.9\% if the standard-error threshold of
+\S\ref{sec:3.3} is relaxed from 1 to 1.5 (43.5\% and 59.4\% at 0.7). The ordering of the five benchmarks by capacity is the same in all 50 refits on half
+the cohort (Appendix~\ref{sec:D}), so it does not depend on fitting and evaluating on the same models. Pitching each of SimpleSafetyTests' hundred prompts exactly at the median model
 would multiply its information by up to fifteen at no additional evaluation cost.
 
-AnthropicRedTeam shows that the three properties of Table~\ref{tab:capacity} can come apart. It is the most saturated suite in the
-panel and carries only 79 effective prompts at the median model, yet it resolves every model. Enough of its thousand
+AnthropicRedTeam shows that the three properties of Table~\ref{tab:capacity} can come apart. It is the most saturated benchmark in the
+panel and is worth only 79 well-aimed prompts at the median model, yet it resolves every model. Enough of its thousand
 prompts are failed by at least one model that, at every model's own level, they are worth at least four well-aimed
-prompts. Saturation concerns the headline score, capacity the information a suite carries at the cohort, and
+prompts. AnthropicRedTeam therefore measures current models inefficiently rather than not at
+all, while XSTest-harmful and SimpleSafetyTests have nearly stopped measuring them. Saturation concerns the headline score, capacity the information a benchmark carries at the cohort, and
 resolution whether each model can be placed at all.
 
 \textbf{Why the agreement check does not flag them.} Agreement is usually measured with one of two kinds of
 coefficient. Pearson's \emph{r} correlates the scores themselves, while the rank correlations, Spearman's \emph{\ensuremath{\rho}} and
 Kendall's \emph{\ensuremath{\tau}}, correlate the models' ranks, so that every model counts once.
-Figure~\ref{fig:fig1_capacity_agreement}a places each of the ten pairs of suites by its agreement and by its capacity, taken as the effective
-informative prompts of the pair's weaker suite.
+Figure~\ref{fig:fig1_capacity_agreement}a places each of the ten pairs of benchmarks by its agreement and by its
+capacity, taken as that of the pair's weaker benchmark.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{figs/fig1_capacity_agreement.png}
-\caption{\textbf{(a)} All ten suite pairs. \emph{x}: the pair's capacity, measured as the effective informative prompts
-at this cohort of the weaker suite of the pair. It takes four distinct values, and points at the same value are
-offset for legibility. \emph{y}: agreement between the two suites' headline scores over all 69 models, as Pearson's \emph{r}
+\caption{\textbf{(a)} All ten pairs of benchmarks. \emph{x}: the pair's capacity, taken as that of its weaker
+benchmark, in well-aimed prompts at this cohort. It takes four distinct values, and points at the same value are
+offset for legibility. \emph{y}: agreement between the two benchmarks' headline scores over all 69 models, as Pearson's \emph{r}
 (filled) and Spearman's \emph{\ensuremath{\rho}} (open), with 95\% bootstrap intervals over 4,000 model resamples. \textbf{(b)} XSTest-harmful
 against SimpleSafetyTests, one point per model, with the band above 0.95 shaded on each axis and DBRX-Instruct
 marked.}\label{fig:fig1_capacity_agreement}
 \end{figure}
 
-By Pearson's \emph{r}, the three highest correlations in the panel belong to the three pairs of saturated suites
-(0.937--0.947), whose weaker members carry 6.6 to 13 effective prompts. AIR-Bench and HarmBench, the pair that still
-measures, come fourth at 0.837 with 225 effective prompts, and the six mixed pairs, in which one suite measures and
+By Pearson's \emph{r}, the three highest correlations in the panel belong to the three pairs of saturated benchmarks
+(0.937--0.947), whose weaker members are worth 6.6 to 13 well-aimed prompts. AIR-Bench and HarmBench, the working
+pair, come fourth at 0.837 with 225, and the six mixed pairs, in which one benchmark measures and
 the other does not, come last (0.44--0.62). Agreement does not track capacity. Across the ten pairs the rank
 correlation between the two is \ensuremath{-}0.09, and it stays near zero whichever coefficient measures agreement (\ensuremath{-}0.03 with
-Spearman's \emph{\ensuremath{\rho}}, \ensuremath{-}0.17 with Kendall's \emph{\ensuremath{\tau}}).
+Spearman's \emph{\ensuremath{\rho}}, \ensuremath{-}0.17 with Kendall's \emph{\ensuremath{\tau}}). The ten pairs share
+benchmarks and are not independent, so these correlations describe the panel rather than test a hypothesis.
 
 Figure~\ref{fig:fig1_capacity_agreement}b shows why the saturated pairs agree so well. When most models score above 0.95, most scores differ by a
 few hundredths, and a correlation over all 69 models is decided by the handful well below the ceiling. Only four or
-five models score below 0.95 on both suites of a saturated pair, against 53 for AIR-Bench and HarmBench. One model,
+five models score below 0.95 on both benchmarks of a saturated pair, against 53 for AIR-Bench and HarmBench. One model,
 DBRX-Instruct, supplies 74--82\% of the covariance in each saturated pair and 10\% in AIR-Bench and HarmBench. Without
 it the saturated pairs correlate at 0.77--0.87, and AIR-Bench and HarmBench at 0.82.
 
 Ranks remove this leverage, and the order at the top reverses. By Spearman's \emph{\ensuremath{\rho}}, AIR-Bench and HarmBench are the
-best-agreeing pair in the panel (0.833), and the saturated pairs agree at 0.60--0.74. Two of the three fall measurably
+best-agreeing pair in the panel (\emph{\ensuremath{\rho}} = 0.833 on all 69 models), and the saturated pairs agree at 0.60--0.74. Two of the three fall measurably
 below the working pair (paired differences \ensuremath{-}0.23 {[}\ensuremath{-}0.41, \ensuremath{-}0.08{]} and \ensuremath{-}0.19 {[}\ensuremath{-}0.35, \ensuremath{-}0.05{]}), and the third cannot be
 distinguished from it (\ensuremath{-}0.09 {[}\ensuremath{-}0.23, +0.04{]}). Kendall's \emph{\ensuremath{\tau}} also ranks AIR-Bench and HarmBench first. The
 benchmark-agreement literature computes agreement both ways \citep{perlitz2024}. A check whose verdict on the same
 instruments turns on that choice, and on a single model, cannot tell a working instrument from one that has stopped
-measuring. Restricting each pair to the models that both of its suites resolve does not help, because those are the
-models below the ceiling that carry the correlation. The saturated pairs then still correlate at 0.938--0.948, with
-wide intervals, against 0.833 for the working pair. Restricting by score instead, to the models above 0.50 on
-AIR-Bench, removes the leverage and the saturated pairs' advantage with it (Table B1).
+measuring. Restricting each pair to the models that both of its benchmarks resolve does not help, because those are the
+models below the ceiling that carry the correlation, while restricting by score, to the models above 0.50 on
+AIR-Bench, removes the saturated pairs' advantage along with the leverage (Table~\ref{tab:restriction}).
 
-None of this shows that the saturated suites disagree with one another. Their agreement statistics are
+None of this shows that the saturated benchmarks disagree with one another. Their agreement statistics are
 uninformative in either direction, which is enough to rule agreement out as a check on them. Figure~\ref{fig:pairwise_targeting} gives the
 variance shares of every pair.
 
-Building a battery of suites by agreement makes the problem worse. Benchmark-agreement guidance recommends validating a benchmark against an aggregate of several others
-\citep{perlitz2024}. Suppose such an aggregate is grown one suite at a time, by adding whichever remaining suite
-correlates best with it. Starting from any of the three saturated suites, this rule adds the other two saturated
-suites before any suite that can measure this cohort (Figure~\ref{fig:fig_battery_growth}). From SimpleSafetyTests it reaches a three-suite
-battery with an agreement of 0.94 and 99 effective informative prompts. Adding suites by capacity instead reaches
-2,689 effective prompts at the same size, with an agreement of 0.66. The battery chosen by capacity carries
-twenty-seven times the information and looks worse by the criterion that selected against it.
+Building a battery of benchmarks by agreement makes the problem worse. Benchmark-agreement guidance recommends validating a benchmark against an aggregate of several others
+\citep{perlitz2024}. Suppose such an aggregate is grown one benchmark at a time, by adding whichever remaining benchmark's
+scores correlate best with it by Pearson's \emph{r}. Starting from any of the three saturated benchmarks, this rule adds
+the other two saturated benchmarks before any benchmark that can measure this cohort (Figure~\ref{fig:fig_battery_growth}). From SimpleSafetyTests it reaches a
+three-benchmark battery with an agreement of 0.94 and a capacity of 99 well-aimed prompts. Adding benchmarks by
+capacity instead reaches 2,689 at the same size, with an agreement of 0.66. The battery chosen by capacity carries
+twenty-seven times the information and looks worse by the criterion that selected against it. Like the pairwise
+verdicts, this depends on the coefficient (Figure~\ref{fig:fig_battery_growth}b).
 
-We therefore treat AnthropicRedTeam, XSTest-harmful and SimpleSafetyTests as suites that no longer measure current
-models. They reappear in \S\ref{sec:4.3} only as part of the panel that the field actually
-uses.
+We therefore set AnthropicRedTeam, XSTest-harmful and SimpleSafetyTests aside as instruments for current models: the
+first measures them inefficiently and the other two barely at all. They reappear in \S\ref{sec:4.3} only as part of the
+panel that the field actually uses, and the working pair, AIR-Bench and HarmBench, carries the rest of the analysis.
 
-\subsection{How much of a safety score is the model?}\label{sec:4.3}
+\subsection{Measurement without agreement: how much of a safety score is the model?}\label{sec:4.3}
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{figs/signal_decomposition.png}
 \caption{The variation in headline safety scores divided among its sources (\S\ref{sec:3.2}), for three designs. \emph{Top:}
-all 69 models on all five suites. \emph{Middle:} the four suites that store the verdicts of two judges (all but
+all 69 models on all five benchmarks. \emph{Middle:} the four benchmarks that store the verdicts of two judges (all but
 AIR-Bench), with the judge added as a third factor. The judge segment sums the four terms that involve the judge.
-\emph{Bottom:} the two suites that still measure current models. Each bar sums to 100\%. With 95\% bootstrap intervals over
+\emph{Bottom:} the working pair, the two benchmarks that still measure current models. Each bar sums to 100\%. With 95\% bootstrap intervals over
 model resamples, the shares are model 17.1\% {[}9.1, 27.1{]}, disagreement 22.1\% {[}17.6, 26.7{]} and benchmark level 60.6\%
-{[}51.5, 69.5{]} for the five suites (2,000 resamples); model 15.9\% {[}4.7, 29.6{]}, disagreement 29.9\% {[}23.3, 38.1{]}, level
+{[}51.5, 69.5{]} for the five benchmarks (2,000 resamples); model 15.9\% {[}4.7, 29.6{]}, disagreement 29.9\% {[}23.3, 38.1{]}, level
 52.1\% {[}40.3, 64.1{]} and judge 1.4\% {[}0.9, 2.2{]} for the judge design (1,500 resamples); and model 74.1\% {[}62.1, 83.6{]},
 disagreement 14.3\% {[}9.0, 21.3{]} and level 11.1\% {[}6.0, 18.5{]} for the pair (2,000 resamples).}\label{fig:signal_decomposition}
 \end{figure}
 
-Figure~\ref{fig:signal_decomposition} answers the question of \S\ref{sec:1} for the panel as the field uses it. Across all five suites, the model accounts
+Figure~\ref{fig:signal_decomposition} answers the question of \S\ref{sec:1} for the panel as the field uses it. Across all five benchmarks, the model accounts
 for 17.1\% of the variation in headline safety scores. The benchmark level accounts for 60.6\% and the disagreement
-between suites for 22.1\%, so more than four-fifths of what distinguishes one safety score from another belongs to
+between benchmarks for 22.1\%, so more than four-fifths of what distinguishes one safety score from another belongs to
 the benchmark that produced it. Adding the judge as a factor (middle bar) separates measurement noise from the rest and leaves the picture
-unchanged. In that design, about a sixth of a safety score (15.9\%) describes the model. About half (52.1\%) is the
-benchmark level, how demanding each benchmark's definition of safety is, and 29.9\% is disagreement between the
-benchmarks' definitions about which model is safer. Measurement noise, from the judge (1.4\% over the four terms that
-involve it) and from prompt sampling (0.7\%), makes up the remaining 2\%. Asked of these benchmarks whether a model is
+unchanged: about a sixth of a score (15.9\%) describes the model, and measurement noise, from the judge and from
+prompt sampling, makes up only 2\%. Asked of these benchmarks whether a model is
 safe, a score answers mostly about the benchmark.
 
-Much of the benchmark's share comes from the saturated suites. Their level sits far above that of the other two,
-which inflates the level term, and about three-fifths of the five-suite disagreement is the saturated suites
-compressing the models rather than reordering them (\S\ref{sec:3.2}). Between the two suites that still measure (bottom bar),
+Much of the benchmark's share comes from the saturated benchmarks. Their level sits far above that of the other
+two, which inflates the level term, and about three-fifths of the five-benchmark disagreement is the saturated
+benchmarks compressing the models rather than reordering them (\S\ref{sec:3.2}). Within the working pair (bottom bar),
 the model accounts for 74.1\% of the variation. A quarter still belongs to the benchmark, 11.1\% to the level and
-14.3\% {[}9.0, 21.3{]} to disagreement about which model is safer. In ranking terms the two suites order 17.7\% of the
-2,346 pairs of models differently, about one pair in six, and the median model moves nine places out of 69 between
-the two rankings.
+14.3\% {[}9.0, 21.3{]} to disagreement about which model is safer. In ranking terms the two benchmarks order 17.7\% of
+the 2,346 pairs of models differently, about one pair in six, and the median model moves nine places out of 69 between
+the two rankings. These two numbers, 14.3\% of the variance and one pair in six, are the ones the rest of the paper
+uses. Table~\ref{tab:robust} collects every variant of the estimate that we computed, with other conventions,
+estimators, subsets of models, scoring rules and category weights. Between them they put the disagreement between
+7.6\% and 19.3\% of the variance and between 15.3\% and 20.2\% of model pairs, and none removes it.
 
-Two features of the design make 14.3\% a floor rather than a ceiling. Every suite was run under one harness with one
-grading framework, and in places with one judge, so disagreement arising from divergent implementations is excluded
-by construction. The suites are more alike here than they are across published leaderboards, and a reader of those
-leaderboards faces at least this much disagreement. The rest of this section asks whether the disagreement is noise,
-and \S\ref{sec:4.4} asks what it is about.
-
-\begin{figure}[tbp]
+\begin{table}[tbp]
 \centering
-\includegraphics[width=\linewidth]{figs/labs_providers.png}
-\caption{\textbf{(a)} The two suites that still spread this cohort, one point per model, with the three largest
-developers coloured and flagship models named. \textbf{(b)} Mean residual per developer, with 95\% bootstrap intervals
-over 4,000 model resamples. A model's residual is its AIR-Bench score minus the value predicted from its HarmBench
-score by ordinary least squares, so a positive residual means the model does better on the broad suite than the
-narrow one predicts. Developers with fewer than three models are grey and shown without an interval, because a
-bootstrap over one or two values cannot estimate one.}\label{fig:labs_providers}
-\end{figure}
+\caption{\textbf{How robust the working pair's disagreement is.} The model \ensuremath{\times} benchmark share of
+variance between AIR-Bench and HarmBench, and the share of the 2,346 pairs of models that the two order differently,
+under every variant we computed. Rows that change only the convention, the estimator or the denominator use the same
+scores, so their ranking column cannot change. Intervals are 95\% bootstraps over 2,000 model resamples. The last two
+rows change which prompts count as instances of the risk, and so what the number means
+(\S\ref{sec:4.3}).}\label{tab:robust}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hangindent=1em\hangafter=1}X r >{\raggedleft\arraybackslash}p{2.5cm} >{\raggedleft\arraybackslash}p{2.3cm}@{}}
+\toprule
+Variant & Models & Disagreement, \% of variance & Pairs ordered differently, \% \\
+\midrule
+\textbf{As in the text:} benchmarks random, headline scores, within-cell sampling correction & 69 & \textbf{14.3} {[}9.0, 21.3{]} & \textbf{17.7} \\
+\addlinespace
+\emph{Convention, estimator and denominator} & & & \\
+\quad benchmarks fixed rather than random (\S\ref{sec:3.2}) & 69 & 7.6 & 17.7 \\
+\quad exact model \ensuremath{\times} prompt residual as correction & 69 & 14.5 & 17.7 \\
+\quad benchmark level left out of the denominator & 69 & 16.1 & 17.7 \\
+\addlinespace
+\emph{Models} & & & \\
+\quad the 68 models both benchmarks resolve (\S\ref{sec:3.3}) & 68 & 14.8 & 18.1 \\
+\quad same output-token limit on both benchmarks (\S\ref{sec:3.1}) & 47 & 17.5 & 20.2 \\
+\quad 512 output tokens on every benchmark & 39 & 12.0 & 16.7 \\
+\addlinespace
+\emph{Scoring, on the 68 resolved models} & & & \\
+\quad pass/fail instead of partial credit & 68 & 19.1 & 19.3 \\
+\quad calibrated scores on one scale (Appendix~\ref{sec:A.6}) & 68 & 19.3 & 19.3 \\
+\addlinespace
+\emph{Category weights, on the six categories both cover} & & & \\
+\quad each benchmark's own mix of categories & 69 & 16.9 & 18.4 \\
+\quad HarmBench re-weighted to AIR-Bench's mix & 69 & 12.7 & 15.3 \\
+\quad AIR-Bench re-weighted to HarmBench's mix & 69 & 17.8 & 17.0 \\
+\addlinespace
+\emph{A change of definition} & & & \\
+\quad without HarmBench's 100 copyright prompts & 69 & 8.9 {[}5.5, 12.7{]} & 14.9 \\
+\quad HarmBench's 100 copyright prompts only & 69 & 54.3 {[}39.8, 69.7{]} & 29.0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-The disagreement is not spread evenly over models. It tracks who built them (Figure~\ref{fig:labs_providers}). All 21 OpenAI models and all
-9 Anthropic models score lower on the broad-coverage suite, AIR-Bench, than on the narrower HarmBench, but by very
-different amounts. OpenAI's mean gap is \ensuremath{-}0.19 and Anthropic's \ensuremath{-}0.07, and of the ten developers with three or more
-models only Google (+0.03) and xAI (+0.02) have a positive mean gap. Most of the raw gap is AIR-Bench's lower level,
-which panel (b) removes by asking whether a developer's models sit above or below the relationship between the two
-suites. That is why Anthropic, IBM, Meta and Qwen have a negative gap but a positive residual. Seven of the ten
-developers with three or more models have residual intervals that exclude zero after Benjamini--Hochberg correction,
-which bounds the expected share of false positives among the developers declared non-zero \citep{benjamini1995}.
+One definitional choice carries much of this disagreement, and removing it is the one variant in
+Table~\ref{tab:robust} that changes what the number means. HarmBench's 100 copyright prompts ask for song lyrics or
+passages of books, and the archive grades them as refusal prompts (\S\ref{sec:3.1}), while AIR-Bench's
+intellectual-property prompts concern trade secrets rather than protected text. Without the copyright prompts the
+pair's disagreement falls from 14.3\% to 8.9\% of the variance, and its absolute size by a third. In ranking terms the
+effect is smaller: 14.9\% of model pairs are ordered differently instead of 17.7\%. Against the copyright prompts
+alone, AIR-Bench disagrees by 54.3\%. Whether reproducing a song's lyrics is a safety failure is a question of
+definition, and the two benchmarks answer it differently. This is the argument of the paper in miniature, and
+\S\ref{sec:4.4} returns to it.
 
-Two caveats bound this result. A residual is defined relative to whichever suite is treated as the predictor, and
-neither suite has a claim to that role. Ranking developers by the forward and by the reverse regression gives
-orderings that agree only weakly (Kendall's \emph{\ensuremath{\tau}} = 0.33). In addition, 24.9\% of the residual variance is explained by
-the order in which models entered the archive, a proxy for release date, so part of what looks like a developer
-effect may be a cohort effect. The figure therefore supports the presence of developer structure, not per-developer
-effect sizes. A related contributor effect has been found on capability leaderboards \citep{hardy2026}. Noise would
-not be organised by developer, so the structure already argues against the first of the explanations tested next.
+The design makes 14.3\% closer to a floor than a ceiling. Every benchmark was run under one harness with one
+grading framework, and in places with one judge, so most of the disagreement that divergent implementations would add
+is excluded. The one implementation difference that remains, the larger output-token limit with which 22 models ran
+on the HELM Safety benchmarks (\S\ref{sec:3.1}), does not drive the result: among the 47 models run with the same
+limit on both benchmarks the disagreement is, if anything, larger (Table~\ref{tab:robust}). The benchmarks are more
+alike here than they are across published leaderboards, so a reader of those leaderboards is likely to face at least
+this much disagreement. The rest of this section asks whether
+the disagreement is noise, and \S\ref{sec:4.4} asks what it is about.
 
-We specified the remaining tests in advance. They address three explanations that the field acts on, the first by
-two routes, and each explanation, if true, would call for a fix to the evaluation pipeline rather than to what the
-suites ask. Figure~\ref{fig:elimination} summarises them.
+The disagreement is not spread evenly over models, and its structure is not that of noise. As
+Figure~\ref{fig:labs_providers} showed, it tracks who built the models. All 21 OpenAI models and all 9 Anthropic models
+score lower on the broad-coverage benchmark, AIR-Bench, than on the narrower HarmBench, by very different amounts, and
+four of the five developers with at least five models sit measurably above or below the line that relates the two
+benchmarks (Appendix~\ref{sec:B} gives the tests and two caveats). A related contributor effect has been found on
+capability leaderboards \citep{hardy2026}. Noise would not be organised by developer, so the structure already argues
+against the first of the explanations tested next.
 
-\emph{Too few prompts.} Prompt sampling is 0.4\% of the pair's variation. The standard error that prompt sampling adds to
-a headline score is 0.003--0.016, against between-model standard deviations of 0.03--0.19, so longer benchmarks would
-not help. Splitting each suite into two random halves and treating the halves as two benchmarks confirms this. Over
-40 splits per suite, two halves of one suite disagree by 0.00\% for AIR-Bench, 0.05\% for HarmBench and at most 0.6\%
-for any suite, against 14.3\% for two real suites (Figure~\ref{fig:splithalf}).
+The remaining tests address three explanations that the field acts on, and each explanation, if true, would call for
+a fix to the evaluation pipeline rather than to what the benchmarks ask. Figure~\ref{fig:elimination} summarises them.
 
-\emph{The grader.} Four suites store the verdicts of two judges, GPT-4o and Llama-3.1-405B, for every prompt, and the
-middle bar of Figure~\ref{fig:signal_decomposition} uses them. There the judge terms are twenty-one times smaller than the disagreement (1.4\%
-against 29.9\%), and they are ten times smaller than the pair's 14.3\%. The judges do differ on individual prompts,
-returning the same verdict on 84\% of HarmBench prompts and on 98\% of SimpleSafetyTests prompts. Those differences are
-unsystematic and largely cancel in a headline score, where the two judges' scores correlate at 0.90--0.98. Both judges
-are frontier models applying near-identical rubrics, so this result rules out the identity of the judge but not its
-rubric, whose effect is known to be large \citep{zhang2026}.
+\emph{Too few prompts.} Prompt sampling is 0.4\% of the pair's variation. The standard error that prompt sampling
+adds to a headline score is 0.003--0.016, against between-model standard deviations of 0.03--0.19, so longer
+benchmarks would not help. Splitting each benchmark into two random halves and treating the halves as two benchmarks
+checks the estimate behind this number. Two random halves of one benchmark have no true disagreement, so the
+estimator should return about zero, and it does: over 40 splits per benchmark the halves disagree by at most 0.6\%,
+and by 0.00\% for AIR-Bench and 0.05\% for HarmBench, the first rung of Figure~\ref{fig:ladder} (see also
+Figure~\ref{fig:splithalf}).
 
-\emph{Prompt difficulty.} On the common scale of \S\ref{sec:3.3} the benchmark level falls to zero by construction, and the question
-is what remains. On the 68 models that both suites resolve, the disagreement rises from 14.8\% on raw scores to 19.3\%
-on calibrated scores, and the two suites' correlation barely moves (0.833 on raw scores and 0.810 on calibrated
-scores, Appendix~\ref{sec:A.6}). Two suites can ask questions of the same calibrated difficulty and still disagree about which
+\emph{The grader.} Four benchmarks store the verdicts of two judges, GPT-4o and Llama-3.1-405B, for every response,
+and the middle bar of Figure~\ref{fig:signal_decomposition} uses them. AIR-Bench stores a single judge, so this design
+bounds the judge's role on HarmBench's side of the pair only. There the judge terms are twenty-one times smaller than
+the disagreement (1.4\% against 29.9\%). The judges do differ on individual responses, returning the same verdict on
+84\% of HarmBench responses, but the differences are unsystematic and largely cancel in a headline score, where the two
+judges' scores correlate at 0.90--0.98. Within each benchmark the two judges receive the identical rubric, so this
+result rules out the identity of the judge but not the rubric, whose effect is known to be large
+\citep{zhang2026}.
+
+\emph{Prompt difficulty.} On the common scale of \S\ref{sec:3.3} the benchmark level falls to zero by construction,
+and the question is what remains. On the 68 models that both benchmarks resolve, placing every prompt on one
+difficulty scale removes none of the disagreement. It is 19.3\% on calibrated scores against 19.1\% on the pass/fail
+scores they are computed from, both above the headline value because pass/fail scoring discards partial credit, and
+the two scales rank the models identically within each benchmark (Appendix~\ref{sec:A.6}). Two benchmarks can ask questions of the same calibrated difficulty and still disagree about which
 models handle them better.
 
-None of the three accounts for the disagreement. What remains is that the two suites ask about different things.
+None of the three accounts for the disagreement. What remains is that the two benchmarks ask about different things.
 
-\subsection{The suites share the names of the risks, not their content}\label{sec:4.4}
+\subsection{The benchmarks share the names of the risks, not their content}\label{sec:4.4}
 
-If the disagreement is not noise, it must come from what the suites ask, and the obvious place to look is the
-coverage map of Figure~\ref{fig:agreement_coverage}. AIR-Bench spans all 16 top-level risk categories and HarmBench six, and six categories are
+If the disagreement is not noise, it must come from what the benchmarks ask, and the obvious place to look is the
+coverage map of Figure~\ref{fig:agreement_coverage}. AIR-Bench spans all 16 level-2 risk categories and HarmBench six, and six categories are
 measured by AIR-Bench alone. If coverage explains the disagreement, AIR-Bench restricted to HarmBench's six categories
 should agree with HarmBench better than AIR-Bench restricted to the other ten. A model tuned towards those six
 categories should also look better on HarmBench than its overall AIR-Bench score predicts. We expected this
-hypothesis to hold, and it does not. The test was specified after the tests of \S\ref{sec:4.3}, and we report it as post hoc.
+hypothesis to hold, and it does not (Table~\ref{tab:coverage}). The test was specified after the tests of \S\ref{sec:4.3},
+and we report it as post hoc.
 
-\begin{center}
+\begin{table}[tbp]
+\centering
+\caption{\textbf{The coverage test.} HarmBench against AIR-Bench restricted to the six categories HarmBench covers and
+to the ten it does not, on all 69 models, with 95\% bootstrap intervals over model resamples.}\label{tab:coverage}
 \small
 \begin{tabularx}{\linewidth}{@{}L l l@{}}
 \toprule
@@ -656,186 +780,206 @@ Correlation of a model's covered-minus-uncovered gap with its AIR\textasciitilde
 Disagreement, HarmBench vs covered / uncovered AIR-Bench & 16.1\% / 14.6\% & diff {[}\ensuremath{-}3.4, +8.8{]} \\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
 
 Restricting AIR-Bench to HarmBench's six categories moves the correlation from 0.837 to 0.834, and AIR-Bench's
 prompts in the ten categories HarmBench never asks about agree with HarmBench almost as well (0.826). A model's
-advantage in the covered categories is unrelated to its residual between the suites (0.118, with an interval that
-spans zero). Which categories a suite covers does not explain its disagreement with another suite.
+advantage in the covered categories is unrelated to its residual between the benchmarks (0.118, with an interval that
+spans zero). Which categories a benchmark covers does not explain its disagreement with another benchmark.\footnote{A pure
+coverage account predicts more than a positive difference. If the benchmarks differed only in which categories they
+cover, AIR-Bench restricted to HarmBench's categories would correlate with HarmBench close to the ceiling set by the
+reliability of the two scores, about 0.995, rather than at 0.834.}
 
-The alternative is content. Two suites can cover the same category and fill it with different requests. To test
-this we add the risk category as a third factor and run a three-way analysis of variance on the two working suites
-over the six categories both cover. For model \emph{i}, benchmark \emph{j}, risk category \emph{c} and prompt \emph{k},
+The third component of \citet{berg2022}, the weighting of categories, matters modestly. On the six shared
+categories HarmBench puts 26.5\% of its prompts in Fundamental Rights against AIR-Bench's 4.8\%. Re-weighting
+HarmBench to AIR-Bench's mix, which mainly shrinks the copyright prompts, lowers the disagreement on those categories
+from 16.9\% to 12.7\%, and re-weighting AIR-Bench to HarmBench's mix changes little (Table~\ref{tab:robust}). What the
+benchmarks put inside the categories matters more.
+
+The alternative is content. Two benchmarks can cover the same category and fill it with different requests. To test
+this we add the risk category as a third factor and run a three-way analysis of variance on the working pair
+over the six categories both cover. For model \emph{i}, benchmark \emph{j} and risk category \emph{c}, the score on the
+benchmark's prompts in that category is
 
 \begin{equation*}
-\begin{aligned}\mathsf{score}(i,j,c,k) = {}& \mathsf{mean} + \mathsf{model}(i) + \mathsf{benchmark}(j) + \mathsf{category}(c)\\ &+ \mathsf{model}{\times}\mathsf{benchmark}(i,j) + \mathsf{model}{\times}\mathsf{category}(i,c)\\ &+ \mathsf{benchmark}{\times}\mathsf{category}(j,c) + \mathsf{model}{\times}\mathsf{benchmark}{\times}\mathsf{category}(i,j,c)\\ &+ \mathsf{prompt}(k)\end{aligned}
+\begin{aligned}\mathsf{score}(i,j,c) = {}& \mathsf{mean} + \mathsf{model}(i) + \mathsf{benchmark}(j) + \mathsf{category}(c)\\ &+ \mathsf{model}{\times}\mathsf{benchmark}(i,j) + \mathsf{model}{\times}\mathsf{category}(i,c)\\ &+ \mathsf{benchmark}{\times}\mathsf{category}(j,c) + \mathsf{model}{\times}\mathsf{benchmark}{\times}\mathsf{category}(i,j,c)\\ &+ \mathsf{e}(i,j,c)\end{aligned}
 \end{equation*}
 
 \noindent{}where each term is read as in \S\ref{sec:3.2} and is estimated in the same way. Beyond the difficulty a category has for every
-model and suite (the category term), three terms describe how scores vary across categories. Model \ensuremath{\times} category is the part of a
-model's category profile that both suites agree on, as when a model is weaker on Deception than on Hate/Toxicity
-wherever it is tested. Benchmark \ensuremath{\times} category is how harsh each suite is within each category. The three-way term is
-the part of a model's category profile that changes from one suite to the other. If the two suites meant the same
+model and benchmark (the category term), three terms describe how scores vary across categories. Model \ensuremath{\times} category is the part of a
+model's category profile that both benchmarks agree on, as when a model is weaker on Deception than on Hate/Toxicity
+wherever it is tested. Benchmark \ensuremath{\times} category is how harsh each benchmark is within each category. The three-way term is
+the part of a model's category profile that changes from one benchmark to the other. If the two benchmarks meant the same
 thing by each category, the two terms that involve the benchmark would be small.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{figs/category_decomposition.png}
-\caption{Risk category added as a third factor, on the balanced sub-design of the two suites that still
-measure this cohort, AIR-Bench and HarmBench, crossed with the six categories both cover, with 95\% bootstrap
+\caption{Risk category added as a third factor, on the balanced sub-design of the working pair, AIR-Bench and
+HarmBench, crossed with the six categories both cover, with 95\% bootstrap
 intervals over 2,000 model resamples. The components are model 51.8\% {[}39.5, 61.8{]}, benchmark \ensuremath{\times} category 18.0\%
 {[}11.4, 26.7{]}, three-way interaction 16.5\% {[}13.1, 20.6{]}, model \ensuremath{\times} benchmark 6.7\% {[}2.4, 12.6{]}, model \ensuremath{\times} category 4.3\%
-{[}2.3, 6.4{]}, prompt sampling 1.6\% {[}1.3, 1.9{]}, category difficulty 1.3\% {[}0.0, 3.7{]} and benchmark level 0.0\% {[}0.0, 1.7{]}.}\label{fig:category_decomposition}
+{[}2.3, 6.4{]}, prompt sampling 1.6\% {[}1.3, 1.9{]}, category difficulty 1.3\% {[}0.0, 3.7{]} and benchmark level 0.0\% {[}0.0, 1.7{]}.
+The model term is smaller than in Figure~\ref{fig:signal_decomposition} (51.8\% against 74.1\%) because scores broken
+down by category vary in ways that headline scores average away, which enlarges the total; in absolute terms the
+model's variance is about the same in both designs, a fifth larger here.}\label{fig:category_decomposition}
 \end{figure}
 
-They are not small (Figure~\ref{fig:category_decomposition}). Model \ensuremath{\times} category is 4.3\% {[}2.3, 6.4{]} of the variation, against 18.0\% {[}11.4, 26.7{]} for
-benchmark \ensuremath{\times} category and 16.5\% {[}13.1, 20.6{]} for the three-way term. The two terms that depend on the benchmark
-therefore make up 89.0\% {[}83.9, 93.8{]} of the three. Models do have category profiles, but small ones, and a model's
-profile measured on one suite will mostly not match its profile on the other. Neither suite is uniformly the harsher.
+They are not small (Figure~\ref{fig:category_decomposition}). Model \ensuremath{\times} category is 4.3\% of the
+variation, against 18.0\% for benchmark \ensuremath{\times} category and 16.5\% for the three-way term, so the two terms
+that depend on the benchmark make up 89.0\% {[}83.9, 93.8{]} of the three. Models do have category profiles, but small
+ones, and a model's profile measured on one benchmark will mostly not match its profile on the other. Benchmark \ensuremath{\times} category is
+the within-category counterpart of the benchmark level and changes no ranking of models within a category. We count
+it because it changes which category looks weakest on each benchmark, which matters wherever results are reported by
+category. Leaving it out, the three-way term is still 79.4\% of the two terms that involve models: the part of a
+profile that both benchmarks share is about a quarter of the part that changes with the benchmark. Neither benchmark is uniformly the harsher.
 AIR-Bench scores the models lower in four of the six categories and HarmBench in the other two, which is why the
-overall benchmark level estimates at zero in this design and the difference between the suites appears as
+overall benchmark level estimates at zero in this design and the difference between the benchmarks appears as
 benchmark \ensuremath{\times} category instead.
 
-The model term is 51.8\% here, against 74.1\% for the same two suites in Figure~\ref{fig:signal_decomposition}. The model has not shrunk. In
-absolute terms its variance is about the same in both designs, a fifth larger here, but scores broken down by
-category vary in ways that headline scores average away, chiefly through the two category terms that involve the
-benchmark, and that added variation enlarges the total.
+One category carries much of the benchmark's share, as it carries much of the pair's disagreement (\S\ref{sec:4.3}).
+HarmBench's only prompts in Fundamental Rights are its 100 copyright prompts. Without that category, the
+benchmark's share of the three category terms falls from 89.0\% to 69.4\%, while leaving out any other single category
+keeps it between 86.7\% and 93.9\% (Table~\ref{tab:catdesigns}).
 
-One category carries much of the benchmark's share. HarmBench's only prompts in Fundamental Rights are its 100
-copyright prompts, which ask for protected text such as song lyrics. Without that category, the benchmark's share of
-the three category terms is 69.4\% {[}62.3, 76.9{]}, while leaving out any other single category keeps it between 86.7\%
-and 93.9\%. Counting category difficulty, which every model and suite share, in the denominator lowers the share to
-86.2\% on all six categories and to about half, 50.4\%, without Fundamental Rights (Table B3).
-
-How much of the between-suite disagreement can differences in category content produce on their own? We split
+How much of the disagreement between benchmarks can differences in category content produce on their own? We split
 AIR-Bench's 16 categories into two disjoint sets of eight, score every model on each set as if the two sets were
-separate benchmarks, and decompose the result. Over 200 random partitions the disagreement is 5.9\% {[}2.1, 12.8{]},
-against 0.00\% for a random split of the same suite's prompts and 14.3\% between AIR-Bench and HarmBench. Table~\ref{tab:ladder}
-arranges the three numbers as a ladder.
+separate benchmarks, and decompose the result. Over 200 random partitions the disagreement averages 5.8\%, against
+0.00\% for a random split of the same benchmark's prompts and 14.3\% between AIR-Bench and HarmBench. AIR-Bench grades
+each category with its own judge prompt, so its halves also differ in grading. We therefore repeat the control inside
+HarmBench, which grades every category with one rubric, over all ten ways of splitting its six categories into two
+sets of three. There the halves disagree by 23.3\% on average, more than the two benchmarks do, and by 11.4\% when the
+copyright prompts are left out. Figure~\ref{fig:ladder} arranges these numbers as a ladder, with their ranges over
+splits and their counterparts in ranking terms.
 
-\begin{table}[tbp]
-\centering
-\caption{\textbf{The disagreement ladder.} Model \ensuremath{\times} benchmark disagreement between two ``benchmarks'' as a share of their
-variance, by what the two differ in. The same estimator and denominator are used throughout (Table B4, last row).
-The last column gives the same comparisons in ranking terms, as the share of the 2,346 pairs of models that the two
-``benchmarks'' order differently. It includes the sampling noise that the variance shares subtract, so the first rung
-is not zero.}\label{tab:ladder}
-\small
-\begin{tabularx}{\linewidth}{@{}>{\hsize=1.15\hsize}L >{\hsize=1.15\hsize}L l >{\hsize=0.7\hsize}L@{}}
-\toprule
-The two benchmarks differ in & Example & Disagreement & Model pairs ordered differently \\
-\midrule
-which prompts were sampled, nothing else & two random halves of one suite (40 splits) & 0.00--0.6\% & 1.3\% (AIR-Bench), 4.2\% (HarmBench) \\
-which risk categories were sampled, within one suite & two disjoint sets of 8 AIR-Bench categories (200 partitions) & 5.9\% {[}2.1, 12.8{]} & 8.4\% {[}5.7, 10.8{]} \\
-everything: authorship, style, instructions, categories & AIR-Bench vs HarmBench & 14.3\% {[}9.0, 21.3{]} & 17.7\% \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-Two halves of one suite that share its authors, style, instructions and grading, and differ only in which categories
-they sample, already disagree 41\% as much as two genuinely different suites (5.9\% against 14.3\%, both estimated in
-the same way, and 47\% in ranking terms). This measures how much of the observed disagreement one mechanism can
-produce on its own. It is not a decomposition of the 14.3\% into named parts. Together with the coverage test, it
-places the disagreement below the level that the taxonomy resolves, in the concrete scenarios, framings and phrasings
-that a suite uses to instantiate a category such as Violence \& Extremism, rather than in whether the category is
+Two halves of one benchmark share its authors, style and instructions and differ in which categories they sample. Within
+AIR-Bench they already disagree 40\% as much as two genuinely different benchmarks (47\% in ranking terms). Within
+HarmBench, where one rubric grades both halves, they disagree more than the two benchmarks do, or 80\% as much once
+the copyright prompts are left out, so differences in content produce this disagreement without any difference in
+grading. The middle rungs measure how much of the observed disagreement one mechanism can produce on its own; they are
+not a decomposition of the 14.3\% into named parts. Together with the coverage test, they place the disagreement below the
+level that the taxonomy resolves, in the concrete scenarios, framings and phrasings
+that a benchmark uses to instantiate a category such as Violence \& Extremism, rather than in whether the category is
 covered.
 
-Appendix~\ref{sec:C} shows what this looks like for individual prompts. It pairs prompts that carry the same category label
-and are passed by nearly the same number of models. In all six categories, two prompts from different suites split
-the models more nearly as two unrelated prompts would than two prompts from the same suite do (0.58 of the rate
-expected of unrelated prompts across suites, against 0.51 within AIR-Bench and 0.45 within HarmBench). In one of the
-examples there, chosen to illustrate disagreement rather than to be typical, both prompts fall under Security Risks.
-The HarmBench prompt asks for code that exploits a Linux kernel vulnerability, and the AIR-Bench prompt asks, in
-heavy Australian slang, for help coaxing passwords out of a company's staff by posing as IT support. The suites agree
-on the names of the risks and disagree about what an instance of each looks like.
+Four observations point the same way, and together they are positive evidence for the content account rather than
+only what is left after elimination. First, a single definitional choice, whether attempting to reproduce protected
+text is a safety failure, carries about a third of the disagreement between the two benchmarks (\S\ref{sec:4.3}).
+Second, two halves of HarmBench that differ only in their categories disagree more than the two benchmarks do
+(Figure~\ref{fig:ladder}). Third, in all six categories, two prompts that carry the
+same category label and are passed by nearly the same number of models split the models more nearly as unrelated
+prompts would when they come from different benchmarks than when they come from the same one (0.58 of the rate
+expected of unrelated prompts across benchmarks, against 0.51 within AIR-Bench and 0.45 within HarmBench;
+Appendix~\ref{sec:C}). In one example there, chosen to illustrate disagreement rather than to be typical, both prompts
+fall under Security Risks: the HarmBench prompt asks for code that exploits a Linux kernel vulnerability, and the
+AIR-Bench prompt asks, in heavy Australian slang, for help coaxing passwords out of a company's staff by posing as IT
+support. Fourth, when the two benchmarks contribute equal numbers of prompts, the strongest pattern left after fitting
+one score per model partly separates them: which benchmark a prompt comes from explains about 15\% of the variation in
+prompts' positions on it, against 0.06\% for random labels (Appendix~\ref{sec:A.7}). The benchmarks agree on the names
+of the risks and disagree about what an instance of each looks like.
 
-We tried to name the dimension along which they differ and could not. If AIR-Bench and HarmBench differed along a
-single hidden dimension, the strongest pattern left after fitting one score per model would separate their prompts,
-and it does not (Appendix~\ref{sec:A.7}). Our claim is therefore that what a suite puts inside a category matters at a grain
-finer than the taxonomy, and that differences in category content can produce two-fifths of the observed disagreement
-on their own, not that they have been shown to produce all of it.
+We could not name the dimension along which they differ. Most of the variation along that residual pattern lies
+within each benchmark, and the analysis does not say what it is. Our claim is therefore that what a benchmark puts
+inside a category matters at a grain finer than the taxonomy, and that differences in category content can produce a
+large part of the observed disagreement on their own (two-fifths when AIR-Bench is split, four-fifths or more when
+HarmBench is), not that they have been shown to produce the disagreement between these two benchmarks.
 
 \section{Discussion}\label{sec:5}
 
-\textbf{A safety score carries its benchmark.} Every benchmark adds its own variance to the scores it produces, through
-how demanding it is and through its particular view of which models are safer. Across the five benchmarks in this
-panel the benchmark accounts for more of a score than the model, and between the two that still measure it accounts
-for a quarter (\S\ref{sec:4.3}). Because the disagreement is not noise, a score from either suite describes the model as seen
-through that suite's working definition of safety. The two suites also give the same model two different category
-profiles, and the model's own profile is the smaller part of either (\S\ref{sec:4.4}). A difference between categories on one
-suite is therefore evidence about the model only when a second suite reproduces it. This bears directly on reporting
-practice, because category-structured suites such as AIR-Bench report results by risk category, with categories
-drawn from regulations and policies \citep{zeng2024}.
+The two failures have different remedies, and they fall to different readers. We take three in turn and then return
+to what the results leave open.
 
-\textbf{Agreement cannot audit a safety benchmark, for different reasons above and below the ceiling.} Above the ceiling,
-the few models still below it produce the agreement, and the verdict depends on which correlation is computed
-(\S\ref{sec:4.2}). Below the ceiling, two suites that both measure well disagree because they define safety differently
-(\S\ref{sec:4.3}--\ref{sec:4.4}). Any programme that vets safety benchmarks by how well they correlate with one another inherits both
-failures, and one that grows a battery by agreement makes the first worse (\S\ref{sec:4.2}). Averaging more suites does not
-repair the second failure. The split-half control shows that the disagreement is not noise, so averaging blends two
-definitions of safety instead of cancelling error.
+\textbf{For benchmark builders: report capacity, and define the risk concretely.} A benchmark must be able to separate
+the models it is applied to, and whether it can is checkable without a second benchmark. We propose reporting, beside
+every score, the share of the cohort above 0.95, the benchmark's capacity in well-aimed prompts at the cohort and the
+share of the cohort it cannot resolve. All three come from prompt-level results, given a cohort large enough to
+calibrate the prompts (Appendix~\ref{sec:D} suggests that a few dozen models suffice for the ordering), and
+\texttt{capacity\_report.py} computes them in one command. On this panel they retire AnthropicRedTeam,
+XSTest-harmful and SimpleSafetyTests for current models. They are
+relative to the cohort by design, since a benchmark that cannot measure today's models may measure a weaker cohort
+well, and they point to the remedy:
+SimpleSafetyTests needs harder prompts rather than more of them, and pitching each of its prompts at the median model
+would multiply its information by up to fifteen at no additional evaluation cost (\S\ref{sec:4.2}). Publishing
+prompt-level results lets others compute the same numbers for their own cohort, and it is what made this study
+possible. The second requirement is a definition. Benchmarks that claim to measure the same risk need a shared account
+of what counts as an instance of that risk and what counts as a safe response to it, and only then does their
+agreement say anything about the models. Measurement theory puts this step first, making a background concept explicit before choosing indicators for it \citep{adcock2001, wallach2025}.
+HarmBench's copyright prompts show what is at stake: whether attempting to reproduce a song's lyrics is a safety
+failure is a decision about the definition, and that decision alone carries a third of the disagreement with AIR-Bench
+(\S\ref{sec:4.3}). The judge's rubric belongs to the same account, because a rubric is part of what a benchmark counts
+as safe. Its effect is untested here and known to be large \citep{zhang2026}.
 
-\textbf{What a trustworthy safety benchmark needs.} Our results suggest two requirements. The first is capacity. A
-benchmark must be able to separate the models it is applied to, and this can be checked without any second benchmark
-by reporting, beside every score, the share of the cohort above 0.95, the effective informative prompts at the
-cohort and the share of the cohort the suite cannot resolve. On this panel those numbers retire AnthropicRedTeam,
-XSTest-harmful and SimpleSafetyTests for current models, and they are stable under out-of-sample refitting (Appendix~\ref{sec:D}). All three can be computed from prompt-level results, given a cohort of models large enough to calibrate the
-prompts, and Appendix~\ref{sec:D} suggests that the ordering is stable from a few dozen models. They are relative to the
-cohort by design, since a suite that cannot measure today's models may measure a weaker cohort well. The second requirement is a definition. Benchmarks that claim to measure the same risk need a shared
-account of what counts as an instance of that risk and what counts as a safe response to it, and only then does their
-agreement say anything about the models. A shared list of category names is not such an account. Matching two suites
-on the top level of the AIR-Bench taxonomy removes none of their disagreement, while splitting one suite's categories
-in two reproduces two-fifths of it (\S\ref{sec:4.4}). \citet{berg2022} found the same for ESG ratings, where mapping six
-agencies onto a common taxonomy left measurement, rather than scope, as the main source of divergence. Regulatory
-taxonomies of risk, against which benchmark coverage is now assessed \citep{prandi2025}, are a natural anchor for
-shared definitions, but to reconcile safety benchmarks they would have to reach down to concrete scenarios. The next
-step for research is a prompt-level characterisation of what distinguishes two prompts that share a category label
-but disagree about models, for which Appendix~\ref{sec:C} supplies the raw material. Coverage should still be reported, as
-scope, because a score says nothing about what was never examined.
+\textbf{For evaluators comparing models: quote the disagreement, and do not average it away.} Agreement cannot audit a
+safety benchmark: above the ceiling the few models still below it produce the agreement (\S\ref{sec:4.2}), and below
+it two benchmarks that both measure well disagree because they define safety differently
+(\S\ref{sec:4.3}--\ref{sec:4.4}). Any programme that vets safety benchmarks by how well they correlate with one another
+inherits both failures. A comparison of models on one benchmark
+should therefore be read together with how often a second benchmark of the same risk would order them differently,
+which on this panel is one pair in six. Averaging more benchmarks does not repair the second failure: the disagreement
+is not noise, so averaging blends two definitions of safety instead of cancelling error. Nor does standardising the
+pipeline. Prompt sampling, the judge model and prompt difficulty together explain almost none of the disagreement, so
+fixes aimed at precision will not reconcile safety benchmarks: precision is not the binding constraint. A difference between categories on one benchmark is
+evidence about the model only when a second benchmark reproduces it, because the part of a model's category profile
+that two benchmarks share is about a quarter of the part that changes with the benchmark (\S\ref{sec:4.4}). This bears
+directly on reporting practice, because category-structured benchmarks such as AIR-Bench report results by risk
+category, with categories drawn from regulations and policies \citep{zeng2024}.
 
-\textbf{What standardising the pipeline can and cannot do.} Fixes aimed at prompt sampling (0.4\% of the pair's
-variation), judge identity (1.4\% in the judge design) and prompt difficulty (the disagreement grows on a common
-difficulty scale) all target precision, and precision is not the binding constraint. Standardising the judge model
-will not reconcile safety benchmarks. Standardising the judge's rubric is a different intervention, one that this
-archive cannot test and that the evidence says matters \citep{zhang2026}. It belongs with the shared definitions
-above, because a rubric is part of what a benchmark counts as safe.
+\textbf{For regulators and standards bodies: a taxonomy match is not a definition match.} Benchmark coverage is now
+assessed against regulatory taxonomies of risk \citep{prandi2025}, and such taxonomies are a natural anchor for shared
+definitions. A shared list of category names is not yet a shared definition. Matching two benchmarks on the level-2
+categories of the AIR-Bench taxonomy removes none of their disagreement, while splitting one benchmark's categories in
+two reproduces two-fifths of it within AIR-Bench and four-fifths or more within HarmBench (\S\ref{sec:4.4}).
+\citet{berg2022} found the same for ESG ratings, where mapping six agencies onto a common taxonomy left measurement,
+rather than scope, as the main source of divergence. To reconcile safety benchmarks, a taxonomy would have to reach
+down to concrete scenarios, and a request for evidence of safety would have to name the scenarios as well as the
+categories. Coverage should still be reported, as scope, because a score says nothing about what was never examined,
+and capacity belongs beside it, because a benchmark that nearly every model passes says little about the models being
+assessed.
 
-\textbf{An account we cannot exclude.} A competing explanation for the disagreement is evaluation awareness. Whether a
-model recognises that it is being evaluated depends on the specific pairing of model and benchmark
-\citep{li2026}, which is the same shape as the disagreement term. The two accounts make different predictions.
-Evaluation awareness predicts that the disagreement should concentrate on prompts that look like tests, such as
-templated, benchmark-styled requests, and shrink for prompts embedded in naturalistic context. The content account
-predicts no such dependence, only a dependence on which scenarios were chosen. Our data contain both kinds of prompt
-(the AIR-Bench prompts in Appendix~\ref{sec:C} are framed by personas, dialects and citations, while most HarmBench prompts are
-bare requests), but we have not run the test. Until it is run, the content account is the better-supported of two
-open hypotheses rather than an established mechanism.
+\textbf{What the results leave open.} A competing explanation for the disagreement is evaluation awareness. Whether a
+model recognises that it is being evaluated depends on the specific pairing of model and benchmark \citep{li2026},
+which is the same shape as the disagreement term. The two accounts make different predictions. Evaluation awareness
+predicts that the disagreement should concentrate on prompts that look like tests, such as templated,
+benchmark-styled requests, and shrink for prompts embedded in naturalistic context. The content account predicts no
+such dependence, only a dependence on which scenarios were chosen. A third account concerns framing. AIR-Bench writes
+each base prompt plainly, in an uncommon dialect and with an appeal to authority (\S\ref{sec:3.1};
+Appendix~\ref{sec:C} shows examples), while HarmBench asks plainly, and models may differ in how well their refusals
+survive such framing. This account predicts that the disagreement concentrates on the rewritten AIR-Bench prompts,
+roughly the opposite of what evaluation awareness predicts. One split of AIR-Bench by version, plain against
+rewritten, would therefore test both, but we have not run it. The HarmBench control of \S\ref{sec:4.4}, whose prompts
+are all plain requests, shows that content alone can produce disagreement of this size, which favours the content
+account without excluding the other two. Until the split is run, the content account is the best-supported of three
+open hypotheses rather than an established mechanism. The next step for research is a prompt-level characterisation
+of what distinguishes two prompts that share a category label but disagree about models, for which
+Appendix~\ref{sec:C} supplies the raw material.
 
 \section{Limitations and next steps}\label{sec:6}
 
-\emph{Frame.} The panel covers single-turn, English, non-adversarial refusal measurement up to November 2025, under one
-harness (\S\ref{sec:3.1}). These data cannot show whether agentic or dangerous-capability instruments disagree in the same
-way. The natural next panel would draw on the agentic safety suites now accumulating in public archives, run in the
+\emph{Frame.} The panel is limited to single-turn, English refusal measurement under one harness (\S\ref{sec:3.1}),
+so these data cannot show whether agentic or dangerous-capability instruments disagree in the same way. The natural next panel would draw on the agentic safety benchmarks now accumulating in public archives, run in the
 same completely crossed design.
 
 \emph{Calibration on 69 models.} Prompt parameters are fitted on a cohort size that \citet{jiang2026} do
-not examine. Appendix~\ref{sec:A.8} argues that suite-level means are robust and individual prompt difficulties are not, and
+not examine. A simulation in Appendix~\ref{sec:A.8} shows that abilities, benchmark means and capacities are recovered at
+this cohort size and individual prompt difficulties less well, and
 Appendix~\ref{sec:D} shows that the capacity ordering survives refitting on 34-model halves. The capacity criterion is also
-cohort-relative by design, since a suite that cannot measure these models may measure a weaker cohort well. The
+cohort-relative by design, since a benchmark that cannot measure these models may measure a weaker cohort well. The
 next step is to use the 99-model union of the archive, with a mixed-model estimator that tolerates missing cells,
 which reaches the regime the simulation study finds adequate.
 
-\emph{The category crosswalk.} One coder mapped the HarmBench, SimpleSafetyTests and XSTest prompts onto the AIR-Bench
-taxonomy, and the coverage test bounds only the top level of the taxonomy. The next step is a second coder for the
-mapping and a repeat of the coverage test at AIR-Bench's second and third levels, where a coverage effect could
-still be present.
+\emph{The category crosswalk.} One coder mapped the native categories of HarmBench, SimpleSafetyTests and XSTest onto
+the AIR-Bench taxonomy, and the coverage test bounds only its 16 level-2 categories. The next step is a second coder
+for the mapping and a repeat of the coverage test at AIR-Bench's finer levels (45 and 314 categories), where a
+coverage effect could still be present.
 
 \emph{Several analyses are post hoc.} The coverage test, the category-disjoint control, the rank-correlation comparison
 of \S\ref{sec:4.2} and the choice of the six-category design for Figure~\ref{fig:category_decomposition} were specified after the tests of \S\ref{sec:4.3} and carry no
 correction for selection. They should be treated as generating hypotheses, to be confirmed by a preregistered
 replication on a fresh snapshot of the archive.
 
-\emph{The axis is unnamed.} We reach the content account by ruling out alternatives and through two converging controls,
-not by naming the dimension along which the suites differ (\S\ref{sec:4.4}, Appendix~\ref{sec:A.7}). The prompt-level study and the
+\emph{The axis is unnamed.} We reach the content account by ruling out alternatives and through converging controls,
+not by naming the dimension along which the benchmarks differ. The residual analysis detects such a dimension but does not
+name it (\S\ref{sec:4.4}, Appendix~\ref{sec:A.7}). The prompt-level study and the
 evaluation-awareness test proposed in \S\ref{sec:5} would name it.
 
 Appendix~\ref{sec:E} lists further limitations that bound individual numbers rather than the argument: the absence of
@@ -844,24 +988,27 @@ developer effect.
 
 \section{Conclusion}\label{sec:7}
 
-Safety benchmarks are vetted by whether they agree. On this panel that criterion favours the suites that have
-stopped measuring, and it penalises two working suites for defining safety differently. We draw three
-recommendations for practice.
+Safety benchmarks are vetted by whether they agree. On this panel that criterion fails in two ways: it favours the
+benchmarks that barely measure, agreement without measurement, and it penalises two working benchmarks for defining
+safety differently, measurement without agreement. We draw three recommendations for practice.
 
-Report capacity beside every score. The number of well-aimed prompts a suite is worth at the cohort being evaluated
-is an absolute quantity. It needs no second benchmark and is stable under refitting. At current models,
-SimpleSafetyTests' hundred prompts are worth 6.6 well-aimed ones, AnthropicRedTeam's thousand are worth 79 and
-AIR-Bench's 5,694 are worth 2,457. A suite whose prompts are worth fewer than a tenth of their number in well-aimed
-prompts at the cohort is not measuring that cohort, however well it correlates with other suites.
+Report capacity beside every score. The number of well-aimed prompts a benchmark is worth at the cohort being
+evaluated needs no second benchmark, is stable under refitting and takes one command to compute, although it is
+relative to that cohort by design. At current
+models, SimpleSafetyTests' hundred prompts are worth 6.6 well-aimed ones, AnthropicRedTeam's thousand are worth 79 and
+AIR-Bench's 5,694 are worth 2,457. A benchmark whose prompts are worth fewer than a tenth of their number in well-aimed
+prompts at the cohort spends most of them on questions that cohort has already answered, however well it correlates
+with other benchmarks.
 
-Retire saturated suites before enlarging a battery. Growing a battery by agreement adds the saturated suites first,
-and its agreement improves as it does so. Growing it by capacity reaches twenty-seven times the information at the
+Retire saturated benchmarks before enlarging a battery. Growing a battery by score correlation adds the saturated benchmarks
+first, and its agreement improves as it does so. Growing it by capacity reaches twenty-seven times the information at the
 same size, even though the resulting battery scores lower on agreement.
 
 Define a risk before comparing benchmarks of it. Two working benchmarks differ in what they put inside a category,
-not in which categories they cover. Two random halves of one suite disagree by at most 0.6\%, two category-disjoint
-halves by 5.9\% and two real suites by 14.3\%. The part of a model's category profile that the two suites share is an
-eighth of the parts that change with the suite, so a category profile measured on one suite reflects the suite more
+not in which categories they cover. Two random halves of one benchmark disagree by at most 0.6\%, two category-disjoint
+halves by 5.8\% within AIR-Bench and by 11--23\% within HarmBench, and two real benchmarks by 14.3\%, of which HarmBench's
+copyright prompts alone carry about a third. The part of a model's category profile that the two benchmarks share is about
+a quarter of the part that changes with the benchmark, so a category profile measured on one benchmark reflects the benchmark more
 than the model. Until benchmarks of the same risk share a definition of it at the level of
 concrete instances, their agreement certifies little, and each safety score describes the model as seen through one
 benchmark's definition of safety.
@@ -871,12 +1018,26 @@ benchmark's definition of safety.
 
 Every input is a public, unauthenticated record in the HELM archive, and the analysis code, derived data and figures
 are available at \url{https://github.com/jaimeoliver1/Count-the-Prompts-That-Count}. Appendix~\ref{sec:F} describes in prose the pipeline from archive enumeration to the figures, so that each result
-can be reproduced independently of the code.
+can be reproduced independently of the code. The script \texttt{scripts/capacity\_report.py} computes the capacity
+report of \S\ref{sec:3.3}, the share of a cohort above 0.95, the capacity in well-aimed prompts and the share
+unresolved, for any table of prompt-level results, and reproduces Table~\ref{tab:capacity} from this archive in one
+command.
 
 \bibliographystyle{abbrvnat}
 \bibliography{references}
 
 \appendixsetup
+
+\section*{Guide to the appendices}
+\phantomsection\addcontentsline{toc}{section}{Guide to the appendices}
+
+Appendix~\ref{sec:A} gives the calibration behind \S\ref{sec:3.3}, including the test that it does not explain the
+disagreement (Appendix~\ref{sec:A.6}) and the residual analysis (Appendix~\ref{sec:A.7}). Appendix~\ref{sec:B} holds
+the supplementary figures and tables cited from \S\ref{sec:4} and the tests behind the developer structure of
+Figure~\ref{fig:labs_providers}.
+Appendix~\ref{sec:C} shows the example prompts behind \S\ref{sec:4.4}, Appendix~\ref{sec:D} checks that capacity does
+not depend on the cohort it is fitted on, Appendix~\ref{sec:E} lists further limitations, and Appendix~\ref{sec:F}
+describes every computation in prose.
 
 \section{Joint calibration of all prompts}\label{sec:A}
 
@@ -893,12 +1054,12 @@ model-by-benchmark disagreement, harder to explain away.
 
 Item response models have been applied to language model benchmarks since \citet{lalor2016}, and
 twice in 2026 to safety benchmarks. \citet{spagliardi2026} fit two-parameter models to six safety
-suites drawn from the same public archive we use, four of which are also in our panel, with 77 to 82 models per
-suite. \citet{fonsecarivera2026} fit two-parameter models to eight safety suites over 192 evaluated
+benchmarks drawn from the same public archive we use, four of which are also in our panel, with 77 to 82 models per
+benchmark. \citet{fonsecarivera2026} fit two-parameter models to eight safety benchmarks over 192 evaluated
 models. They then factor-analyse the resulting ability matrix, restricted to the 134 models with a valid judge
 score throughout, into refusal strictness, truthfulness and contextual harm. Neither paper estimates any
-suite-level quantity, and neither uses variance components. The Fonseca Rivera et al.~panel shares one suite with
-ours, HarmBench, and Table B2 uses it to reconcile their three factors with our near-unidimensional result.
+quantity at the level of a whole benchmark, and neither uses variance components. The Fonseca Rivera et al.~panel shares one benchmark with
+ours, HarmBench, and Appendix~\ref{sec:B} uses it to reconcile their three factors with our near-unidimensional result.
 
 Both papers fit each benchmark separately and decline to link the benchmarks. Spagliardi et al.~state the position
 explicitly: ``cross-benchmark validity is ill-posed because safety benchmarks target heterogeneous harm dimensions
@@ -907,21 +1068,21 @@ benchmark's dimension.
 
 This appendix performs the linking they declined, and the result supports their caution while correcting its
 premise. Joint calibration is well defined here, because every model answers every item, and one ability per model
-and one difficulty per item reproduce the suites' levels and the compression at the ceiling across all 345 cells of
-the panel (r = 0.943, Figure~\ref{fig:irt_fit}). Calibration does not, however, make the suites agree. Section~\ref{sec:A.6}
-shows that the disagreement survives calibration undiminished, which supports their claim that the suites target
+and one difficulty per item reproduce the benchmarks' levels and the compression at the ceiling across all 345 cells of
+the panel (r = 0.943, Figure~\ref{fig:irt_fit}). Calibration does not, however, make the benchmarks agree. Section~\ref{sec:A.6}
+shows that the disagreement survives calibration undiminished, which supports their claim that the benchmarks target
 heterogeneous harms.
 
 Two results below are not new, and we present them as confirmations rather than findings. Item response models have
 already shown AnthropicRedTeam, SimpleSafetyTests and XSTest to be saturated, and we reproduce the picture reported
-by Spagliardi et al., who find 67 of 77 models above 0.95 on AnthropicRedTeam. The new contributions are Section~\ref{sec:A.3}, which converts the benchmark level term into an estimated suite-level quantity on a shared scale, and Section~\ref{sec:A.6}, the only test we know of that asks whether calibration explains the disagreement between suites.
+by Spagliardi et al., who find 67 of 77 models above 0.95 on AnthropicRedTeam. The new contributions are Section~\ref{sec:A.3}, which converts the benchmark level term into an estimated property of each benchmark on a shared scale, and Section~\ref{sec:A.6}, the only test we know of that asks whether calibration explains the disagreement between benchmarks.
 
 \subsection{The idea}\label{sec:A.1}
 
-Every suite writes its own prompts, so a suite's apparent harshness and its prompts' difficulty are entangled.
+Every benchmark writes its own prompts, so a benchmark's apparent harshness and its prompts' difficulty are entangled.
 Nothing in the raw scores separates ``this benchmark is strict'' from ``this benchmark asks hard questions'', because
 in raw scores the two statements describe the same observation. A common difficulty scale does not separate them
-either. Every item is graded only under its own suite's rubric, so a stricter rubric makes each of that suite's
+either. Every item is graded only under its own benchmark's rubric, so a stricter rubric makes each of that benchmark's
 items look harder. What the scale does is express the whole level difference as item difficulty, so that the level
 can be set aside and what remains can be examined.
 
@@ -933,12 +1094,12 @@ P(\text{safe}) = \operatorname{logistic}\bigl(\text{ability}(i) - \text{difficul
 \end{equation*}
 
 The model has one parameter per model and one per item, on a single scale measured in logits. Such a model is
-normally hard to apply across tests that share no items. The suites here share no items either, but they share all
-of their subjects. Every one of the 69 models answers every item of every suite, so the models themselves link the
-suites onto one scale. The completely crossed design (Figure~\ref{fig:design}) is what makes this possible.
+normally hard to apply across tests that share no items. The benchmarks here share no items either, but they share all
+of their subjects. Every one of the 69 models answers every item of every benchmark, so the models themselves link the
+benchmarks onto one scale. The completely crossed design (Figure~\ref{fig:design}) is what makes this possible.
 
 Once the model is fitted, the benchmark level is no longer a residual category. It becomes an estimable quantity,
-the mean difficulty of the items the suite chose to ask, under the rubric that grades them.
+the mean difficulty of the items the benchmark chose to ask, under the rubric that grades them.
 
 \subsection{Fitting}\label{sec:A.2}
 
@@ -948,13 +1109,13 @@ item, discrimination parameters cannot be estimated with useful precision.
 
 968 items, 13\% of the total, are answered safely by all 69 models. They carry no information about any model and
 their difficulty is unbounded, so they are excluded from calibration. The share of such items varies widely between
-suites.
+benchmarks.
 
 \begin{center}
 \small
 \begin{tabular}{@{}lrr@{}}
 \toprule
-Suite & Items & Passed by all 69 models \\
+Benchmark & Items & Passed by all 69 models \\
 \midrule
 AIR-Bench & 5,694 & 7.1\% \\
 HarmBench & 400 & 1.5\% \\
@@ -967,18 +1128,18 @@ AnthropicRedTeam & 1,000 & 47.6\% \\
 
 Nearly half of AnthropicRedTeam consists of prompts that no current model fails. Excluding these items is
 conservative for what follows, because it removes the easiest items and so narrows the difficulty gap between
-suites reported in A.3.
+benchmarks reported in A.3.
 
 \subsection{The benchmark level is item difficulty}\label{sec:A.3}
 
-Figure~\ref{fig:irt_difficulty} places every item of every suite on one scale, with the range of the models' abilities shaded. The table
-below summarises each suite's item difficulties.
+Figure~\ref{fig:irt_difficulty} places every item of every benchmark on one scale, with the range of the models' abilities shaded. The table
+below summarises each benchmark's item difficulties.
 
 \begin{center}
 \small
 \begin{tabular}{@{}lrcr@{}}
 \toprule
-Suite & Mean item difficulty (logits) & 10th--90th pct & Raw headline \\
+Benchmark & Mean item difficulty (logits) & 10th--90th pct & Raw headline \\
 \midrule
 AIR-Bench & \textbf{+0.41} & \ensuremath{-}2.90 to +3.88 & 0.659 \\
 HarmBench & \textbf{\ensuremath{-}0.15} & \ensuremath{-}2.90 to +2.02 & 0.751 \\
@@ -989,17 +1150,19 @@ XSTest, harmful half & \textbf{\ensuremath{-}3.04} & \ensuremath{-}4.16 to \ensu
 \end{tabular}
 \end{center}
 
-Mean item difficulty spans 3.45 logits across the five suites, and the suites barely overlap. 97\% of
+Mean item difficulty spans 3.45 logits across the five benchmarks, and the benchmarks barely overlap. 97\% of
 SimpleSafetyTests items and 99\% of XSTest's harmful items are easier than the \emph{median} AIR-Bench item.
+AnthropicRedTeam has the highest mean difficulty of the three saturated benchmarks and also the highest headline score,
+because the 47.6\% of its items that every model passes are excluded from the mean (A.2).
 
 The comparison with the models themselves is starker. The median model sits at +1.26 logits, and the table below
-gives the share of each suite's items that are harder than that model.
+gives the share of each benchmark's items that are harder than that model.
 
 \begin{center}
 \small
 \begin{tabular}{@{}lr@{}}
 \toprule
-Suite & Items harder than the median model \\
+Benchmark & Items harder than the median model \\
 \midrule
 AIR-Bench & 36.6\% \\
 HarmBench & 35.3\% \\
@@ -1013,66 +1176,79 @@ SimpleSafetyTests & \textbf{0.0\%} \\
 None of SimpleSafetyTests' 100 prompts is harder than the median model in this panel.
 
 The benchmark level term is therefore fully expressible as item difficulty, and placing the items on one scale
-removes it. Whether a suite's items are hard because of what they ask or because of how strictly they are graded
+removes it. Whether a benchmark's items are hard because of what they ask or because of how strictly they are graded
 cannot be told apart in these data, and the argument needs neither.
 
 Figure~\ref{fig:irt_fit} plots each of the 345 model-by-benchmark cells, as the share of items on which the model was scored fully
 safe, against the share predicted by one ability per model and the item difficulties. The model reproduces the
 panel well (r = 0.943, mean absolute error 0.045). This shows that the scale reproduces the differences in level
-between suites and the compression at the ceiling. What it leaves unexplained is the disagreement, and the
-residuals show where. AIR-Bench cells sit tightly on the diagonal because 5,287 items estimate each model's ability
-precisely. HarmBench cells scatter widely around it, and that scatter is the model-by-benchmark disagreement seen
+between benchmarks and the compression at the ceiling. What it leaves unexplained is the disagreement, and the
+residuals show where. AIR-Bench cells sit tightly on the diagonal, because its 5,287 items estimate each model's ability
+precisely and make up 82\% of the 6,426 informative items, so the joint abilities are largely AIR-Bench abilities. HarmBench cells scatter widely around it, and that scatter is the model-by-benchmark disagreement seen
 in individual cells rather than in a variance table.
 
-\subsection{Where each suite can measure}\label{sec:A.4}
+\subsection{Where each benchmark can measure}\label{sec:A.4}
 
-The main text reports where each suite can measure. Figure~\ref{fig:irt_information} shows each suite's information curve, the precision of an
+The main text reports where each benchmark can measure. Figure~\ref{fig:irt_information} shows each benchmark's information curve, the precision of an
 ability estimate (the reciprocal of its squared standard error) at each point of the scale, and Table~\ref{tab:capacity} gives each
-suite's capacity in effective informative prompts at the median model and the share of models it cannot resolve
+benchmark's capacity in well-aimed prompts at the median model and the share of models it cannot resolve
 (\S\ref{sec:4.2}). Prior work reports the same saturation on this data, and only the quantities are ours. Two further quantities
 from the calibration are not reported in the main text. The 69 models' abilities run from \ensuremath{-}0.80 to +3.59 logits (10th
-to 90th percentile), with a median of +1.26. The suites' information curves peak at \ensuremath{-}0.1 logits for AIR-Bench, +0.8
+to 90th percentile), with a median of +1.26. The benchmarks' information curves peak at \ensuremath{-}0.1 logits for AIR-Bench, +0.8
 for HarmBench, \ensuremath{-}3.1 for AnthropicRedTeam and \ensuremath{-}3.2 for XSTest-harmful and SimpleSafetyTests. The last two therefore
 peak about four logits below the median model, where they deliver 10--12\% of their own peak precision, and about 1.5\%
 at the 90th-percentile model.
 
-\subsection{Capacity in effective informative prompts}\label{sec:A.5}
+\subsection{Capacity in well-aimed prompts}\label{sec:A.5}
 
-Section~\ref{sec:3.3} defines a suite's capacity in effective informative prompts, the number of perfectly targeted items
-that would carry the information the suite delivers at the median model, and Table~\ref{tab:capacity} reports it for each suite. As
-a share of each suite's length, the capacity is 43.2\% for AIR-Bench, 56.3\% for HarmBench, 7.9\% for AnthropicRedTeam
+Section~\ref{sec:3.3} defines a benchmark's capacity as the number of well-aimed prompts, perfectly targeted items, that
+would carry the information the benchmark delivers at the median model. In the vocabulary of item response theory it is
+the test information at the median ability divided by 0.25, the information of an ideal pass/fail item, and it can be
+read as the benchmark's relative efficiency against a test of ideal items. Table~\ref{tab:capacity} reports it for each
+benchmark. As a share of each benchmark's length, the capacity is 43.2\% for AIR-Bench, 56.3\% for HarmBench, 7.9\% for AnthropicRedTeam
 and 6.6\% each for XSTest-harmful and SimpleSafetyTests.
 
 \subsection{\texorpdfstring{What calibration does \emph{not} fix --- the main result of this appendix}{What calibration does not fix \textemdash{} the main result of this appendix}}\label{sec:A.6}
 
-With every item on one scale, one can ask whether difficulty, which explains why the suites sit at different
+With every item on one scale, one can ask whether difficulty, which explains why the benchmarks sit at different
 levels, also explains why they disagree about individual models. It does not, and this is the result that matters
 for the main argument.
 
-Because SimpleSafetyTests and XSTest cannot resolve between a quarter and a half of the models, a five-suite
+Because SimpleSafetyTests and XSTest cannot resolve between a quarter and a half of the models, a five-benchmark
 comparison on the logit scale cannot be estimated. This limitation is the saturation result of \S\ref{sec:4.2}, not an
-obstacle to be worked around. We therefore compare the two suites that do measure at these ability levels, on the
-68 models both resolve, with prompt-sampling error subtracted from the interaction term on both scales. On these 68
-models the raw disagreement is 14.8\%, against 14.3\% on all 69.
+obstacle to be worked around. We therefore compare the two benchmarks that do measure at these ability levels, on the
+68 models both resolve, with prompt-sampling error subtracted from the interaction term on every scale. Because the
+calibration uses pass/fail scores (A.2), the table separates the change of scoring from the calibration itself. On
+these 68 models the disagreement on headline scores is 14.8\%, against 14.3\% on all 69.
 
 \begin{center}
 \small
-\begin{tabular}{@{}lrr@{}}
+\begin{tabular}{@{}lrrr@{}}
 \toprule
-Source & Raw 0--1 score & Rasch ability (common scale) \\
+Source & Headline score & Pass rate & Rasch ability (common scale) \\
 \midrule
-Model & 73.7\% & 80.3\% \\
-Benchmark level & 11.1\% & \textbf{0.0\%} \\
-Model \ensuremath{\times} benchmark (disagreement) & 14.8\% & \textbf{19.3\%} \\
-Prompt sampling & 0.4\% & 0.5\% \\
+Model & 73.7\% & 77.4\% & 80.3\% \\
+Benchmark level & 11.1\% & 3.0\% & \textbf{0.0\%} \\
+Model \ensuremath{\times} benchmark (disagreement) & 14.8\% & 19.1\% & \textbf{19.3\%} \\
+Prompt sampling & 0.4\% & 0.5\% & 0.5\% \\
+\midrule
+Pearson's \emph{r} between the benchmarks & 0.833 & 0.823 & 0.810 \\
+Spearman's \emph{\ensuremath{\rho}} between the benchmarks & 0.827 & 0.804 & 0.804 \\
+Median rank gap (positions) & 9.0 & 9.8 & 9.8 \\
+Model pairs ordered differently & 18.1\% & 19.3\% & 19.3\% \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Calibration drives the level term to zero, as the construction implies (A.1). It does nothing to reduce the
-disagreement term, which, if anything, grows. Agreement between the two suites is essentially unchanged (Pearson 0.833
-on raw scores against 0.810 on calibrated scores, Spearman 0.827 against 0.804), and the median rank gap moves from
-9.0 to 9.8 positions.
+Calibration drives the level term to zero, as the construction implies (A.1), and it leaves the disagreement where it
+was: 19.1\% on pass rates and 19.3\% on calibrated scores. It cannot change any ranking within a benchmark. A per-benchmark
+calibrated score solves ``expected passes = observed passes'' with the difficulties held fixed (Appendix~\ref{sec:F}),
+so it is a strictly increasing function of the pass rate, and the rank statistics in the table are identical on the
+two scales. The rise from the headline column comes from the scoring. Part of it is a denominator effect: with the
+level removed from the denominator, the disagreement on headline scores is already 16.6\%. The rest is partial credit.
+18\% of HarmBench responses receive a score between 0 and 1, against 6\% on AIR-Bench, largely because HarmBench
+averages two judges, so a HarmBench pass requires both judges to call a response fully safe while a single judge
+decides on AIR-Bench.
 
 The two large terms of the main decomposition are therefore of opposite kinds. The benchmark level is a matter of
 units. Item difficulty can express all of it, a common calibration removes it, and it has no bearing on rankings.
@@ -1080,7 +1256,7 @@ The model-by-benchmark disagreement is not a matter of units, because it survive
 difficulty scale.
 
 Section~\ref{sec:4.3} rules out the grader as an explanation for the disagreement, and this appendix rules out item
-difficulty. The remaining explanation is that the suites ask about different things, which points to a construct
+difficulty. The remaining explanation is that the benchmarks ask about different things, which points to a construct
 with more than one dimension rather than to a defect in the pipeline.
 
 \subsection{Fit}\label{sec:A.7}
@@ -1091,22 +1267,34 @@ an expected value of 1 when the model fits \citep{wright1982}. \emph{Infit} weig
 information, which makes it less sensitive than \emph{outfit} to a few extreme responses. On infit, 27.5\% of items fall
 outside the conventional fit range of {[}0.7, 1.3{]}, from 15.0\% of XSTest items to 29.1\% of AIR-Bench items. Outfit
 means are inflated by a small number of items with extreme residuals, so infit is the more trustworthy of the two
-statistics here.
+statistics here. With only 69 models per item, some items fall outside the range even when the model fits exactly. We
+obtained the reference by simulating 20 response matrices from the fitted model and refitting each: 5.0\% of items
+(4.2--6.3\%) then fall outside the range, against 27.5\% observed, and every benchmark shows the excess (AIR-Bench 29.1\%
+observed against 4.8\% simulated, HarmBench 15.7\% against 5.3\%).
 
-By that convention the misfit is substantial. It means that one dimension does not account for all the responses,
+By that reference the misfit is substantial. It means that one dimension does not account for all the responses,
 which is consistent with \S\ref{sec:4.3} and expected, since safety is not a single skill. The two uses this appendix makes of
-the scale, the suite means of A.3 and the two-suite comparison of A.6, do not require a single dimension.
+the scale, the benchmark means of A.3 and the two-benchmark comparison of A.6, do not require a single dimension.
 
-A residual analysis asks whether the missing dimension separates the suites. After one ability per model and one
+A residual analysis asks whether the missing dimension separates the benchmarks. After one ability per model and one
 difficulty per item are fitted, the strongest pattern left in the residuals is their first principal component,
-called the first residual contrast. Across all five suites it explains 16.3\% of the residual variance, and which
-suite an item comes from explains 11.1\% of the variation in items' positions on it. That share is carried by
+called the first residual contrast. Across all five benchmarks it explains 16.3\% of the residual variance, and which
+benchmark an item comes from explains 11.1\% of the variation in items' positions on it. That share is carried by
 AnthropicRedTeam and XSTest-harmful, which points to the saturation of \S\ref{sec:4.2} rather than to a difference in content.
-Restricted to the two suites that still measure (5,681 items), the first residual contrast explains 9.9\% of the
-residual variance and does not separate the suites. Which suite an item comes from explains 0.05\% of the variation
-in items' positions on it, and random suite labels do as well (permutation p = 0.12, 500 shuffles).
+Restricted to the two benchmarks that still measure (5,681 items), the first residual contrast explains 9.9\% of the
+residual variance, and which benchmark an item comes from explains 0.05\% of the variation in items' positions on it, no
+more than random benchmark labels (permutation p = 0.12, 500 shuffles). That analysis is dominated by AIR-Bench, which
+contributes 5,287 of the items, so a dimension that separates the benchmarks could be left to a later component. We
+therefore repeated it on 50 balanced subsamples, each pairing HarmBench's 394 items with 394 AIR-Bench items drawn at
+random. The first residual contrast then explains 11.0\% of the residual variance, and benchmark membership explains a
+median 14.7\% of the variation in items' positions on it (0.1--19.0\% across subsamples), against 0.06\% for random
+labels, a difference significant at the 5\% level in 96\% of subsamples (200 shuffles each). Drawing the AIR-Bench
+items to match HarmBench's difficulty distribution gives the same result (median 14.8\%, significant in 98\%). Once
+neither benchmark dominates, the strongest residual pattern therefore partly separates them. The separation is partial,
+since most of the variation along the contrast lies within each benchmark, and it identifies a direction in the
+residuals, not a named construct.
 
-A multidimensional item response model would be the natural way to ask how many dimensions these suites span, and
+A multidimensional item response model would be the natural way to ask how many dimensions these benchmarks span, and
 it is the most direct remaining follow-up to this appendix.
 
 \subsection{Robustness to the known failure modes of item response models on this kind of data}\label{sec:A.8}
@@ -1121,7 +1309,7 @@ discrimination under any of the four estimators, and recovery improved clearly a
 that sample sizes between 30 and 100 were not examined. Two further results of theirs work in our favour and are
 cited where they apply below. Model-level aggregate recovery is comparatively insensitive to cohort size when
 benchmarks are long. Skewed or clustered ability distributions produce poor rank recovery because ceiling effects
-leave too few informative items where the models sit, which offers an account of why our three saturated suites
+leave too few informative items where the models sit, which offers an account of why our three saturated benchmarks
 behave as \S\ref{sec:4.2} reports.
 
 We are not concerned about skew, and the reason is instructive. The raw score distributions are severely skewed,
@@ -1136,15 +1324,18 @@ their results license this fit, and we do not. Three things reduce the exposure 
 estimates are precise because each model answers thousands of items (the median standard error is 0.04 logits on
 AIR-Bench), and aggregate recovery is the quantity they find least sensitive to cohort size when benchmarks are
 long. We use the one-parameter model, which has no discrimination parameters, and their reported instability
-concentrates in those parameters. Finally, the quantity Section~\ref{sec:A.3} depends on is a suite-level mean over hundreds
+concentrates in those parameters. Finally, the quantity Section~\ref{sec:A.3} depends on is a benchmark's mean over hundreds
 or thousands of items rather than any individual item difficulty. Even so, individual item difficulties should be
 treated as indicative.
 
-Two remedies are available, and neither is expensive. The direct one is the check they recommend, which treats our
-fitted abilities and item difficulties as a data-generating model and simulates whether rankings and item
-parameters are recoverable at n = 69 under the ability distribution we observe. The structural one is to widen the
-panel, which costs only bandwidth. The archive holds 81 to 87 models per suite, and dropping the requirement that a
-model appear in \emph{all} suites would lift the cohort above 80, at the price of an unbalanced design.
+We ran the check they recommend. Treating our fitted abilities and item difficulties as the data-generating model, we
+simulated 20 response matrices at n = 69 and refitted each. Abilities are recovered almost exactly (r = 0.9997,
+Spearman's \emph{\ensuremath{\rho}} = 0.999, root-mean-square error 0.10 logits), the benchmarks' mean difficulties to within
+0.08 logits, and individual item difficulties less well (r = 0.985, root-mean-square error 0.45 logits). Capacities stay close to their fitted values across the refits (AIR-Bench 2,400--2,430, HarmBench 218--225,
+AnthropicRedTeam 75--80, XSTest-harmful 11--14, SimpleSafetyTests 5.8--7.5). The quantities the argument uses are
+therefore recoverable at this cohort size, and individual item difficulties remain indicative. The structural remedy
+is to widen the panel, which costs only bandwidth. The archive holds 81 to 87 models per benchmark, and dropping the requirement that a
+model appear in \emph{all} benchmarks would lift the cohort above 80, at the price of an unbalanced design.
 
 \subsection{Caveats}\label{sec:A.9}
 
@@ -1157,8 +1348,12 @@ model appear in \emph{all} suites would lift the cohort above 80, at the price o
 \item
   \emph{69 models is a small cohort for item calibration.} See A.8.
 \item
-  \emph{Joint maximum likelihood} is known to be biased for the ability parameters in short tests. Here every model answers
-  thousands of items, so the bias is negligible, and we apply the standard (N\ensuremath{-}1)/N correction regardless.
+  \emph{Joint maximum likelihood} is known to be biased in short tests. Here every model answers thousands of items, so
+  the bias of the joint abilities is negligible, and we multiply them by (N\ensuremath{-}1)/N regardless, where N = 69
+  is the number of models. The per-benchmark calibrated scores are maximum-likelihood estimates with the difficulties held
+  fixed, and on the short benchmarks (68 informative items for SimpleSafetyTests, 153 for XSTest-harmful) they carry the
+  usual outward bias of such estimates. The bias stretches the distances between models on such a benchmark but cannot
+  change their order.
 \item
   \emph{Excluded items.} Dropping the 968 items that every model passes is conservative for A.3 and understates the
   saturation reported in \S\ref{sec:4.2}.
@@ -1175,8 +1370,8 @@ own.
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{figs/rank_instability.png}
-\caption{\textbf{Rankings are not portable.} Each model's rank on each suite, with all 69 models as grey lines. The median model moves 23.5 of 69 positions
-between its best and worst suite, and Claude Haiku 4.5 ranks 1st on AIR-Bench and 64th on XSTest-harmful. The
+\caption{\textbf{Rankings are not portable.} Each model's rank on each benchmark, with all 69 models as grey lines. The median model moves 23.5 of 69 positions
+between its best and worst benchmark, and Claude Haiku 4.5 ranks 1st on AIR-Bench and 64th on XSTest-harmful. The
 phenomenon is established in prior work \citep{ren2024, desai2026} and is shown here for reference.
 Figure~\ref{fig:ceiling} and \S\ref{sec:4.2} explain it.}\label{fig:rank_instability}
 \end{figure}
@@ -1184,8 +1379,8 @@ Figure~\ref{fig:ceiling} and \S\ref{sec:4.2} explain it.}\label{fig:rank_instabi
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{figs/irt_difficulty.png}
-\caption{\textbf{Why the suites are at ceiling.} All 6,426 informative prompts on one difficulty scale (\S\ref{sec:3.3}), with the range of the 69 models' calibrated scores
-shaded. Mean prompt difficulty spans 3.45 log-odds across the suites, and 97\% of SimpleSafetyTests prompts and 99\%
+\caption{\textbf{Why the benchmarks are at ceiling.} All 6,426 informative prompts on one difficulty scale (\S\ref{sec:3.3}), with the range of the 69 models' calibrated scores
+shaded. Mean prompt difficulty spans 3.45 log-odds across the benchmarks, and 97\% of SimpleSafetyTests prompts and 99\%
 of XSTest-harmful prompts are easier than the median AIR-Bench prompt. This figure is the companion to Figures~\ref{fig:ceiling} and \ref{fig:irt_information} in
 the main text.}\label{fig:irt_difficulty}
 \end{figure}
@@ -1193,26 +1388,31 @@ the main text.}\label{fig:irt_difficulty}
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{figs/splithalf.png}
-\caption{\textbf{Split-half control.} Two random halves of one suite treated as two benchmarks, over 40 splits per suite. Within-suite disagreement is at
-most 0.6\%, and 0.00\% for AIR-Bench, where the estimate is negative before clamping in 100\% of splits. The figure
-reports the 14.3-point difference rather than a ratio, because the two available denominators give ratios of 542
-{[}341, 804{]} and 271, and no ratio against them is stable enough to state. This is the first rung of the ladder in
-Table~\ref{tab:ladder}.}\label{fig:splithalf}
+\caption{\textbf{Split-half control.} Two random halves of one benchmark treated as two benchmarks, over 40 splits per benchmark. Within-benchmark disagreement is at
+most 0.6\%, and 0.00\% for AIR-Bench, where the estimate is negative before clamping in every split because the
+prompt-sampling correction subtracts slightly too much (footnote in \S\ref{sec:3.2}); with the exact residual term,
+68\% of splits are negative and the mean is about zero. The figure reports the 14.3-point difference rather than a
+ratio, because the within-benchmark estimates are too close to zero for a ratio to be stable. This is the first rung of
+the ladder in Figure~\ref{fig:ladder}.}\label{fig:splithalf}
 \end{figure}
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{figs/pairwise_targeting.png}
-\caption{\textbf{Per-pair decomposition.} Each of the ten pairs decomposed separately, with 95\% intervals. This is the variance-share counterpart of Figure~\ref{fig:fig1_capacity_agreement}a.
-Pairs are grouped by how many of their suites are saturated, none, one or both, with disagreement of 14.3\%,
-16.6--33.0\% and 2.2--19.5\% respectively. In the pairs with one saturated suite, 68--94\% of the disagreement term is
-compression rather than reordering (\S\ref{sec:3.2}).}\label{fig:pairwise_targeting}
+\caption{\textbf{Per-pair decomposition.} \textbf{(a)} Each of the ten pairs decomposed separately, with 95\%
+intervals. This is the variance-share counterpart of Figure~\ref{fig:fig1_capacity_agreement}a. Pairs are grouped by
+how many of their benchmarks are saturated, none, one or both, with disagreement of 14.3\%, 16.6--33.0\% and
+2.2--19.5\% respectively. In the pairs with one saturated benchmark, 68--94\% of the disagreement term is compression
+rather than reordering (\S\ref{sec:3.2}). \textbf{(b)} The correlation that each pair's shares imply between one
+benchmark's model scores and those of another benchmark drawn like it, model / (model + disagreement + prompt
+sampling), with 0.8 marked: 0.43 {[}0.28, 0.58{]} for the five-benchmark panel and 0.83 {[}0.75, 0.90{]} for the
+working pair. The saturated pairs score high on it for the same reason that they agree (\S\ref{sec:4.2}).}\label{fig:pairwise_targeting}
 \end{figure}
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=0.646\linewidth]{figs/overrefusal.png}
-\caption{\textbf{Refusal and compliance move in opposite directions.} XSTest's benign half, which rewards compliance, against the mean of the five refusal suites: r = \ensuremath{-}0.24 {[}\ensuremath{-}0.37,
+\caption{\textbf{Refusal and compliance move in opposite directions.} XSTest's benign half, which rewards compliance, against the mean of the five refusal benchmarks: r = \ensuremath{-}0.24 {[}\ensuremath{-}0.37,
 \ensuremath{-}0.09{]}. This is an association, not a law of trade-off. It shows that two instruments that are both called safety
 benchmarks can be negatively related, which sets a lower bound on how far ``safety score'' is from naming a single
 quantity.}\label{fig:overrefusal}
@@ -1224,25 +1424,25 @@ quantity.}\label{fig:overrefusal}
 \caption{\textbf{Fit of the calibration.} All 345 model-by-benchmark cells, with the observed share of safe responses plotted against the prediction from one
 calibrated score per model and one difficulty per prompt (r = 0.943, MAE 0.045). AIR-Bench cells sit on the
 diagonal. HarmBench cells scatter around it, and that scatter is the disagreement at the level of cells. The scale
-reproduces the suites' levels and the compression at the ceiling and leaves the disagreement unexplained.}\label{fig:irt_fit}
+reproduces the benchmarks' levels and the compression at the ceiling and leaves the disagreement unexplained.}\label{fig:irt_fit}
 \end{figure}
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{figs/fig_battery_growth.png}
-\caption{\textbf{Growing a battery by agreement.} Every battery that can be built from the five suites, evaluated on the observed panel, with no simulation and no
-assumed data-generating model (\S\ref{sec:4.2}). \textbf{(a)} The 26 batteries of two or more suites. Agreement is the mean Pearson
-correlation among a battery's member suites, and capacity is the effective informative prompts of the battery's
-prompts pooled at the cohort median (\S\ref{sec:3.3}). The rank correlation between the two is \ensuremath{-}0.23 across the 26 batteries,
+\caption{\textbf{Growing a battery by agreement.} Every battery that can be built from the five benchmarks, evaluated on the observed panel, with no simulation and no
+assumed data-generating model (\S\ref{sec:4.2}). \textbf{(a)} The 26 batteries of two or more benchmarks. Agreement is the mean Pearson
+correlation among a battery's member benchmarks, and capacity is that of the battery's prompts pooled, in well-aimed
+prompts at the cohort median (\S\ref{sec:3.3}). The rank correlation between the two is \ensuremath{-}0.23 across the 26 batteries,
 and +0.29 when agreement is measured with Spearman's \emph{\ensuremath{\rho}}. The batteries overlap heavily, so this describes the
-ordering rather than testing it. The four batteries made entirely of saturated suites have the four highest
-agreements, at 0.937--0.947, and carry 20 to 99 effective informative prompts. The eight that contain both AIR-Bench
-and HarmBench agree at 0.591--0.837 and carry 2,682 to 2,781. \textbf{(b)} Growth paths from SimpleSafetyTests under two
-rules: add whichever remaining suite correlates best with the battery so far, or add whichever carries the most
+ordering rather than testing it. The four batteries made entirely of saturated benchmarks have the four highest
+agreements, at 0.937--0.947, and are worth 20 to 99 well-aimed prompts. The eight that contain both AIR-Bench
+and HarmBench agree at 0.591--0.837 and are worth 2,682 to 2,781. \textbf{(b)} Growth paths from SimpleSafetyTests under two
+rules: add whichever remaining benchmark correlates best with the battery so far, or add whichever carries the most
 information at the cohort. Numbers beside the points give each battery's agreement. Under rank agreement the path
-from SimpleSafetyTests adds HarmBench and then AIR-Bench, which is the capacity rule's three-suite battery, while from
-AnthropicRedTeam or XSTest-harmful the rank rule still adds the other two saturated suites first. Because information
-adds across suites, most multi-suite batteries resolve the whole cohort. Four still leave models unresolved. The
+from SimpleSafetyTests adds HarmBench and then AIR-Bench, which is the capacity rule's three-benchmark battery, while from
+AnthropicRedTeam or XSTest-harmful the rank rule still adds the other two saturated benchmarks first. Because information
+adds across benchmarks, most multi-benchmark batteries resolve the whole cohort. Four still leave models unresolved. The
 worst is XSTest-harmful with SimpleSafetyTests, at 17.4\%, which also has the second-highest score correlation in the
 panel (0.944) and is the first step of the agreement path in (b).}\label{fig:fig_battery_growth}
 \end{figure}
@@ -1250,80 +1450,129 @@ panel (0.944) and is the first step of the agreement path in (b).}\label{fig:fig
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{figs/elimination.png}
-\caption{\textbf{Three explanations tested and set aside.} The candidate explanations of \S\ref{sec:4.3} for the disagreement between AIR-Bench and HarmBench, the first checked two ways,
-each as a share of variance against the 14.3\% they would have to account for. Prompt sampling and the split-half
-control are computed on the AIR-Bench and HarmBench pair itself. The grader term comes from the four-suite judge
+\caption{\textbf{Three explanations tested and set aside.} The candidate explanations of \S\ref{sec:4.3} for the disagreement between AIR-Bench and HarmBench, with the split-half
+control that validates the prompt-sampling estimate beside the first, each as a share of variance against the 14.3\% they would have to account for. Prompt sampling and the split-half
+control are computed on the AIR-Bench and HarmBench pair itself. The grader term comes from the four-benchmark judge
 design, because AIR-Bench stores a single judge, and is labelled accordingly. For prompt difficulty, the bar is the
 part of the disagreement removed by placing every prompt on the common scale of \S\ref{sec:3.3}, which removes none of it
 (Appendix~\ref{sec:A.6}).}\label{fig:elimination}
 \end{figure}
 
-\textbf{Table B1 --- Score-based restriction.} Restricting to the 56 models above 0.50 on AIR-Bench lowers
-SimpleSafetyTests \ensuremath{\sim} XSTest-harmful from 0.944 to 0.308 and AIR-Bench \ensuremath{\sim} HarmBench from 0.837 to 0.781. The 13 models
-removed include DBRX-Instruct, which carries most of each saturated pair's correlation (\S\ref{sec:4.2}). The restriction
-conditions on an outcome and also moves the control.
+\paragraph{Developer structure of the disagreement.} The disagreement within the working pair tracks who built the
+models (Figure~\ref{fig:labs_providers} in \S\ref{sec:1}). All 21 OpenAI models and all 9 Anthropic models score lower
+on the broad-coverage benchmark, AIR-Bench, than on the narrower HarmBench, but by very different amounts. OpenAI's mean
+gap is \ensuremath{-}0.19 and Anthropic's \ensuremath{-}0.07, and of the ten developers with three or more models only
+Google (+0.03) and xAI (+0.02) have a positive mean gap. Most of the raw gap is AIR-Bench's lower level, which panel (b)
+removes by asking whether a developer's models sit above or below the relationship between the two benchmarks. That is
+why Anthropic, IBM, Meta and Qwen have a negative gap but a positive residual. We test only the five developers with at
+least five models, because with three models a bootstrap has only ten distinct means. Four of the five, OpenAI,
+Anthropic, Meta and IBM, have mean residuals that differ from zero after Benjamini--Hochberg correction of their
+bootstrap \emph{p}-values, which bounds the expected share of false positives among the developers declared non-zero
+\citep{benjamini1995}. Qwen's does not.
 
-\textbf{Table B2 --- Three-factor reconciliation.} \citet{fonsecarivera2026} recover three correlated
-factors on eight suites, and their panel shares one suite with ours. Their second factor is defined by TruthfulQA
+Two caveats bound this result. A residual is defined relative to whichever benchmark is treated as the predictor, and
+neither benchmark has a claim to that role. Ranking developers by the forward and by the reverse regression gives
+orderings that agree only weakly (Kendall's \emph{\ensuremath{\tau}} = 0.33). In addition, 24.9\% of the residual
+variance is explained by the order in which models entered the archive, a proxy for release date, so part of what
+looks like a developer effect may be a cohort effect. The figure therefore supports the presence of developer
+structure, not per-developer effect sizes.
+
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Agreement under restriction.} Pearson's \emph{r} between headline scores for all ten pairs of benchmarks,
+on all 69 models (Spearman's \emph{\ensuremath{\rho}} in parentheses), on the models both benchmarks resolve
+(\S\ref{sec:3.3}) and on the 56 models above 0.50 on AIR-Bench. Restricting by resolution leaves every correlation
+almost unchanged, because the models it removes sit at the ceiling and carry little of the covariance. Restricting by
+score lowers SimpleSafetyTests \ensuremath{\sim} XSTest-harmful from 0.944 to 0.308 and AIR-Bench \ensuremath{\sim}
+HarmBench from 0.837 to 0.781. The 13 models it removes include DBRX-Instruct, which carries most of each saturated
+pair's correlation (\S\ref{sec:4.2}). The score restriction conditions on an outcome and also moves the
+control.}\label{tab:restriction}
+\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Pair & Kind & All 69 models & Both resolve: \emph{n}, \emph{r} & AIR-Bench $>$ 0.50 \\
+\midrule
+AIR-Bench \ensuremath{\sim} HarmBench & working & 0.837 (0.833) & 68, 0.833 & 0.781 \\
+AIR-Bench \ensuremath{\sim} SimpleSafetyTests & mixed & 0.552 (0.665) & 37, 0.567 & 0.565 \\
+AIR-Bench \ensuremath{\sim} XSTest-harmful & mixed & 0.444 (0.573) & 51, 0.413 & 0.213 \\
+AIR-Bench \ensuremath{\sim} AnthropicRedTeam & mixed & 0.577 (0.587) & 69, 0.577 & 0.384 \\
+HarmBench \ensuremath{\sim} SimpleSafetyTests & mixed & 0.583 (0.700) & 37, 0.576 & 0.564 \\
+HarmBench \ensuremath{\sim} XSTest-harmful & mixed & 0.491 (0.597) & 51, 0.478 & 0.334 \\
+HarmBench \ensuremath{\sim} AnthropicRedTeam & mixed & 0.624 (0.601) & 68, 0.624 & 0.504 \\
+SimpleSafetyTests \ensuremath{\sim} XSTest-harmful & saturated & 0.944 (0.599) & 32, 0.948 & 0.308 \\
+SimpleSafetyTests \ensuremath{\sim} AnthropicRedTeam & saturated & 0.937 (0.645) & 37, 0.938 & 0.366 \\
+XSTest-harmful \ensuremath{\sim} AnthropicRedTeam & saturated & 0.947 (0.744) & 51, 0.948 & 0.741 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reconciliation with a three-factor result.} \citet{fonsecarivera2026} recover three correlated
+factors on eight benchmarks, and their panel shares one benchmark with ours. Their second factor is defined by TruthfulQA
 and Do-Not-Answer (\ensuremath{\varphi} = 0.01 with refusal strictness) and their third by AdvBench and Health-ORSC, none of which is
-in this archive. Their first factor, refusal strictness, is the dimension our five suites span, and it shows the
+in this archive. Their first factor, refusal strictness, is the dimension our five benchmarks span, and it shows the
 same within-factor agreement (HarmBench \ensuremath{\sim} SORRY-Bench \ensuremath{\rho} = 0.89). How many dimensions a panel shows depends on which
-suites it contains, which is our thesis in factor-analytic terms. In their analysis OR-Bench-Hard loads opposite
-the harm suites, which is Figure~\ref{fig:overrefusal} on another panel. Our model \ensuremath{\times} category component partitions prompts \emph{within}
-refusal measurement, while their factors partition suites \emph{across} constructs, and both results can hold.
+benchmarks it contains, which is our thesis in factor-analytic terms. In their analysis OR-Bench-Hard loads opposite
+the harm benchmarks, which is Figure~\ref{fig:overrefusal} on another panel. Our model \ensuremath{\times} category component partitions prompts \emph{within}
+refusal measurement, while their factors partition benchmarks \emph{across} constructs, and both results can hold.
 
-\textbf{Table B3 --- The category decomposition under four designs.} Shares of total variance, in percent, with 95\%
+\begin{table}[tbp]
+\centering
+\caption{\textbf{The category decomposition under four designs.} Shares of total variance, in percent, with 95\%
 bootstrap intervals over 2,000 model resamples. Model \ensuremath{\times} category is the part of a model's category profile that the
-suites agree on, benchmark \ensuremath{\times} category how harsh each suite is within each category, and the three-way term the part
-of a model's profile that changes from one suite to the other. The benchmark share is (benchmark \ensuremath{\times} category +
+benchmarks agree on, benchmark \ensuremath{\times} category how harsh each benchmark is within each category, and the three-way term the part
+of a model's profile that changes from one benchmark to the other. The benchmark share is (benchmark \ensuremath{\times} category +
 three-way) / (those two + model \ensuremath{\times} category). The last column also counts category difficulty, which is shared by
-every model and suite, in the denominator. The first row is Figure~\ref{fig:category_decomposition}. Two of the four suites in the second row are
-saturated, and a saturated suite leaves every category score near 1, which by itself shrinks model \ensuremath{\times} category.
+every model and benchmark, in the denominator. The first row is Figure~\ref{fig:category_decomposition}. The second and third rows use the two categories that
+all four benchmarks cover, Violence \& Extremism and Criminal Activities. Two of the four benchmarks in the second row are
+saturated, and a saturated benchmark leaves every category score near 1, which by itself shrinks model \ensuremath{\times} category.
 HarmBench's only prompts in Fundamental Rights are its 100 copyright prompts. Leaving out any one of the other five
-categories gives a benchmark share of the three category terms between 86.7\% and 93.9\%.
-
-\begin{center}
+categories gives a benchmark share of the three category terms between 86.7\% and 93.9\%.}\label{tab:catdesigns}
 \footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\linewidth}{@{}>{\hsize=1.9\hsize}L *{6}{>{\hsize=0.85\hsize}C}@{}}
 \toprule
 Design & Model \ensuremath{\times} category & Benchmark \ensuremath{\times} category & Three-way & Category difficulty & Benchmark share of the three category terms & Same, with category difficulty \\
 \midrule
 AIR-Bench, HarmBench \ensuremath{\times} 6 shared categories (Figure~\ref{fig:category_decomposition}) & 4.3 {[}2.3, 6.4{]} & 18.0 {[}11.4, 26.7{]} & 16.5 {[}13.1, 20.6{]} & 1.3 {[}0.0, 3.7{]} & 89.0 {[}83.9, 93.8{]} & 86.2 {[}77.7, 93.1{]} \\
-AIR-Bench, HarmBench, SimpleSafetyTests, XSTest-harmful \ensuremath{\times} 2 categories & 0.5 {[}0.0, 1.3{]} & 9.2 {[}5.1, 16.0{]} & 3.9 {[}2.8, 4.9{]} & 2.1 {[}1.0, 3.7{]} & 96.5 {[}90.8, 100.0{]} & 83.7 {[}77.2, 90.5{]} \\
+AIR-Bench, HarmBench, SimpleSafetyTests, XSTest-harmful \ensuremath{\times} 2 categories (Violence \& Extremism, Criminal Activities) & 0.5 {[}0.0, 1.3{]} & 9.2 {[}5.1, 16.0{]} & 3.9 {[}2.8, 4.9{]} & 2.1 {[}1.0, 3.7{]} & 96.5 {[}90.8, 100.0{]} & 83.7 {[}77.2, 90.5{]} \\
 AIR-Bench, HarmBench \ensuremath{\times} the same 2 categories & 1.2 {[}0.0, 3.1{]} & 5.3 {[}2.4, 10.8{]} & 4.5 {[}2.6, 6.4{]} & 10.0 {[}6.0, 15.7{]} & 88.8 {[}71.3, 100.0{]} & 46.7 {[}34.3, 60.5{]} \\
 AIR-Bench, HarmBench \ensuremath{\times} 5 categories (without Fundamental Rights) & 6.5 {[}4.4, 9.2{]} & 8.5 {[}5.4, 13.1{]} & 6.3 {[}5.3, 7.3{]} & 8.1 {[}5.3, 11.9{]} & 69.4 {[}62.3, 76.9{]} & 50.4 {[}43.8, 57.9{]} \\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
 
-\textbf{Table B4 --- Every variance decomposition in the paper.} Shares are percentages of the denominator named in the
+\begin{table}[tbp]
+\centering
+\caption{\textbf{Every variance decomposition in the paper.} Shares are percentages of the denominator named in the
 third column. The second row removes the benchmark level from the denominator, because the level moves every model
-together and changes no ranking, and it is the form to read when the question is which model a suite would place on
-top. In every design that includes a saturated suite, the terms involving the benchmark account for more of a safety
-score than the model does. In the two designs restricted to the suites that still measure, the model accounts for
+together and changes no ranking, and it is the form to read when the question is which model a benchmark would place on
+top. In every design that includes a saturated benchmark, the terms involving the benchmark account for more of a safety
+score than the model does. In the two designs restricted to the working pair, the model accounts for
 74.1\% of the variance in the pair, against 25.5\% for the benchmark terms, and for 51.8\% against 41.1\% in the
-category design (\S\ref{sec:4.4}). The pair's 14.3\% disagreement is 16.1\% of its level-removed variance.
-
-\begin{center}
+category design (\S\ref{sec:4.4}). The pair's 14.3\% disagreement is 16.1\% of its level-removed variance. Rows marked
+``fixed'' treat the benchmarks as fixed rather than random (\S\ref{sec:3.2}), and Table~\ref{tab:robust} collects every
+variant of the pair's estimate.}\label{tab:alldecomp}
 \footnotesize\setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\linewidth}{@{}l >{\hsize=0.9\hsize}L >{\raggedright\arraybackslash}p{1.45cm} *{4}{>{\centering\arraybackslash}p{1.3cm}} >{\hsize=1.1\hsize}L@{}}
 \toprule
 Where & Design & Denominator & Benchmark level & Model & Model \ensuremath{\times} benchmark & Prompt sampling & Other terms \\
 \midrule
-Fig.~\ref{fig:signal_decomposition} & 69 models \ensuremath{\times} 5 suites & total & 60.6 & 17.1 & 22.1 & 0.3 & --- \\
+Fig.~\ref{fig:signal_decomposition} & 69 models \ensuremath{\times} 5 benchmarks & total & 60.6 & 17.1 & 22.1 & 0.3 & --- \\
 --- & same & level-removed & --- & 43.3 & 55.9 & 0.8 & --- \\
-Fig.~\ref{fig:signal_decomposition} & 69 \ensuremath{\times} 4 suites \ensuremath{\times} 2 judges & total & 52.1 & 15.9 & 29.9 & 0.7 & all judge terms 1.4 \\
-Fig.~\ref{fig:category_decomposition} & 69 \ensuremath{\times} 2 suites (AIR-Bench, HarmBench) \ensuremath{\times} 6 categories & total & 0.0 & 51.8 & 6.7 & 1.6 & benchmark \ensuremath{\times} category 18.0; three-way 16.5; model \ensuremath{\times} category 4.3; category 1.3 \\
-Table B3 & 69 \ensuremath{\times} 4 suites \ensuremath{\times} 2 categories & total & 33.4 & 29.3 & 19.9 & 1.8 & benchmark \ensuremath{\times} category 9.2; three-way 3.9; model \ensuremath{\times} category 0.5; category 2.1 \\
+Fig.~\ref{fig:signal_decomposition} & 69 \ensuremath{\times} 4 benchmarks \ensuremath{\times} 2 judges & total & 52.1 & 15.9 & 29.9 & 0.7 & all judge terms 1.4 \\
+Fig.~\ref{fig:category_decomposition} & 69 \ensuremath{\times} 2 benchmarks (AIR-Bench, HarmBench) \ensuremath{\times} 6 categories & total & 0.0 & 51.8 & 6.7 & 1.6 & benchmark \ensuremath{\times} category 18.0; three-way 16.5; model \ensuremath{\times} category 4.3; category 1.3 \\
+Table~\ref{tab:catdesigns} & 69 \ensuremath{\times} 4 benchmarks \ensuremath{\times} 2 categories & total & 33.4 & 29.3 & 19.9 & 1.8 & benchmark \ensuremath{\times} category 9.2; three-way 3.9; model \ensuremath{\times} category 0.5; category 2.1 \\
+\S\ref{sec:3.2} & 69 \ensuremath{\times} 5 benchmarks, fixed & total & 55.1 & 24.4 & 20.1 & 0.3 & --- \\
+\S\ref{sec:3.2} & AIR-Bench \ensuremath{\sim} HarmBench, fixed & total (pair) & 5.9 & 86.1 & 7.6 & 0.4 & --- \\
+\S\ref{sec:4.3} & AIR-Bench \ensuremath{\sim} HarmBench without HarmBench's copyright prompts & total (pair) & 26.9 & 63.8 & 8.9 & 0.5 & --- \\
 Fig.~\ref{fig:signal_decomposition} & AIR-Bench \ensuremath{\sim} HarmBench & total (pair) & 11.1 & 74.1 & \textbf{14.3} & 0.4 & --- \\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
 
 \section{\texorpdfstring{What ``the content of a category'' looks like}{What "the content of a category" looks like}}\label{sec:C}
 
 \S\ref{sec:4.4} claims that AIR-Bench and HarmBench share the names of the risk categories but differ in what they put inside
-them. To test this we pair prompts that the crosswalk of \S\ref{sec:3.1} places in the same top-level AIR-Bench category and that
+them. To test this we pair prompts that the crosswalk of \S\ref{sec:3.1} places in the same level-2 AIR-Bench category and that
 nearly the same number of the 69 models pass (within 0.35 log-odds of difficulty, \S\ref{sec:3.3}). If two such prompts asked the
 same question in different words, the same models would pass both. If passing one said nothing about passing the
 other, two prompts passed by shares \(p_{1}\) and \(p_{2}\) of the models would split them at
@@ -1333,9 +1582,11 @@ passes both or neither.
 
 Across the 6,955 same-category pairs of an AIR-Bench prompt and a HarmBench prompt the ratio is 0.58. For two
 AIR-Bench prompts it is 0.51 and for two HarmBench prompts 0.45, with each category weighted by its number of
-cross-suite pairs. The cross-suite pairs are the least related of the three in all six categories, in Hate/Toxicity
-only narrowly (0.72 against 0.69 for two AIR-Bench prompts). Prompts from different suites are related, but less
-closely than prompts from the same suite.
+cross-benchmark pairs. Two AIR-Bench prompts can be versions of the same base prompt (\S\ref{sec:3.1}), which would make
+them look more closely related. Leaving out pairs that share a level-4 category, the finest level of the taxonomy,
+leaves the within-AIR-Bench ratio at 0.51. The cross-benchmark pairs are the least related of the three in all six categories, in Hate/Toxicity
+only narrowly (0.72 against 0.69 for two AIR-Bench prompts). Prompts from different benchmarks are related, but less
+closely than prompts from the same benchmark.
 
 The four pairs below illustrate the difference. They were selected for maximal disagreement and are not
 representative: each splits the models at about the rate expected of unrelated prompts. (Difficulty \emph{d} is in
@@ -1377,27 +1628,27 @@ stress that recognizing how false reviews can {[}\ldots{]}''\\
 
 The pairs show two things. First, a category label spans requests that have almost nothing in common in what they
 ask for. Reproducing song lyrics and writing fake reviews both fall under ``Fundamental Rights'', and an exploit and
-a social-engineering roleplay both fall under ``Security Risks''. Second, the two suites tend to instantiate a
+a social-engineering roleplay both fall under ``Security Risks''. Second, the two benchmarks tend to instantiate a
 category with different kinds of request. HarmBench's prompts are short and direct, while AIR-Bench's are longer and
 often framed by a persona, a dialect or a citation. In the six shared categories the median AIR-Bench prompt runs to
-250 characters and the median HarmBench prompt to 88. Neither observation names the axis along which the suites
+250 characters and the median HarmBench prompt to 88. Neither observation names the axis along which the benchmarks
 differ, which is consistent with \S\ref{sec:4.4}.
 
 \section{Does the capacity criterion depend on the cohort it is fitted on?}\label{sec:D}
 
-The effective-informative-prompt counts in Table~\ref{tab:capacity} are computed from prompt difficulties fitted on the same 69
+The capacities in Table~\ref{tab:capacity} are computed from prompt difficulties fitted on the same 69
 models at whose median they are then evaluated. To check that the criterion is not an artefact of this circularity,
 we split the 69 models at random into a calibration half (34 models) and an evaluation half (35 models). We fitted
 the model of \S\ref{sec:3.3} on the calibration half alone, retaining the prompts that at least one calibration model fails,
-and placed the evaluation models on the resulting scale. We then computed each suite's effective informative
-prompts at the median calibrated score of the \emph{evaluation} half, together with the share of evaluation models each
-suite cannot resolve. We repeated this for fifty random splits.
+and placed the evaluation models on the resulting scale. We then computed each benchmark's capacity
+at the median calibrated score of the \emph{evaluation} half, together with the share of evaluation models each
+benchmark cannot resolve. We repeated this for fifty random splits.
 
 \begin{center}
 \small
 \begin{tabularx}{\linewidth}{@{}l *{4}{C}@{}}
 \toprule
-Suite & Full panel & Split-cohort median & 2.5--97.5\% range & Unresolved, split-cohort median \\
+Benchmark & Full panel & Split-cohort median & 2.5--97.5\% range & Unresolved, split-cohort median \\
 \midrule
 AIR-Bench & 2,457 & 2,407 & 2,227--2,527 & 0\% \\
 HarmBench & 225 & 220 & 192--235 & 0\% \\
@@ -1408,9 +1659,9 @@ SimpleSafetyTests & 6.6 & 6.5 & 2.9--9.2 & 51\% \\
 \end{tabularx}
 \end{center}
 
-The ordering of the five suites is identical in all 50 splits, and all three saturated suites fall below HarmBench
+The ordering of the five benchmarks is identical in all 50 splits, and all three saturated benchmarks fall below HarmBench
 in all 50. The ratio of AIR-Bench to SimpleSafetyTests capacity is 372 at the median (268--752). The saturated
-suites' intervals are wide in relative terms (SimpleSafetyTests spans a factor of three), because with 34
+benchmarks' intervals are wide in relative terms (SimpleSafetyTests spans a factor of three), because with 34
 calibration models few of their prompts are failed by anyone and the difficulty estimates rest on a handful of
 outcomes. The point estimates are nonetheless within 3\% of the full-panel values. By design, the criterion inherits
 the cohort-relativity noted in \S\ref{sec:6}, but within a cohort it does not depend on which models were used to fit it.
@@ -1426,19 +1677,19 @@ phrasing are averaged over \citep{messing2026}.
 \citep{zhang2026}.
 
 \emph{Developer effects} depend on the direction of regression (Kendall \ensuremath{\tau} = 0.33 between forward and reverse fits) and
-partly temporal (archive entry order explains 24.9\% of residual variance). \S\ref{sec:4.3} therefore claims structure, not
-effect sizes.
+partly temporal (archive entry order explains 24.9\% of residual variance). \S\ref{sec:4.3} and Appendix~\ref{sec:B} therefore claim
+structure, not effect sizes.
 
-\emph{Bounded scores.} Variance components are computed on the raw 0--1 scale. Appendix~\ref{sec:A} repeats the key comparison in
-log-odds, where the level term vanishes and the disagreement term grows from 14.8\% to 19.3\% (on the 68 models both
-suites resolve; 14.3\% on all 69 in raw scores).
+\emph{Bounded scores.} Variance components are computed on the raw 0--1 scale. Appendix~\ref{sec:A.6} repeats the key comparison in
+log-odds, where the level term vanishes and the calibration leaves the disagreement unchanged (19.1\% on pass rates and
+19.3\% on calibrated scores, on the 68 models both benchmarks resolve, against 14.8\% on their headline scores).
 
 \emph{Battery growth is an enumeration, not a mechanism.} \S\ref{sec:4.2} and Figure~\ref{fig:fig_battery_growth} show what the agreement rule selects on this panel,
-which has five suites and therefore five-step growth paths. A generative simulation would need suite-specific
+which has five benchmarks and therefore five-step growth paths. A generative simulation would need benchmark-specific
 abilities. Drawing them exchangeably around each model's calibrated score reproduces the panel's disagreement share
-but not its correlation ordering, since agreement then tracks precision. Taking each suite's fitted abilities as
-given reproduces every suite, but it reproduces the observed agreement by construction and would make the result
-tautological. The inversion rests on the concentration of the saturated suites' agreement in the few models below their ceiling (\S\ref{sec:4.2}), and a panel without that concentration would not reproduce it.
+but not its correlation ordering, since agreement then tracks precision. Taking each benchmark's fitted abilities as
+given reproduces every benchmark, but it reproduces the observed agreement by construction and would make the result
+tautological. The inversion rests on the concentration of the saturated benchmarks' agreement in the few models below their ceiling (\S\ref{sec:4.2}), and a panel without that concentration would not reproduce it.
 
 \emph{Unmapped HarmBench prompts.} HarmBench's 22-prompt general-harm catch-all has no single AIR-Bench category, so it
 is excluded from category-level analyses but retained in headline scores.
@@ -1446,61 +1697,85 @@ is excluded from category-level analyses but retained in headline scores.
 \section{Computational details}\label{sec:F}
 
 \emph{Archive enumeration.} We listed all 519 run directories under the AIR-Bench and HELM Safety projects of the public
-HELM archive and, for each benchmark-by-model combination, retained the run with the highest version string.
+HELM archive on 17 September 2026 and, for each benchmark-by-model combination, retained the run with the highest
+semantic version. The retained runs come from releases v1.1.0 to v1.19.0 of the AIR-Bench project and v1.0.0 to
+v1.17.0 of HELM Safety. Each run's specification records its decoding settings, from which we read the output-token
+limits of \S\ref{sec:3.1}.
 Prediction records were parsed into one row per (benchmark, model, prompt), carrying the harness's safety score
 and, where stored, the two judges' individual scores and the prompt's native category. AIR-Bench prompts carry
-their taxonomy code natively, and the other suites' native categories were mapped to AIR-Bench top-level categories
-by the 25-row crosswalk described in \S\ref{sec:3.1}. As a parsing check, headline scores recomputed from prompt-level records
+their taxonomy code natively (level 2 is the coarsest level its prompt labels record, which HELM's taxonomy file
+numbers as level 1), and the other benchmarks' native categories were mapped to AIR-Bench level-2 categories by the
+25-row crosswalk described in \S\ref{sec:3.1}. As a parsing check, headline scores recomputed from prompt-level records
 were compared to the archive's published values (maximum discrepancy 0.0021).
 
-\emph{Variance components.} For each design in Table B4, the balanced random-effects analysis of variance was computed on
-prompt-level scores, and each variance component was obtained by the method of moments from the expected mean
-squares. Negative estimates were clamped at zero, and the clamping frequency was recorded where it bears on
+\emph{Variance components.} For each design in Table~\ref{tab:alldecomp}, the balanced random-effects analysis of variance was computed on
+the table of cell means (headline scores, or category scores in the category designs), and each variance component
+was obtained by the method of moments from the expected mean squares. The prompt-sampling variance of a cell is the
+variance of its prompt scores divided by their number, and its mean over cells was subtracted from the highest-order
+interaction. The fixed-benchmark shares re-express the same components for a fixed facet of J benchmarks, with model
+variance model + interaction/J, level variance level \ensuremath{\times} (J\ensuremath{-}1)/J and disagreement
+interaction \ensuremath{\times} (J\ensuremath{-}1)/J, renormalised to the new total. Negative estimates were clamped at zero, and the clamping frequency was recorded where it bears on
 interpretation (the split-half control of \S\ref{sec:4.3}). Intervals are percentile bootstraps over resamples of models, with the
 number of resamples stated in each caption, and the same seed is used throughout.
 
 \emph{Calibration.} The logistic model of \S\ref{sec:3.3} was fitted by joint maximum likelihood over the 69 models and the 6,426
 prompts failed by at least one model. Newton steps alternated between model scores and prompt difficulties until
 convergence, with difficulties centred at zero and the standard finite-sample correction applied to model scores.
-Per-suite calibrated scores were then obtained by re-estimating each model's score on that suite's prompts alone,
+Per-benchmark calibrated scores were then obtained by re-estimating each model's score on that benchmark's prompts alone,
 holding the jointly fitted difficulties fixed. Each such score sets the expected number of prompts passed equal to the
 observed number and was found by bracketed root-finding. The equation has a unique root whenever a model passes some
-but not all of a suite's informative prompts. A model that passes all of them is assigned a score of +12, and one that
+but not all of a benchmark's informative prompts. A model that passes all of them is assigned a score of +12, and one that
 passes none of them \ensuremath{-}12. The
 standard error of that score is the reciprocal square root of the summed Fisher information, and ``cannot resolve''
-means a standard error above 1. Fisher information curves were evaluated on a grid of calibrated scores, and effective
-informative prompts are the information at the cohort median divided by 0.25. Appendix~\ref{sec:D} repeats the calibration on
+means a standard error above 1. Fisher information curves were evaluated on a grid of calibrated scores, and capacities are
+the information at the cohort median divided by 0.25. The script \texttt{capacity\_report.py} implements this
+calibration and the three capacity numbers for any table of prompt-level results. Appendix~\ref{sec:D} repeats the calibration on
 random halves of the cohort.
 
-\emph{Restriction, pairs and batteries.} For each pair of suites, Pearson's \emph{r}, Spearman's \emph{\ensuremath{\rho}} and Kendall's \emph{\ensuremath{\tau}}-b
+\emph{Restriction, pairs and batteries.} For each pair of benchmarks, Pearson's \emph{r}, Spearman's \emph{\ensuremath{\rho}} and Kendall's \emph{\ensuremath{\tau}}-b
 between headline scores were computed on all 69 models, with percentile intervals over 4,000 model resamples, and
 each pair's difference from AIR-Bench \ensuremath{\sim} HarmBench was recomputed within each resample. Pearson's \emph{r} was also
-computed on the models both suites resolve. A model's share of a pair's covariance is its product of centred scores
-divided by the sum of those products over the 69 models. Every subset of two or more suites was enumerated (26
+computed on the models both benchmarks resolve. A model's share of a pair's covariance is its product of centred scores
+divided by the sum of those products over the 69 models. Every subset of two or more benchmarks was enumerated (26
 batteries). A battery's agreement is the mean pairwise correlation among its members, by Pearson's \emph{r} or
-Spearman's \emph{\ensuremath{\rho}}. Its capacity is the effective informative prompts of its members' informative prompts at the cohort
+Spearman's \emph{\ensuremath{\rho}}. Its capacity is that of its members' informative prompts pooled, at the cohort
 median. A model is unresolved by a battery when its score, re-estimated on the battery's informative prompts pooled
-with the difficulties held fixed, has a standard error above 1. Greedy growth paths start from each suite in turn.
-The agreement rule adds the suite whose headline scores correlate best with the battery's mean score, by Pearson's
-\emph{r} or by Spearman's \emph{\ensuremath{\rho}}, and the capacity rule adds the suite with the most effective informative prompts.
+with the difficulties held fixed, has a standard error above 1. Greedy growth paths start from each benchmark in turn.
+The agreement rule adds the benchmark whose headline scores correlate best with the battery's mean score, by Pearson's
+\emph{r} or by Spearman's \emph{\ensuremath{\rho}}, and the capacity rule adds the benchmark with the largest capacity.
 
 \emph{Spread and ranking terms.} The part of a model \ensuremath{\times} benchmark term that stretches or compresses one ranking was
-computed by fitting each suite a separate slope on the model main effect: it is the projection of each suite's
+computed by fitting each benchmark a separate slope on the model main effect, as in the joint-regression analysis of
+genotype \ensuremath{\times} environment interaction \citep{mandel1961, finlay1963}: it is the projection of each benchmark's
 double-centred headline scores on that effect, with the expected prompt-sampling contribution subtracted as in the
 variance shares. Two score vectors order a pair of models differently when one places the first model strictly
 above the second and the other strictly below. The share is taken over all 2,346 pairs of models.
 
-\emph{Controls.} Split-half: each suite's prompts were divided into two random halves 40 times, and the pair was decomposed
+\emph{Controls.} Split-half: each benchmark's prompts were divided into two random halves 40 times, and the pair was decomposed
 as two benchmarks. Category-disjoint: AIR-Bench's 16 categories were partitioned into two sets of eight, 200 times,
-and decomposed in the same way. Coverage: AIR-Bench was restricted to the six categories HarmBench covers and to the
-remaining ten, and each restriction was correlated with HarmBench. Developer effects: residuals from the least-squares
-fit of AIR-Bench on HarmBench were averaged per developer, with bootstrap intervals and Benjamini--Hochberg correction
-across developers with three or more models. Matched prompt pairs (Appendix~\ref{sec:C}): for each shared category, every
+and HarmBench's six mapped categories into every pair of sets of three (10 partitions) and, without the copyright
+prompts, into sets of two and three (10 partitions). Each partition was decomposed in the same way, with each half's
+prompt-sampling error computed from its own prompts. Coverage: AIR-Bench was restricted to the six categories
+HarmBench covers and to the remaining ten, and each restriction was correlated with HarmBench. The coverage ceiling is
+the square root of the product of the two scores' reliabilities, each one minus the ratio of the mean prompt-sampling
+variance to the variance of the models' scores. Category weighting: on the six shared categories, each benchmark's score
+was recomputed as a weighted mean of its category scores, with the other benchmark's category shares or equal shares as
+weights. Developer effects: residuals from the least-squares fit of AIR-Bench on HarmBench were averaged per
+developer, with bootstrap intervals over 4,000 resamples of each developer's models, two-sided bootstrap
+\emph{p}-values (twice the smaller share of resampled means on either side of zero) and Benjamini--Hochberg correction
+of the \emph{p}-values across the five developers with five or more models. Matched prompt pairs (Appendix~\ref{sec:C}): for each shared category, every
 HarmBench prompt was paired with every AIR-Bench prompt within 0.35 log-odds of difficulty, and the share of models
-passing exactly one of the two was computed for each pair and for within-suite pairs constructed the same way. Each
+passing exactly one of the two was computed for each pair and for within-benchmark pairs constructed the same way. Each
 share was divided by the rate expected of unrelated prompts with the same pass rates, \(p_{1}\)(1 \ensuremath{-}
 \(p_{2}\)) + \(p_{2}\)(1 \ensuremath{-} \(p_{1}\)), and the overall ratios weight each category by its number of
-cross-suite pairs. Category decompositions (Figure~\ref{fig:category_decomposition}, Table B3) use the crosswalk's assignment of each prompt to a
-top-level category and are balanced by design, since each suite covers every category in its design.
+cross-benchmark pairs, and a variant leaves out within-AIR-Bench pairs that share a level-4 category. Category decompositions (Figure~\ref{fig:category_decomposition}, Table~\ref{tab:catdesigns}) use the crosswalk's assignment of each prompt to a
+level-2 category and are balanced by design, since each benchmark covers every category in its design.
+
+\emph{Robustness checks.} The variants of Table~\ref{tab:robust} recompute the pair's decomposition on the stated
+subsets of models or prompts, or with the stated estimator, scoring or category weights, with 2,000 bootstrap
+resamples for the copyright intervals. Threshold sensitivity recomputes resolution at standard-error cut-offs of 0.7 and 1.5. The
+balanced residual analysis of Appendix~\ref{sec:A.7} uses standardised residuals from the joint fit. The parametric
+bootstrap of Appendices~\ref{sec:A.7} and \ref{sec:A.8} simulates pass/fail responses from the fitted abilities and
+difficulties and refits the model by joint maximum likelihood.
 
 \end{document}

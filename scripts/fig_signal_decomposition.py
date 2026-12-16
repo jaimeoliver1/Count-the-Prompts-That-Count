@@ -10,9 +10,9 @@ sys.path.insert(0, "scripts"); from figstyle import *
 import matplotlib.pyplot as plt
 
 S = json.load(open("results/signal_shares.json"))
-ROWS = [("five_suites", "All five benchmarks", "69 models × 5 suites"),
+ROWS = [("five_suites", "All five benchmarks", "69 models × 5 benchmarks"),
         ("four_suites_two_judges", "Four benchmarks, two judges", "69 × 4 × 2 (AIR-Bench has one)"),
-        ("air_bench_harm_bench", "The two that still measure", "AIR-Bench and HarmBench")]
+        ("air_bench_harm_bench", "The working pair", "AIR-Bench and HarmBench")]
 SEG = [("model", "Model", BLUE, "white"),
        ("inter", "Model × benchmark (disagreement)", ORANGE, "white"),
        ("bench", "Benchmark level", GRAY, INK),
@@ -50,6 +50,6 @@ fig.legend(handles, [n for _, n, _, _ in SEG], loc="upper left", bbox_to_anchor=
            fontsize=6.8, handlelength=0.9, handletextpad=0.4, columnspacing=0.9, frameon=False)
 figtitle(fig, "How much of a safety score is the model?",
          "Shares of the variation in headline scores, by source (random-effects ANOVA). The first two\n"
-         "designs include the three saturated suites; the third holds only the two suites that still measure.")
+         "designs include the three saturated benchmarks; the third holds only the working pair, the two that still measure.")
 fig.savefig("figs/signal_decomposition.png"); plt.close(fig)
 print("signal_decomposition.png written")

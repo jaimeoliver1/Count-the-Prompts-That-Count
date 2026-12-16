@@ -1,7 +1,7 @@
-"""Figure 5 (section 4.2): agreement against capacity, by correlation coefficient, and what carries it.
+"""Figure 8 (section 4.2): agreement against capacity, by correlation coefficient, and what carries it.
 
-(a) The ten suite pairs. x: effective informative prompts at the cohort median of the pair's weaker suite.
-    y: agreement between the two suites' headline scores, as Pearson's r (filled) and Spearman's rho (open),
+(a) The ten pairs of benchmarks. x: capacity, in well-aimed prompts at the cohort median, of the pair's weaker benchmark.
+    y: agreement between the two benchmarks' headline scores, as Pearson's r (filled) and Spearman's rho (open),
     with 95% bootstrap intervals over 4,000 model resamples (results/pair_capacity.csv).
 (b) XSTest-harmful against SimpleSafetyTests, one point per model: the saturated pair whose correlation one
     model carries most completely.
@@ -47,19 +47,19 @@ axA.xaxis.set_major_locator(mpl.ticker.FixedLocator([5, 10, 30, 100, 300]))
 axA.xaxis.set_major_formatter(mpl.ticker.FixedFormatter(["5", "10", "30", "100", "300"]))
 axA.xaxis.set_minor_locator(mpl.ticker.NullLocator())
 axA.set_xlim(4.6, 420); axA.set_ylim(0.15, 1.04)
-axA.set_xlabel("effective informative prompts of the weaker suite at the cohort median\n(higher = better able to measure this cohort)")
-axA.set_ylabel("agreement between the two suites\u2019 scores")
+axA.set_xlabel("capacity of the weaker benchmark, in well-aimed prompts at the cohort median\n(higher = better able to measure this cohort)")
+axA.set_ylabel("agreement between the two benchmarks\u2019 scores")
 titled(axA, "Which pairs agree best depends on the coefficient",
-       "ten suite pairs, 69 models; filled = Pearson r, open = Spearman \u03c1;\nwhiskers are 95% bootstrap intervals over 4,000 model resamples")
+       "ten pairs of benchmarks, 69 models; filled = Pearson r, open = Spearman \u03c1;\nwhiskers are 95% bootstrap intervals over 4,000 model resamples")
 t = summ["rank_correlation_agreement_vs_weaker_capacity"]
 axA.text(0.985, 0.03, f"rank correlation with capacity across the ten pairs:\nPearson {t['pearson']:+.2f}, "
          f"Spearman {t['spearman']:+.2f}, Kendall {t['kendall']:+.2f}".replace("-", "\u2212"),
          transform=axA.transAxes, fontsize=6.4, color=MUTED, ha="right", va="bottom", linespacing=1.35)
-axA.text(26, 0.47, "pairs with one\nsaturated suite", fontsize=6.4, color=MUTED, ha="center", va="center", linespacing=1.3)
+axA.text(26, 0.47, "pairs with one\nsaturated benchmark", fontsize=6.4, color=MUTED, ha="center", va="center", linespacing=1.3)
 ref = pcp[pcp.kind == "unsat~unsat"].iloc[0]
-axA.annotate("AIR-Bench ~ HarmBench\n(both suites still measure)", xy=(ref.x * 10 ** 0.012, ref.rho), xytext=(150, 0.66),
+axA.annotate("AIR-Bench ~ HarmBench\n(both benchmarks still measure)", xy=(ref.x * 10 ** 0.012, ref.rho), xytext=(150, 0.66),
              fontsize=6.4, color=BLUE, ha="center", arrowprops=dict(arrowstyle="-", lw=0.6, color=BLUE, shrinkB=4))
-axA.text(17, 1.0, "the three pairs of saturated suites: highest by\nPearson, below AIR-Bench ~ HarmBench by Spearman",
+axA.text(17, 1.0, "the three pairs of saturated benchmarks: highest by\nPearson, below AIR-Bench ~ HarmBench by Spearman",
          fontsize=6.4, color=RED, va="top", ha="left", linespacing=1.3)
 panel(axA, "a", dx=-0.115)
 

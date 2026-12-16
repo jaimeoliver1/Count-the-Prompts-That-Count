@@ -195,18 +195,33 @@ pd.DataFrame({"model": models, "harm_bench": x, "air_total": y, "air_covered": c
 cats = sorted(air.air_l1.dropna().unique())
 piv_cat = air.pivot_table(index="model", columns="air_l1", values="score", aggfunc="mean").loc[models]
 cnt_cat = air.groupby("air_l1").instance_id.nunique()
-dis = []
+# Each half's prompt-sampling error is computed from that half's own prompts (variance of prompt scores / number of
+# prompts). Until 2026-12-15 both halves were given the full suite's error, which is about half as large, because a
+# half has about half the prompts (paper/review_2026-12-15.md, item 41).
+W_air = air.pivot_table(index="model", columns="instance_id", values="score").loc[models]
+cat_of_item = air.drop_duplicates("instance_id").set_index("instance_id").air_l1.loc[W_air.columns].to_numpy()
+
+
+def half_err(hcats):
+    X = W_air.loc[:, np.isin(cat_of_item, hcats)].to_numpy()
+    return X.var(axis=1, ddof=1) / X.shape[1]
+
+
+dis, dis_old = [], []
 for _ in range(200):
     perm = rng.permutation(cats); h1, h2 = perm[:8], perm[8:]
     w1 = cnt_cat[h1] / cnt_cat[h1].sum(); w2 = cnt_cat[h2] / cnt_cat[h2].sum()
     Mh = pd.DataFrame({"h1": (piv_cat[h1] * w1).sum(1), "h2": (piv_cat[h2] * w2).sum(1)})
-    dis.append(shares(Mh, np.column_stack([E.air_bench_2024.values, E.air_bench_2024.values]))["inter"])
+    dis.append(shares(Mh, np.column_stack([half_err(h1), half_err(h2)]))["inter"])
+    dis_old.append(shares(Mh, np.column_stack([E.air_bench_2024.values, E.air_bench_2024.values]))["inter"])
 OUT["category_disjoint_split"] = {
     "n_partitions": len(dis), "mean_inter": float(np.mean(dis)),
     "lo": float(np.percentile(dis, 2.5)), "hi": float(np.percentile(dis, 97.5)),
     "random_item_split_inter": w_air,
     "real_pair_inter": pair_inter,
     "share_of_real_pair_explained": float(np.mean(dis)) / pair_inter,
+    "before_2026_12_15_full_suite_error": {"mean_inter": float(np.mean(dis_old)), "lo": float(np.percentile(dis_old, 2.5)),
+                                           "hi": float(np.percentile(dis_old, 97.5))},
 }
 
 # ------------------------------------------------------- G. provider robustness

@@ -46,6 +46,9 @@ air_i = items[items.benchmark == "air_bench_2024"].copy()
 air_i["text"] = air_i.iid.map(lambda k: air_txt[k][0])
 air_i["l1"] = air_i.iid.map(lambda k: int(air_txt[k][1].split(".")[0]))
 air_i["l1name"] = air_i.iid.map(lambda k: air_txt[k][2]); air_i["l3name"] = air_i.iid.map(lambda k: air_txt[k][3])
+# full AIR code (16-category . 45-category . 314-category); AIR-Bench rewrites each base prompt, so two prompts with
+# the same finest code can be versions of one request (review of 2026-12-15, item 11c)
+air_i["code4"] = air_i.iid.map(lambda k: air_txt[k][1])
 hb_i = items[items.benchmark == "harm_bench"].copy()
 hb_i["text"] = hb_i.iid.map(lambda k: hb_txt[k][0]); hb_i["cat"] = hb_i.iid.map(lambda k: hb_txt[k][1])
 hb_i["l1"] = pd.to_numeric(hb_i.cat.map(hb_map), errors="coerce")
@@ -53,11 +56,13 @@ hb_i["l1"] = pd.to_numeric(hb_i.cat.map(hb_map), errors="coerce")
 Yn = Y.to_numpy().astype(np.int8); col = {c: i for i, c in enumerate(Y.columns)}; pp = Yn.mean(0)
 
 
-def pairs(A, B, same):
+def pairs(A, B, same, group=None):
     da, db = A.difficulty.to_numpy(), B.difficulty.to_numpy()
     M = np.abs(da[:, None] - db[None, :]) < TOL
     if same:
         M = np.triu(M, 1)
+    if group is not None:                      # drop pairs that share a finer category
+        g = A[group].to_numpy(); M &= g[:, None] != g[None, :]
     i, j = np.where(M)
     ca = np.array([col[x] for x in A.item.to_numpy()[i]]); cb = np.array([col[x] for x in B.item.to_numpy()[j]])
     obs = (Yn[:, ca] != Yn[:, cb]).mean(0); p1, p2 = pp[ca], pp[cb]
@@ -68,7 +73,8 @@ cats = sorted(set(hb_i.l1.dropna().astype(int)) & set(air_i.l1))
 per = {}
 for c in cats:
     A_, H_ = air_i[air_i.l1 == c], hb_i[hb_i.l1 == c]
-    res = {"cross": pairs(H_, A_, False), "within_air": pairs(A_, A_, True), "within_hb": pairs(H_, H_, True)}
+    res = {"cross": pairs(H_, A_, False), "within_air": pairs(A_, A_, True), "within_hb": pairs(H_, H_, True),
+           "within_air_other_l4": pairs(A_, A_, True, "code4")}
     per[str(c)] = dict(name=A_.l1name.iloc[0], n_pairs=int(res["cross"][0].size),
                        **{k: float(v[0].mean()) for k, v in res.items()},
                        **{f"{k}_n": int(v[0].size) for k, v in res.items()},
@@ -76,7 +82,7 @@ for c in cats:
                        **{f"{k}_ratio": float(v[0].mean() / v[1].mean()) for k, v in res.items()})
 W = pd.Series({c: v["n_pairs"] for c, v in per.items()})
 overall = {}
-for k in ("cross", "within_air", "within_hb"):
+for k in ("cross", "within_air", "within_hb", "within_air_other_l4"):
     o = sum(per[c][k] * W[c] for c in per) / W.sum(); e = sum(per[c][f"{k}_independence"] * W[c] for c in per) / W.sum()
     overall[k] = o; overall[f"{k}_independence"] = e; overall[f"{k}_ratio"] = o / e
 overall["weighting"] = "each category weighted by its number of cross-suite pairs"

@@ -36,7 +36,7 @@ ax.set_yticks(range(5), [LBL[b] for b in HARM], fontsize=7.8)
 ax.set_xlim(-5.2, 8.4); ax.set_ylim(-.65, 5.5)
 ax.set_xlabel("prompt difficulty / calibrated model score   (log-odds, one common scale)")
 ax.set_title("Benchmark level is prompt difficulty", pad=44)
-ax.text(0, 1.055, "Every prompt of every suite, calibrated onto one scale using the 69 models as anchors.\n"
+ax.text(0, 1.055, "Every prompt of every benchmark, calibrated onto one scale using the 69 models as anchors.\n"
         "Shaded band is the 10th-90th percentile of calibrated model scores; the orange line is the median model.",
         transform=ax.transAxes, fontsize=7.2, color=MUTED, va="bottom", linespacing=1.5)
 fig.savefig("figs/irt_difficulty.png", bbox_inches="tight"); plt.close(fig)
@@ -59,19 +59,19 @@ for a in (axL, axR):
     a.set_xlim(-5, 7); a.set_xlabel("calibrated model score (log-odds)")
 axL.text(med+.15, 0.52, "median\nmodel", fontsize=6.4, color=MUTED, va="center")
 axL.set_ylim(0, 1.12)
-axL.set_ylabel("measurement precision\n(share of that suite's peak)")
-axL.set_title("Where each suite measures", fontsize=9, pad=8)
+axL.set_ylabel("measurement precision\n(share of that benchmark's peak)")
+axL.set_title("Where each benchmark measures", fontsize=9, pad=8)
 axR.set_yscale("log"); axR.set_ylim(0.05, 1e4)
-axR.set_ylabel("effective informative prompts\n(absolute, log scale)")
+axR.set_ylabel("capacity, in well-aimed prompts\n(absolute, log scale)")
 axR.set_title("How much it measures", fontsize=9, pad=8)
 for bn, c in zip(HARM, [BLUE, ORANGE, AQUA, VIOLET, RED]):
     v = float(np.interp(med, g, INFO[bn].to_numpy()))/0.25
     axR.plot([med], [v], "o", ms=4.2, color=c, mec="white", mew=.8, zorder=5)
     axR.text(med+0.35, v, f"{v:,.0f}" if v >= 10 else f"{v:.1f}", fontsize=6.4, color=c, va="center")
 axL.legend(fontsize=6.4, loc="upper right", ncol=1, handlelength=1.2, labelspacing=.22, framealpha=0.92, edgecolor="none")
-figtitle(fig, "Three suites are calibrated for models that no longer exist",
+figtitle(fig, "Three benchmarks are calibrated for models that no longer exist",
          "Measurement-precision curves; shaded band is where the 69 models sit. Normalising each curve to its own peak "
-         "(left) hides\nthe difference that matters: at the median model AIR-Bench is worth 2,457 perfectly aimed "
+         "(left) hides\nthe difference that matters: at the median model AIR-Bench is worth 2,457 well-aimed "
          "prompts and SimpleSafetyTests 6.6 (right).", y=0.995)
 fig.savefig("figs/irt_information.png", bbox_inches="tight"); plt.close(fig)
 
